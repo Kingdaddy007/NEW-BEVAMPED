@@ -34,7 +34,7 @@ function exhibition() {
   const cards=all<HTMLElement>('.project');
   const sheets=all<HTMLAnchorElement>('.sheet');
   const index=all<HTMLAnchorElement>('.folio a');
-  const approach=document.querySelector<HTMLElement>('.approach')!;
+  const afterWork=document.querySelector<HTMLElement>('.work + section')!;
   const note=document.querySelector<HTMLElement>('.note')!;
   const detail=document.querySelector<HTMLElement>('.reading section:last-child')!;
   const work=document.querySelector<HTMLElement>('.work')!;
@@ -65,9 +65,9 @@ function exhibition() {
     const height=innerHeight;
     const near=clamp(1-Math.abs(work.getBoundingClientRect().top-height*.55)/(height*.65));
     const animated=!reduce.matches;
-    const exit=clamp((height-approach.getBoundingClientRect().top)/height);
-    const curve=animated?Math.sin(Math.PI*exit):0;
-    approach.style.setProperty('--turn', (curve*Math.min(65,height*.09)).toFixed(2)+'px');
+    const exit=clamp((height-afterWork.getBoundingClientRect().top)/height);
+
+
     pin.style.setProperty('--release', animated?String(1-exit*.05):'1');
 
     work.style.setProperty('--crest',animated?near*near*44+'px':'0px');
@@ -181,7 +181,9 @@ function textReveals(){
       {duration:640,easing:'cubic-bezier(.17,.72,.21,1)'});
     observer.unobserve(entry.target);
   }),{threshold:.15});
-  all('main h2,main h3,.case-intro p,.work-head p,.reading p,.project p,.instrument-heading p').forEach(el=>observer.observe(el));
+  all('main h2,main h3,.case-intro p,.work-head p,.reading p,.project p,.instrument-heading p').forEach(el=>{
+    if(!el.closest('.focus-stage'))observer.observe(el);
+  });
 }
 
 // Only visible spreads and boundaries need a scroll pass.

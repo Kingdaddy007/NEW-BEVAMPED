@@ -13,7 +13,7 @@ precision highp float;
 varying vec2 uv;
 
 uniform vec2 pointer;
-uniform float angle, phase, exitAmount, intro, portrait;
+uniform float angle, phase, exitAmount, intro, portrait, quiet;
 float bell(float d,float width){return exp(-d*d/(width*width));}
 float noise(vec2 p){
   vec3 h=fract(vec3(p.xyx)*.1031);
@@ -27,11 +27,19 @@ void main() {
   float nearEdge=.72-.21*uv.y + .045*sin(4.*uv.y+phase*.28)
      +.34*exitAmount+.13*(1.-settle)+pointer.x*.015;
   float nearLeaf=smoothstep(nearEdge-.003,nearEdge+.003,uv.x);
-  float lens=mix(1.0,.76,nearLeaf)-exitAmount*mix(.13,.31,nearLeaf);
+  float middleEdge=.49-.14*uv.y+.025*sin(uv.y*4.+.2)+exitAmount*.13+pointer.x*.007;
+  float middleLeaf=smoothstep(middleEdge-.004,middleEdge+.004,uv.x);
+  float depth=.43*middleLeaf+.57*nearLeaf;
+  float lens=1.-depth*.26-exitAmount*(.07+.30*depth);
   vec2 p=(uv-vec2(.68,.54))*lens+vec2(.68,.54);
-  p.x+=nearLeaf*(.038+.014*sin(phase*.78)) +pointer.x*.017;
+  p.x+=middleLeaf*.035+nearLeaf*(.038+.014*sin(phase*.78)) +pointer.x*.017;
   p.y+=nearLeaf*(.17+.026*sin(phase*.51)) - exitAmount*.12 +pointer.y*.014;
   p.y+=.038*sin(phase+uv.x*2.4);
+  // One exposure traverses all three planes. A delayed highlight on each
+  // surface and a larger shift in the foreground establish their order.
+  float arrival=phase-depth*1.82;
+  float focus=pow(.5+.5*cos(arrival),3.);
+  p.y+=depth*.055*focus;
   float x=p.x;
   float y=p.y;
   float bow=.62+.125*sin(4.25*x+.25)-.98*x*x+.28*x+.024*sin(7.3*x+phase);
@@ -73,7 +81,7 @@ void main() {
     rays+=bell(distanceToRay,w);
     spill+=bell(distanceToRay,w*4.2);
   }
-  float raysVisible=smoothstep(.18,.79,x+.18*y)*(1.-closing*.65);
+  float raysVisible=smoothstep(.18,.79,x+.18*y)*(1.-closing*.65)*(.61+.45*focus);
   col*=1.-.15*raysVisible*bell(d+.10,.99);
   col=mix(col,vec3(.79,.87,1.),raysVisible*.17*(1.-exp(-spill*.53)));
   col=mix(col,vec3(1.,.96,.85),raysVisible*.86*(1.-exp(-rays*1.08)));
@@ -82,14 +90,16 @@ void main() {
   float grain=noise(gl_FragCoord.xy)-.5;
   col+=grain*.032;
 
+  col=mix(col,paper,.15*(1.-focus)*middleLeaf);
+  col+=vec3(.036,.030,.022)*focus*exp(-abs(uv.x-middleEdge)*35.);
   float edgeDist=uv.x-nearEdge;
   col*=1.-.13*exp(-abs(edgeDist)*38.)*(1.-nearLeaf);
   col=mix(col,vec3(.98,.95,.87),.36*exp(-abs(edgeDist)*240.));
   col=mix(col,paper,nearLeaf*.13);
   // In the ident, the colours occupy the thin join between two sheets.
-  float slit=.01+1.3*smoothstep(.14,.79,intro);
+  float slit=.01+1.3*smoothstep(.55,.96,intro);
   float bearing=uv.y-.53+.22*(uv.x-.5);
   float reveal=1.-smoothstep(slit,slit+.043,abs(bearing));
   col=mix(paper*(.976+.024*step(0.,bearing))+grain*.025,col,reveal);
-  gl_FragColor=vec4(col,1.);
+  gl_FragColor=vec4(mix(col,paper+grain*.024,quiet*.82),1.);
 }`;
