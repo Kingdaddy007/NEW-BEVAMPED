@@ -41,39 +41,40 @@ export function mountExposure(hero:HTMLElement,reduced:MediaQueryList) {
   const chapters=new IntersectionObserver(entries=>{
     for(const entry of entries) if(entry.isIntersecting){entry.target.classList.add('in-frame');chapters.unobserve(entry.target);}
   },{threshold:.12});
-  document.querySelectorAll('.focus-study,.approach-steps article,.instrument .composition,.commission,.colophon').forEach(el=>chapters.observe(el));
+  document.querySelectorAll('.instrument .composition,.commission,.colophon').forEach(el=>chapters.observe(el));
 
   const run=hero.closest<HTMLElement>('.sequence-run')!;
   const canvas=run.querySelector('canvas')!;
   const identMs=parseFloat(getComputedStyle(hero).getPropertyValue('--ident-time'));
-  const study=run.querySelector<HTMLElement>('.focus-study')!;
-  const stage=study.querySelector<HTMLElement>('.focus-stage')!;
-  const question=stage.querySelector<HTMLElement>('.focus-question')!;
-  const answer=stage.querySelector<HTMLElement>('.focus-answer')!;
-  const sufficientHeight=matchMedia('(min-height:610px)');
+  const chapter=run.querySelector<HTMLElement>('.authorship')!;
+  const lines=Array.from(chapter.querySelectorAll<HTMLElement>('.impression-line'));
+  // Each impression has one accessible text run. Its second ink pass is
+  // purely visual and uses the same glyph metrics, including italic overhang.
+  for(const line of lines){
+    const master=document.createElement('span');
+    master.className='ink-master';
+    master.textContent=line.textContent;
+    const second=master.cloneNode(true) as HTMLElement;
+    second.className='ink-pass';
+    second.setAttribute('aria-hidden','true');
+    line.replaceChildren(master,second);
+  }
   const inRange=(v:number)=>Math.min(1,Math.max(0,v));
   const ease=(v:number)=>{const t=inRange(v);return t*t*(3-2*t);};
-  let lastProgress=-1;
-  function updateStudy(){
-    if(!study.classList.contains('directed')) return;
-    const progress=inRange(-study.getBoundingClientRect().top/Math.max(1,study.offsetHeight-stage.offsetHeight));
-    if(progress===lastProgress)return;
-    lastProgress=progress;
-    // Follow the highlight left to the bend before the stairwell comes into view.
-    const follow=ease((progress-.21)/.32);
-    const widen=ease((progress-.54)/.31);
-    const reveal=.46*follow+.54*widen;
-    const lens=2.75-1.03*follow-.72*widen;
-    const focalX=.74-.26*follow+.02*widen;
-    const focalY=.51-.07*follow+.06*widen;
-    study.style.setProperty('--pan-x',(50-focalX*100)*lens+'%');
-    study.style.setProperty('--pan-y',(50-focalY*100)*lens+'%');
-    study.style.setProperty('--lens',String(lens));
-    study.style.setProperty('--close',String(1-reveal));
-    study.style.setProperty('--ask',String(1-ease((progress-.26)/.20)));
-    study.style.setProperty('--reply',String(ease((progress-.47)/.23)));
-    question.setAttribute('aria-hidden',String(progress>.47));
-    answer.setAttribute('aria-hidden',String(progress<=.47));
+  let chapterProgress=-1;
+  function registerType(){
+    // Type arrives during entry. Once the section fills the screen the reader
+    // can dwell on a fully legible composition without having to scroll again.
+    const progress=inRange(1-chapter.getBoundingClientRect().top/innerHeight);
+    if(progress!==chapterProgress){
+      chapterProgress=progress;
+      lines.forEach((line,index)=>{
+        const ink=ease((progress-.14-index*.12)/.50);
+        line.style.setProperty('--registration',ink.toFixed(4));
+        line.classList.toggle('registered',ink===1);
+      });
+      chapter.style.setProperty('--read',String(ease((progress-.66)/.29)));
+    }
   }
   const toggle=hero.querySelector<HTMLButtonElement>('.light-playback')!;
   let paused=false;
@@ -86,7 +87,6 @@ export function mountExposure(hero:HTMLElement,reduced:MediaQueryList) {
   function paint(now:number) {
     frame=0;
     if(!visible || document.hidden || reduced.matches) return;
-    updateStudy();
     if(!film) return;
     if(!dirty && now-previousPaint<30){schedule();return;}
     if(!paused) clock+=Math.min(100,Math.max(0,now-previousPaint))*.001;
@@ -98,7 +98,7 @@ export function mountExposure(hero:HTMLElement,reduced:MediaQueryList) {
     const phase=clock*.37;
     x+=(tx-x)*.13;y+=(ty-y)*.13;
     const scroll=Math.max(0,Math.min(1,-hero.getBoundingClientRect().top/hero.offsetHeight));
-    const quiet=ease((scroll-.12)/.85);
+    const quiet=.35*ease((scroll-.1)/.85)+chapterProgress*.18;
     film.draw(x,y,.18*Math.sin(phase*.74),phase,scroll,intro,quiet);
     hero.style.setProperty('--departure',String(scroll));
     run.classList.add('live');
@@ -109,11 +109,9 @@ export function mountExposure(hero:HTMLElement,reduced:MediaQueryList) {
     if(!reduced.matches && !film) film=opticalFilm(canvas);
     toggle.hidden=!film || reduced.matches;
     if(toggle.hidden) run.classList.remove('live');
-    study.classList.toggle('directed',!reduced.matches && sufficientHeight.matches);
-    lastProgress=-1;
-    question.removeAttribute('aria-hidden');
-    answer.removeAttribute('aria-hidden');
-    updateStudy();
+    chapter.classList.toggle('registering',!reduced.matches);
+    chapterProgress=-1;
+    if(!reduced.matches) registerType();
     dirty=true;schedule();
   }
   hero.addEventListener('pointermove',e=>{
@@ -128,12 +126,18 @@ export function mountExposure(hero:HTMLElement,reduced:MediaQueryList) {
     toggle.firstElementChild!.textContent=paused?'▷':'Ⅱ';
     schedule();
   });
-  window.addEventListener('scroll',()=>{if(scrollY>12){opening=false;hero.classList.add('entered');}schedule();},{passive:true});
-  new ResizeObserver(()=>{dirty=true;schedule();}).observe(canvas);
+  window.addEventListener('scroll',()=>{
+    if(scrollY>12){opening=false;hero.classList.add('entered');}
+    if(!reduced.matches) registerType();
+    schedule();
+  },{passive:true});
+  new ResizeObserver(()=>{
+    if(!reduced.matches) registerType();
+    dirty=true;schedule();
+  }).observe(canvas);
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule();}).observe(run);
   document.addEventListener('visibilitychange',schedule);
   reduced.addEventListener('change',configure);
-  sufficientHeight.addEventListener('change',configure);
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();film=undefined;run.classList.remove('live');toggle.hidden=true;});
   canvas.addEventListener('webglcontextrestored',configure);
   if(!opening) hero.classList.add('entered');

@@ -182,7 +182,7 @@ function textReveals(){
     observer.unobserve(entry.target);
   }),{threshold:.15});
   all('main h2,main h3,.case-intro p,.work-head p,.reading p,.project p,.instrument-heading p').forEach(el=>{
-    if(!el.closest('.focus-stage'))observer.observe(el);
+    if(!el.closest('.authorship-stage'))observer.observe(el);
   });
 }
 

@@ -30,7 +30,7 @@ body:has(.exposure) .mast::after {content:"";position:absolute;bottom:0;left:var
 }
 .exposure-title span {display:block;width:fit-content;}
 .exposure-title .second-phrase {margin:.045em 0 0 .65em; white-space:nowrap}
-.exposure-title em,.focus-stage em,.approach-heading em {font-family:Baskerville,"Times New Roman",serif;font-weight:400;}
+.exposure-title em {font-family:Baskerville,"Times New Roman",serif;font-weight:400;}
 .exposure-notes {grid-row:5;display:flex;align-items:end;justify-content:space-between;gap:24px;border-top:1px solid #44354d42;padding-top:clamp(16px,2.5vh,32px);padding-right:58px;}
 .exposure-notes p {font-size:clamp(17px,1.36vw,24px);max-width:39ch;line-height:1.4;color:#302939;}
 .exposure-notes a {display:inline-flex;align-items:center;gap:1.2em;padding-block:5px;font-size:16px;}
@@ -68,88 +68,106 @@ body:has(.exposure) .mast::after {content:"";position:absolute;bottom:0;left:var
  @keyframes hold-ident {0%{opacity:0;letter-spacing:.035em}18%,80%{opacity:1;letter-spacing:-.082em}100%{opacity:0;letter-spacing:-.082em}}
  @keyframes form-letter {from{opacity:0;filter:blur(7px);letter-spacing:-.047em}to{opacity:1;filter:none}}
  @keyframes ink-density {from{opacity:0}to{opacity:1}}
- .approach-steps article.in-frame,.commission.in-frame .action,.colophon.in-frame .foot-email {animation:ink-density .75s backwards;}
+ .commission.in-frame .action,.colophon.in-frame .foot-email {animation:ink-density .75s backwards;}
  .instrument .composition.in-frame {animation:open-study .9s var(--ease) backwards;}
  @keyframes open-study {from{clip-path:inset(8% 0)}to{clip-path:inset(0)}}
 }
 
-/* The same sheet of light stays at the back of the first three chapters. */
-.focus-study { position:relative; color:#302739; background:linear-gradient(180deg,transparent,#f0eadf70); }
-.focus-stage { width:100%;padding:clamp(80px,9vw,160px) var(--gut);display:grid;grid-template-columns: .85fr 1.15fr;gap:clamp(28px,5vw,100px); align-items:center; }
-.focus-question h2,.focus-answer h3,.approach-heading h2 {
-  font:400 clamp(58px,6vw,120px)/.94 Baskerville,"Baskerville Old Face",Georgia,serif;
-  letter-spacing:-.063em;text-wrap:initial;
+/* A pale impression meets the final ink along the same oblique edge as the opening light. */
+.authorship {
+  position: relative;
+  color: #2c2534;
 }
-.focus-question h2 span,.focus-question h2 em {display:block;}
-.focus-stage em,.approach-heading em {font-weight:400;color:#674d70;}
-.focus-answer p {max-width:37ch;font-size:clamp(16px,1.24vw,22px);line-height:1.47;margin-top:1em;}
-.focus-answer p+p {margin-top:.66em;}
-.focus-stage figure {position:relative; margin:0;}
-.focus-detail,.focus-window {overflow:hidden;aspect-ratio:3/2;}
-.focus-detail img,.focus-image img {display:block;width:100%;height:100%;object-fit:cover;}
-.focus-detail img {transform-origin:50% 50%;transform:translate(-66%, -3%) scale(2.75);}
-.focus-image {position:relative;}
-.focus-window {position:relative;background:#cbbfb2;box-shadow:0 9px 40px #43354717;}
-.focus-image img { transform-origin:center; }
-.focus-study.directed {min-height:215svh;--focus:0;--ask:1;--reply:0;}
-.directed .focus-stage {position:sticky;top:0;height:100svh;min-height:460px;padding-block:80px 36px;}
-.directed .focus-question,.directed .focus-answer {grid-area:1/1;}
-.directed .focus-detail {display:none;}
-.directed .focus-question {opacity:var(--ask); transform:translateY(calc(-15px * (1 - var(--ask))));}
-.directed .focus-answer {opacity:var(--reply);transform:translateY(calc(16px * (1 - var(--reply))));}
-.directed .focus-image {grid-area:1/2;}
-.directed .focus-window {
-  clip-path:inset(calc(18% * var(--close)) calc(20% * var(--close)));
-  transform:translateX(calc(-3vw * var(--close)));
+.approach-anchor {
+  position: absolute;
+  top: 0;
 }
-.directed .focus-image img {
-  transform:translate(var(--pan-x,-66%),var(--pan-y,-3%)) scale(var(--lens,2.75));
+.authorship-stage {
+  min-height: 88svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.58fr) minmax(0, .82fr);
+  align-content: center;
+  align-items: end;
+  column-gap: clamp(36px, 5vw, 120px);
+  padding: clamp(92px, 15svh, 180px) var(--gut) clamp(64px, 11svh, 150px);
 }
-.focus-answer[aria-hidden=true],.focus-question[aria-hidden=true] {pointer-events:none;}
-.sequence-run .approach {background:linear-gradient(0deg,#e7e2d8f7,#f0eadf70);color:#302739;padding-block:clamp(65px,9vw,150px);}
-.sequence-run .approach::before,.sequence-run .approach::after {display:none;}
-.approach-heading h2 {font-size:clamp(56px,6vw,112px);}
-.sequence-run .approach-steps article {padding-top:0;border-top:none;}
-.method-proof {background:#d5cdc0;height:clamp(138px,13vw,260px);margin-bottom:clamp(17px,2vw,32px);display:flex;position:relative;overflow:hidden;}
-.method-proof span {min-width:0;display:block;overflow:hidden;position:relative;}
-.method-proof img {width:100%;height:100%;object-fit:cover;}
-.method-proof .wide {flex:1;}
-.crop-study i {position:absolute;left:61%;top:32%;width:30%;height:38%;border:1px solid #fff8e3;box-shadow:0 0 0 400px #17132130;}
-.cut-study {gap:3px;}
-.cut-study span {flex:1;}
-.cut-study .close img {object-position:75% 50%;transform:scale(2.2);transform-origin:75% 50%;}
-.cut-study .middle img {object-position:43% 49%;}
-.cut-study .wide img {object-position:18% 50%;}
-.page-study .middle img {object-position:27% 50%;}
-.page-study {align-items:center;justify-content:center;gap:5%;padding:6% 7%;background:linear-gradient(118deg,#c9c1b8,#e1d9d1);}
-.page-study div {padding:3%;width:66%;height:100%;display:flex;flex-direction:column;align-items:stretch;background:#f7f3eb;gap:5%;box-shadow:0 2px 8px #352c3d15;}
-.page-study div+div {width:21%;height:87%;}
-.page-study i,.page-study b {width:28%;height:2px;background:#625361;}
-.page-study .middle {flex:1;}
-@media(prefers-reduced-motion:no-preference) {
- .focus-study.directed.in-frame .focus-question h2 > * { animation:focus-register .95s var(--ease) backwards; }
- .focus-study.directed.in-frame .focus-question h2 span:nth-child(2) {animation-delay:.16s;}
- .focus-study.directed.in-frame .focus-question em {animation-delay:.35s;}
- @keyframes focus-register {from{opacity:.4;filter:blur(2px);letter-spacing:-.03em}to{opacity:1;filter:none}}
- .approach-steps article.in-frame .crop-study i {animation:find-highlight 1.15s var(--ease) both;}
- @keyframes find-highlight {from{transform:translateX(-110%) scale(1.65)}to{transform:none}}
- .approach-steps article.in-frame .cut-study span {animation:contact-cut .85s var(--ease) backwards;}
- .approach-steps article.in-frame .cut-study .middle {animation-delay:.16s;}
- .approach-steps article.in-frame .cut-study .wide {animation-delay:.32s;}
- @keyframes contact-cut {from{clip-path:inset(0 0 100%)}to{clip-path:inset(0)}}
+#authorship-title {
+  font: 400 clamp(60px, min(7.9vw, 13.4svh), 168px)/.97 Baskerville, "Baskerville Old Face", "Times New Roman", serif;
+  letter-spacing: -.066em;
+  text-wrap: initial;
 }
-@media(max-width:760px) {
- .focus-stage {grid-template-columns:1fr;gap:24px;padding-block:70px;}
- .focus-question h2,.focus-answer h3 {font-size:clamp(49px,min(12vw,9.5svh),82px);}
- .focus-question h2 span:nth-child(2),.focus-question h2 em {display:inline;}
- .focus-answer p {font-size:16px;max-width:40ch;}
- .focus-answer {margin-top:22px;}
- .directed .focus-stage {grid-template-rows:auto auto;align-content:center;gap:18px;padding-top:70px;}
- .directed .focus-answer {margin:0;}
- .directed .focus-image {grid-area:2/1;width:min(100%,54svh);justify-self:center;}
- .method-proof {height:clamp(145px,42vw,240px);}
+.impression-line {
+  display: block;
+  position: relative;
+  width: max-content;
+  white-space: nowrap;
 }
-
-
-.focus-image figcaption {display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1px solid #57465950;padding-top:7px;margin-top:10px;color:#463848;font:500 14px/1.25 var(--display);}
-.directed .focus-image figcaption {opacity:var(--reply);}
+.impression-line:nth-child(2) { margin-left: .18em; }
+.impression-line:last-child {
+  margin-left: .87em;
+  font-style: italic;
+  color: #55394f;
+}
+.ink-master { display: block; }
+.ink-pass { display: none; }
+.authorship-copy {
+  max-width: 37ch;
+  padding-top: 1.2em;
+  border-top: 1px solid #5d4f6860;
+  font-size: clamp(16px, 1.28vw, 21px);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.authorship-copy p:first-child {
+  font-size: 1.23em;
+  line-height: 1.26;
+  margin-bottom: .8em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .registering .impression-line {
+    --separation: calc(1 - var(--registration, 1));
+    --edge: calc(var(--registration, 1) * 160% - 24%);
+  }
+  .registering .impression-line:not(.registered) .ink-master {
+    transform: translateX(calc(var(--separation) * -.14em));
+    mask-image: linear-gradient(102deg, black calc(var(--edge) - 12%), transparent calc(var(--edge) + 12%));
+  }
+  .registering .impression-line:not(.registered) .ink-pass {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    user-select: none;
+    color: #76536e;
+    opacity: calc(.2 + .26 * var(--registration));
+    transform: translate(calc(var(--separation) * .21em), calc(var(--separation) * .06em));
+    mask-image: linear-gradient(102deg, transparent calc(var(--edge) - 10%), black calc(var(--edge) + 12%));
+  }
+  .registering .authorship-copy {
+    opacity: calc(.32 + .68 * var(--read, 1));
+    transform: translateY(calc((1 - var(--read, 1)) * 1.25em));
+  }
+}
+@media (min-width: 851px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
+  .authorship.registering { min-height: 126svh; }
+  .registering .authorship-stage {
+    position: sticky;
+    top: 0;
+    min-height: 100svh;
+  }
+}
+@media (max-width: 850px) {
+  .authorship-stage {
+    grid-template-columns: 1fr;
+    align-content: center;
+    row-gap: clamp(32px, 6svh, 64px);
+    min-height: 86svh;
+  }
+  #authorship-title { font-size: clamp(44px, 11.3vw, 95px); }
+  .authorship-copy { width: min(100%, 36ch); justify-self: end; }
+}
+@media print {
+  .authorship-stage { display: block; min-height: 0; padding-block: 1em; }
+  .registering .ink-master, .registering .authorship-copy { clip-path: none; transform: none; opacity: 1; }
+  .registering .ink-pass { display: none; }
+}
