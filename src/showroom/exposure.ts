@@ -46,36 +46,6 @@ export function mountExposure(hero:HTMLElement,reduced:MediaQueryList) {
   const run=hero.closest<HTMLElement>('.sequence-run')!;
   const canvas=run.querySelector('canvas')!;
   const identMs=parseFloat(getComputedStyle(hero).getPropertyValue('--ident-time'));
-  const chapter=run.querySelector<HTMLElement>('.authorship')!;
-  const lines=Array.from(chapter.querySelectorAll<HTMLElement>('.impression-line'));
-  // Each impression has one accessible text run. Its second ink pass is
-  // purely visual and uses the same glyph metrics, including italic overhang.
-  for(const line of lines){
-    const master=document.createElement('span');
-    master.className='ink-master';
-    master.textContent=line.textContent;
-    const second=master.cloneNode(true) as HTMLElement;
-    second.className='ink-pass';
-    second.setAttribute('aria-hidden','true');
-    line.replaceChildren(master,second);
-  }
-  const inRange=(v:number)=>Math.min(1,Math.max(0,v));
-  const ease=(v:number)=>{const t=inRange(v);return t*t*(3-2*t);};
-  let chapterProgress=-1;
-  function registerType(){
-    // Type arrives during entry. Once the section fills the screen the reader
-    // can dwell on a fully legible composition without having to scroll again.
-    const progress=inRange(1-chapter.getBoundingClientRect().top/innerHeight);
-    if(progress!==chapterProgress){
-      chapterProgress=progress;
-      lines.forEach((line,index)=>{
-        const ink=ease((progress-.14-index*.12)/.50);
-        line.style.setProperty('--registration',ink.toFixed(4));
-        line.classList.toggle('registered',ink===1);
-      });
-      chapter.style.setProperty('--read',String(ease((progress-.66)/.29)));
-    }
-  }
   const toggle=hero.querySelector<HTMLButtonElement>('.light-playback')!;
   let paused=false;
   let clock=0;
@@ -98,7 +68,7 @@ export function mountExposure(hero:HTMLElement,reduced:MediaQueryList) {
     const phase=clock*.37;
     x+=(tx-x)*.13;y+=(ty-y)*.13;
     const scroll=Math.max(0,Math.min(1,-hero.getBoundingClientRect().top/hero.offsetHeight));
-    const quiet=.35*ease((scroll-.1)/.85)+chapterProgress*.18;
+    const quiet=.42*scroll*scroll;
     film.draw(x,y,.18*Math.sin(phase*.74),phase,scroll,intro,quiet);
     hero.style.setProperty('--departure',String(scroll));
     run.classList.add('live');
@@ -109,9 +79,6 @@ export function mountExposure(hero:HTMLElement,reduced:MediaQueryList) {
     if(!reduced.matches && !film) film=opticalFilm(canvas);
     toggle.hidden=!film || reduced.matches;
     if(toggle.hidden) run.classList.remove('live');
-    chapter.classList.toggle('registering',!reduced.matches);
-    chapterProgress=-1;
-    if(!reduced.matches) registerType();
     dirty=true;schedule();
   }
   hero.addEventListener('pointermove',e=>{
@@ -128,11 +95,9 @@ export function mountExposure(hero:HTMLElement,reduced:MediaQueryList) {
   });
   window.addEventListener('scroll',()=>{
     if(scrollY>12){opening=false;hero.classList.add('entered');}
-    if(!reduced.matches) registerType();
     schedule();
   },{passive:true});
   new ResizeObserver(()=>{
-    if(!reduced.matches) registerType();
     dirty=true;schedule();
   }).observe(canvas);
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule();}).observe(run);

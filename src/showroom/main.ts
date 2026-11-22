@@ -1,5 +1,6 @@
 import './direction.css';
 import { mountExposure } from './exposure';
+import { mountListeningRoom } from './listening-room';
 import gsap from 'gsap';
 import { mountInstrument } from './instrument';
 
@@ -182,7 +183,7 @@ function textReveals(){
     observer.unobserve(entry.target);
   }),{threshold:.15});
   all('main h2,main h3,.case-intro p,.work-head p,.reading p,.project p,.instrument-heading p').forEach(el=>{
-    if(!el.closest('.authorship-stage'))observer.observe(el);
+    if(!el.closest('.listening-visit'))observer.observe(el);
   });
 }
 
@@ -219,6 +220,8 @@ if(stage){
   exhibition();
   previewControls();
   mountExposure(stage, reduce);
+  const visit=document.querySelector<HTMLElement>('.listening-visit');
+  if(visit) mountListeningRoom(visit, reduce);
 }
 const header=document.querySelector<HTMLElement>('.site-head');
 if(header){

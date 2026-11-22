@@ -6,7 +6,7 @@
   <meta property="og:type" content="website"><meta property="og:title" content="BEVAMPED — Cinematic websites for interior studios"><meta property="og:description" content="An independent digital showroom studio. Explore three websites designed and built by BEVAMPED for interior design and architecture."><meta property="og:url" content="https://www.bevamped.studio/"><meta property="og:image" content="https://www.bevamped.studio/og-bevamped.png">
   <link rel="preload" href="/flagship/fonts/BarlowSemiCondensed-Medium.ttf" as="font" type="font/ttf" crossorigin>
   <script>if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches && (performance.getEntriesByType('navigation')[0]?.type !== 'back_forward')) document.documentElement.classList.add('play-ident');</script>
-  <link rel="stylesheet" href="/src/showroom/style.css"><noscript><link rel="stylesheet" href="/src/showroom/direction.css"></noscript><link rel="stylesheet" href="/src/showroom/exposure.css"><script type="module" src="/src/showroom/main.ts"></script>
+  <link rel="stylesheet" href="/src/showroom/style.css"><noscript><link rel="stylesheet" href="/src/showroom/direction.css"></noscript><link rel="stylesheet" href="/src/showroom/exposure.css"><link rel="stylesheet" href="/src/showroom/listening-room.css"><script type="module" src="/src/showroom/main.ts"></script>
 </head>
 <body id="top"><a class="skip" href="#work">Skip to selected websites</a>
 <header class="site-head"><nav class="mast" aria-label="Primary"><a class="brand" href="/" aria-label="BEVAMPED home">BE<span>VAMPED</span></a><div><a href="/#work">Work</a><a href="/#approach">Approach</a><a class="action" href="/commission/">Enquire <span>↗</span></a></div></nav></header>
@@ -18,23 +18,61 @@
     <div class="exposure-ident" aria-hidden="true"><span>BE</span>VAMPED</div>
     <p class="exposure-discipline">Cinematic websites for interior studios</p>
     <h1 class="exposure-title" id="offer"><span class="lead-word">Space,</span> <span class="second-phrase"><em>in</em> sequence.</span></h1>
-    <div class="exposure-notes"><p>A future client may meet your work online long before they step into one of your rooms.</p>
-      <a href="#point-of-view">Our point of view <span aria-hidden="true">↓</span></a>
+    <div class="exposure-notes"><p>We design how a client visits your work online.</p>
+      <a href="#point-of-view">Enter the listening room <span aria-hidden="true">↓</span></a>
     </div>
   </div>
   <button class="light-playback" type="button" aria-label="Pause ambient light" hidden><span aria-hidden="true">Ⅱ</span></button>
 </section>
-  <section class="authorship" id="point-of-view" aria-labelledby="authorship-title">
-    <span id="approach" class="approach-anchor" aria-hidden="true"></span>
-    <div class="authorship-stage">
-      <h2 id="authorship-title"><span class="impression-line">A website</span> <span class="impression-line">only your studio</span> <em class="impression-line">could sign.</em></h2>
-      <div class="authorship-copy">
-        <p>Show us two projects that look nothing alike. We want to hear what ties them together.</p>
-        <p>If a joinery detail runs through both, we might let a reader follow it from one house to the other. Your way of working becomes their way through the site.</p>
-      </div>
-    </div>
-  </section>
 </div>
+<section class="listening-visit" id="point-of-view" aria-labelledby="listening-title">
+  <span class="visit-anchor" id="approach" aria-hidden="true"></span>
+  <div class="visit-room">
+    <picture>
+      <source media="(max-width: 760px) and (orientation: portrait)" srcset="/flagship/media/listening-room-portrait.webp">
+      <img class="visit-room-image" src="/flagship/media/listening-room.webp" srcset="/flagship/media/listening-room-840.webp 840w, /flagship/media/listening-room.webp 1536w" sizes="100vw" width="1536" height="1024" loading="lazy" alt="Afternoon light crosses an oxblood record cabinet and a low leather chair in a room overlooking the water.">
+    </picture>
+    <details class="source-view">
+      <summary><span class="source-show">View source images</span><span class="source-close">Return to web study</span> <span aria-hidden="true">&#8644;</span></summary>
+      <div class="source-sheet">
+        <h3>Source images</h3>
+        <div class="source-plates">
+          <figure><img src="/flagship/media/listening-room-840.webp" loading="lazy" width="840" height="560" alt="The doorway view, uncropped."><figcaption>The room</figcaption></figure>
+          <figure><img src="/flagship/media/record-wall-840.webp" loading="lazy" width="840" height="560" alt="The cabinet detail, uncropped."><figcaption>The record wall</figcaption></figure>
+        </div>
+      </div>
+    </details>
+    <div class="visit-cover">
+      <p class="visit-byline">A BEVAMPED web study</p>
+      <h2 id="listening-title"><span class="visit-line"><span><i>The</i> Listening</span></span> <span class="visit-line"><span>Room.</span></span></h2>
+      <a class="visit-link" href="#record-wall">Inside the record wall <span aria-hidden="true">&#8600;</span></a>
+    </div>
+  </div>
+  <article class="record-spread" id="record-wall" aria-labelledby="record-title">
+    <div class="record-page">
+      <div class="record-text">
+        <p class="record-running-title">The Listening Room</p>
+        <h3 id="record-title">The record <i>wall.</i></h3>
+        <p class="record-caption">A turntable above, a collection within reach below. One run of oxblood lacquer holds them together.</p>
+      </div>
+      <a class="record-next" href="#work">Selected websites <span aria-hidden="true">&#8600;</span></a>
+    </div>
+    <figure class="record-figure" id="record-figure">
+      <div class="record-plate">
+        <img src="/flagship/media/record-wall.webp" srcset="/flagship/media/record-wall-840.webp 840w, /flagship/media/record-wall.webp 1536w" sizes="(max-width: 760px) 100vw, 65vw" width="1536" height="1024" loading="lazy" alt="A close view of the record player, the lacquered cabinet lip and rows of paper sleeves underneath.">
+        <span class="record-loupe" id="inspection-lens" aria-hidden="true"></span>
+      </div>
+      <figcaption class="material-tools">
+        <div class="material-index" role="group" aria-label="Inspect materials" hidden>
+          <span class="material-legend" aria-hidden="true">Inspect</span>
+          <button type="button" data-material="lacquer" aria-pressed="false" aria-controls="inspection-lens"><span class="material-chip" aria-hidden="true"></span>Lacquer edge</button>
+          <button type="button" data-material="paper" aria-pressed="false" aria-controls="inspection-lens"><span class="material-chip" aria-hidden="true"></span>Paper sleeves</button>
+        </div>
+        <p class="material-note" role="status"></p>
+      </figcaption>
+    </figure>
+  </article>
+</section>
   <section class="work" id="work" aria-labelledby="work-title">
     <div class="work-head"><h2 id="work-title">Selected websites<span>.</span></h2><p>Three independent website concepts, designed and built by BEVAMPED.</p></div>
     <div class="exhibition">
