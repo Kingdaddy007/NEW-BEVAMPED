@@ -1,4 +1,5 @@
 import { mountLight } from './light';
+import { mountStudioLight } from './studio-light';
 import { mountPreviews } from './previews';
 import { mountScenes } from './scenes';
 import { mountInstrument } from '../showroom/instrument';
@@ -59,9 +60,43 @@ function mountMasthead() {
   dock();
 }
 
+function mountQuestionLight() {
+  const answers = document.querySelector<HTMLElement>('.answers')!;
+  let selected: HTMLElement | null = null;
+
+  function follow(row: HTMLElement | null) {
+    selected = row;
+    answers.classList.toggle('is-tracking', Boolean(row));
+    if (!row) return;
+
+    const bounds = row.getBoundingClientRect();
+    answers.style.setProperty('--answer-offset', (bounds.top - answers.getBoundingClientRect().top) + 'px');
+    answers.style.setProperty('--answer-height', bounds.height + 'px');
+  }
+
+  function focusedRow() {
+    const focus = document.activeElement?.closest<HTMLElement>('summary:focus-visible');
+    return focus && answers.contains(focus) ? focus : null;
+  }
+
+  answers.addEventListener('pointerover', (event) => {
+    if (event.pointerType !== 'mouse') return;
+    const row = (event.target as Element).closest<HTMLElement>('summary');
+    if (row !== selected) follow(row);
+  });
+  answers.addEventListener('pointerleave', () => follow(focusedRow()));
+  answers.addEventListener('focusin', () => follow(focusedRow()));
+  answers.addEventListener('focusout', (event) => {
+    if (!answers.contains(event.relatedTarget as Node | null)) follow(null);
+  });
+  new ResizeObserver(() => { if (selected) follow(selected); }).observe(answers);
+}
+
 mountArrival();
 mountMasthead();
+mountQuestionLight();
 mountInstrument(document.querySelector<HTMLElement>('.instrument')!);
 mountPreviews(document.querySelector('.prints')!, reducedMotion);
 mountScenes();
 mountLight(document.querySelector('.field')!, document.querySelector('.hero')!, reducedMotion);
+mountStudioLight(document.querySelector('.point')!, reducedMotion);

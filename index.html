@@ -66,11 +66,12 @@
       </section>
 
       <section class="point transition-panel" id="point-of-view" aria-labelledby="pov-title">
+        <div class="point-surface" aria-hidden="true"><canvas></canvas></div>
         <div class="point-content">
           <p class="label">About the studio</p>
-          <h2 class="display" id="pov-title" data-chapter-title>
+          <h2 class="display" id="pov-title" aria-label="Your reputation arrives first." data-chapter-title>
             <span class="type-line"><span class="type-ink">Your reputation</span></span>
-            <span class="type-line"><em class="type-ink">arrives first<span class="type-stop"><span class="type-stop__dot">.</span><span class="type-stop__echo" aria-hidden="true">.</span><span class="type-stop__echo" aria-hidden="true">.</span></span></em></span>
+            <span class="type-line"><em class="type-ink"><span class="arrival-word">arrives</span> <span class="arrival-word">first<span class="type-stop"><span class="type-stop__dot">.</span><span class="type-stop__echo" aria-hidden="true">.</span><span class="type-stop__echo" aria-hidden="true">.</span></span></span></em></span>
           </h2>
           <div class="point-copy">
             <p class="point-lead">A recommendation opens the door.</p>
@@ -81,6 +82,7 @@
     </div>
 
     <section class="method transition-panel" id="approach" aria-labelledby="method-title">
+      <div class="chapter-light method-light" aria-hidden="true"></div>
       <header class="chapter-head">
         <h2 class="display" id="method-title" data-chapter-title>
           <span class="type-line"><span class="type-ink">How we <em>work.</em></span></span>
@@ -93,17 +95,22 @@
             <div class="stage-pass stage-direction" data-process-art="direction"><i></i><i></i><i></i><b></b></div>
             <div class="stage-pass stage-edit" data-process-art="edit"><span>The work</span><span>The decision</span><span>The detail</span></div>
             <div class="stage-pass stage-design" data-process-art="design">
-              <div class="rhythm-study">
-                <div class="rhythm-wide"><img src="/flagship/media/studio-bespoke-2.webp" alt="" loading="lazy"></div>
-                <div class="rhythm-crop"><img src="/flagship/media/studio-bespoke-2.webp" alt="" loading="lazy"></div>
-                <span>Space first</span><span>Hold on the detail</span>
+              <div class="rhythm-monitor">
+                <div class="rhythm-window"><div class="rhythm-subject"><i></i></div></div>
+                <div class="rhythm-track">
+                  <span>Reveal</span><span>Hold</span><span>Detail</span>
+                  <i class="rhythm-playhead"></i>
+                </div>
               </div>
             </div>
             <div class="stage-pass stage-build" data-process-art="build">
-              <div class="visit-flow">
-                <span>Shared link</span><strong>Mira Villa</strong>
-                <span>Project page</span><strong>Drawing to doorway</strong>
-                <span>Enquiry</span><strong>Discuss a project</strong>
+              <div class="build-monitor">
+                <div class="build-viewport">
+                  <div class="build-nav"><b></b><i></i></div>
+                  <div class="build-content"><div></div><div class="build-lines"><i></i><i></i><i></i></div></div>
+                  <div class="build-focus"></div>
+                </div>
+                <div class="build-caption"><span>Wide viewport</span><span>Narrow viewport</span></div>
               </div>
             </div>
           </div>
@@ -128,14 +135,15 @@
           </article>
           <article class="process-step" id="build">
             <p class="label">Build</p>
-            <h3>Follow the visit through to enquiry.</h3>
-            <p>We build and test the experience from a shared link on a phone to the moment somebody decides to get in touch.</p>
+            <h3>Test it on real screens.</h3>
+            <p>We check how the layout reflows on a phone, how it responds to touch or a keyboard, and how clearly someone can find the way to enquire.</p>
           </article>
         </div>
       </div>
     </section>
 
     <section class="collection transition-panel" id="work" aria-labelledby="work-title">
+      <div class="chapter-light exhibition-light" aria-hidden="true"></div>
       <header class="chapter-head">
         <h2 class="display" id="work-title" data-chapter-title>
           <span class="type-line"><span class="type-ink">Selected <em>work.</em></span></span>
@@ -213,44 +221,41 @@
     </section>
 
     <section class="standard transition-panel" id="standard" aria-labelledby="standard-title">
+      <div class="chapter-light commission-light" aria-hidden="true"></div>
       <header class="standard-header">
         <h2 id="standard-title" class="display" data-chapter-title>
           <span class="type-line"><span class="type-ink">One link you can</span></span>
-          <span class="type-line"><em class="type-ink">send with confidence<span class="type-stop"><span class="type-stop__dot">.</span><span class="type-stop__echo" aria-hidden="true">.</span><span class="type-stop__echo" aria-hidden="true">.</span></span></em></span>
+          <span class="type-line"><em class="type-ink">send with confidence.</em></span>
         </h2>
-        <a class="scope-link" href="/commission/">See scope and timelines</a>
+        <p data-chapter-copy>A prospective client opens the link you shared. By the end of that first visit, they should be able to do three things.</p>
       </header>
-      <div class="commission-spread">
-        <aside class="commission-proof" aria-label="A flagship layout">
-          <div class="proof-layer proof-layer--back" aria-hidden="true"></div>
-          <div class="proof-layer proof-layer--mid" aria-hidden="true"></div>
-          <div class="proof-sheet">
-            <div class="proof-heading"><span>The practice</span><strong>Work with a point of view.</strong></div>
-            <a class="proof-gallery" href="#work"><span>Selected work</span></a>
-            <a class="proof-action" href="/commission/#enquire">Make an enquiry</a>
-          </div>
-        </aside>
-        <div class="standards">
-          <div><h3>Your position</h3><p>A clear account of who comes to you, what they trust you with and what makes your practice distinctive.</p></div>
-          <div><h3>Your evidence</h3><p>Selected work with the decisions and details a prospective client needs to assess it.</p></div>
-          <div><h3>Your destination</h3><p>A purpose-built website, tested on phones and desktops, with a direct route into a conversation.</p></div>
-        </div>
-      </div>
+      <ol class="visit-sequence" role="list">
+        <li><h3>Know what you do.</h3><p>See what kind of work you take on and how it relates to what they need.</p></li>
+        <li><h3>See how you think.</h3><p>Follow a real project from what you were asked to solve to the decisions that made the result.</p></li>
+        <li><h3>Know how to begin.</h3><p>Find out what to share with you so the first conversation can start with their project.</p></li>
+      </ol>
+      <a class="scope-link" href="/commission/">See scope and timelines</a>
     </section>
 
     <!-- studio-instrument -->
 
     <section class="questions transition-panel" id="questions" aria-labelledby="faq-title">
+      <div class="chapter-light question-light" aria-hidden="true"></div>
       <div class="question-grid">
         <h2 class="display" id="faq-title" data-chapter-title>
-          <span class="type-line"><span class="type-ink">Common</span></span>
-          <span class="type-line"><em class="type-ink">questions.</em></span>
+          <span class="type-line"><span class="type-ink">Before</span></span>
+          <span class="type-line"><em class="type-ink">we meet.</em></span>
         </h2>
         <div class="answers">
+          <div class="answer-light" aria-hidden="true"></div>
           <details><summary><span>Can we start with the work I already have?</span><i aria-hidden="true"></i></summary><p>Yes. Send the link or portfolio you currently share. We review the projects, photography and credentials you have, then identify what the site needs.</p></details>
           <details><summary><span>What if my name is the business?</span><i aria-hidden="true"></i></summary><p>A personal flagship is built around your practice, perspective and track record. It gives a referral one place to understand who they would be working with.</p></details>
+          <details><summary><span>What goes into a build?</span><i aria-hidden="true"></i></summary><p>We shape how you introduce the practice, organise the work and build the responsive site. We agree the pages, interactions and other production needs in the scope.</p></details>
+          <details><summary><span>Who will I work with?</span><i aria-hidden="true"></i></summary><p>You work directly with the studio lead who sets the creative direction and oversees the build.</p></details>
           <details><summary><span>Why do you quote per project?</span><i aria-hidden="true"></i></summary><p>We price each build around the material you have, the pages you need and the work required to bring them together. We agree the scope and fee before production.</p></details>
           <details><summary><span>How are scope and timing decided?</span><i aria-hidden="true"></i></summary><p>We agree the pages, content and production needs after reviewing your material. <a href="/commission/#section-cycle">See indicative timelines</a> on the commission page.</p></details>
+          <details><summary><span>What if I need a larger scope?</span><i aria-hidden="true"></i></summary><p>Tell us what the site needs to do. We can scope additional sites, interactive campaigns or ongoing design support around the brief.</p></details>
+          <details><summary><span>How do payments work?</span><i aria-hidden="true"></i></summary><p>A 50% deposit reserves the build slot. We agree the remaining payments and launch milestones in the proposal.</p></details>
         </div>
       </div>
     </section>

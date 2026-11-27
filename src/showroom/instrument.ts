@@ -35,6 +35,7 @@ export function mountInstrument(section: HTMLElement) {
   });
   light.addEventListener('input', () => {
     const dusk = Number(light.value) / 100;
+    section.style.setProperty('--study-dusk', String(dusk));
     view.style.setProperty('--exposure', String(1 - .39 * dusk));
     view.style.setProperty('--tint', String(.83 * dusk));
     view.style.setProperty('--saturation', String(1 - .27 * dusk));
