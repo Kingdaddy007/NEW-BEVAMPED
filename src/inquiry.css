@@ -1522,6 +1522,7 @@ body.inquiry-page {
   opacity: 1;
   pointer-events: auto;
   visibility: visible;
+  transition: opacity 0.4s ease;
 }
 
 .qual-modal-container {

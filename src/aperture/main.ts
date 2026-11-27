@@ -59,19 +59,9 @@ function mountMasthead() {
   dock();
 }
 
-const studioStudy = document.querySelector<HTMLDetailsElement>('.lab')!;
-const instrument = studioStudy.querySelector<HTMLElement>('.instrument')!;
-function openLinkedStudy() {
-  if (location.hash !== '#direct-the-space') return;
-  studioStudy.open = true;
-  instrument.scrollIntoView();
-}
-
 mountArrival();
 mountMasthead();
-mountInstrument(instrument);
-window.addEventListener('hashchange', openLinkedStudy);
-openLinkedStudy();
+mountInstrument(document.querySelector<HTMLElement>('.instrument')!);
 mountPreviews(document.querySelector('.prints')!, reducedMotion);
 mountScenes();
 mountLight(document.querySelector('.field')!, document.querySelector('.hero')!, reducedMotion);

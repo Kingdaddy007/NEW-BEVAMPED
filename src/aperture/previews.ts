@@ -14,7 +14,7 @@ export function mountPreviews(gallery: HTMLElement, reducedMotion: MediaQueryLis
     frame: figure.querySelector('.print-frame')!,
     video: figure.querySelector('video')!,
     button: figure.querySelector('.motion-preview')!,
-    project: figure.querySelector('.project-title a')!.textContent!.replace('↗', '').trim(),
+    project: figure.querySelector('.project-title a')!.textContent!.trim(),
     visible: 0,
     seen: false,
   }));

@@ -17,9 +17,9 @@ export function mountScenes() {
 
     mountHandoffs(wide);
     mountType(wide);
+    mountCommissionProof();
     const cleanProcess = processStage ? mountProcessStage() : undefined;
     if (wide) mountExhibition();
-    const cleanFooter = mountClosing();
     const cleanWheel = wide && wheel ? mountWheel() : undefined;
 
     function refresh() { ScrollTrigger.refresh(); }
@@ -29,7 +29,6 @@ export function mountScenes() {
     return () => {
       document.removeEventListener('toggle', refresh, true);
       cleanProcess?.();
-      cleanFooter();
       cleanWheel?.();
     };
   });
@@ -54,8 +53,8 @@ function mountHandoffs(wide: boolean) {
     { selector: '.method', left: .22, right: .83 },
     { selector: '.collection', left: .76, right: .23 },
     { selector: '.standard', left: .19, right: .86 },
+    { selector: '.instrument', left: .7, right: .27 },
     { selector: '.questions', left: .65, right: .78 },
-    { selector: '.closing', left: .83, right: .17 },
   ];
 
   for (const { selector, left, right } of panels) {
@@ -89,13 +88,28 @@ function mountType(wide: boolean) {
   for (const heading of document.querySelectorAll<HTMLElement>('[data-chapter-title]')) {
     if (heading.id === 'pov-title') continue;
 
-    gsap.from(heading.querySelectorAll('.type-ink'), {
+    const reveal = gsap.timeline({
+      scrollTrigger: { trigger: heading, start: 'top 86%', toggleActions: 'play none none reverse' },
+    });
+    reveal.from(heading.querySelectorAll('.type-ink'), {
       yPercent: 109,
       skewY: wide ? 3.5 : 1.8,
-      duration: .96,
-      stagger: .14,
+      duration: 1.26,
+      stagger: .23,
       ease: 'power3.out',
-      scrollTrigger: { trigger: heading, start: 'top 85%', toggleActions: 'play none none reverse' },
+    });
+    const copy = heading.parentElement?.querySelector(':scope > [data-chapter-copy]');
+    if (copy) reveal.from(copy, { y: 17, opacity: .28, duration: .91, ease: 'power2.out' }, .44);
+    animatePeriod(heading, reveal, 1.06);
+  }
+
+  for (const description of document.querySelectorAll('.process-step > p:last-child')) {
+    gsap.from(description, {
+      y: 14,
+      opacity: .38,
+      duration: .9,
+      ease: 'power2.out',
+      scrollTrigger: { trigger: description, start: 'top 87%', toggleActions: 'play none none reverse' },
     });
   }
 
@@ -120,10 +134,37 @@ function mountType(wide: boolean) {
   statement.from(pointCopy.children, {
     y: wide ? 24 : 14,
     opacity: 0,
-    stagger: .16,
-    duration: .42,
+    stagger: .2,
+    duration: .57,
     ease: 'power1.out',
   }, .57);
+
+  const period = gsap.timeline({
+    scrollTrigger: { trigger: pointTitle, start: 'top 62%', toggleActions: 'play none none reverse' },
+  });
+  animatePeriod(pointTitle, period, .15);
+}
+
+function animatePeriod(heading: HTMLElement, reveal: ReturnType<typeof gsap.timeline>, start: number) {
+  const stop = heading.querySelector('.type-stop');
+  if (!stop) return;
+
+  const echoes = stop.querySelectorAll('.type-stop__echo');
+  reveal.fromTo(echoes, { x: 0, y: 0, opacity: 0, scale: .7 }, {
+    x: (index: number) => index ? '.27em' : '-.18em',
+    y: (index: number) => index ? '-.24em' : '-.39em',
+    opacity: .63,
+    scale: .87,
+    duration: .34,
+    stagger: .06,
+    ease: 'power2.out',
+  }, start);
+  reveal.to(echoes, {
+    x: 0, y: 0, scale: 1, opacity: 0, stagger: .055, duration: .44, ease: 'power2.inOut',
+  }, start + .41);
+  reveal.fromTo(stop.querySelector('.type-stop__dot'), { opacity: 0, y: '-.22em', scale: .66 }, {
+    opacity: 1, y: 0, scale: 1, duration: .63, ease: 'back.out(1.85)',
+  }, start + .36);
 }
 
 function mountProcessStage() {
@@ -163,37 +204,27 @@ function mountProcessStage() {
 }
 
 function mountExhibition() {
-  for (const print of document.querySelectorAll<HTMLElement>('.print')) {
+  const prints = Array.from(document.querySelectorAll<HTMLElement>('.print'));
+  prints.forEach((print, index) => {
     const mount = print.querySelector('.print-mount');
-    gsap.fromTo(mount, { y: 38, clipPath: 'inset(5% 4% 5% 4%)' }, {
+    // The still and film share the same plane while the mounted print moves.
+    gsap.fromTo(mount, { y: 51, z: -68, rotateX: 11, rotateY: index % 2 ? -8 : 8, opacity: .64 }, {
       y: 0,
-      clipPath: 'inset(0% 0% 0% 0%)',
-      ease: 'power1.out',
-      scrollTrigger: { trigger: print, start: 'top 97%', end: 'top 59%', scrub: .3 },
+      z: 0,
+      rotateX: 0,
+      rotateY: 0,
+      opacity: 1,
+      ease: 'power2.out',
+      scrollTrigger: { trigger: print, start: 'top 96%', end: 'top 51%', scrub: .42 },
     });
-  }
+  });
 }
 
-function mountClosing() {
-  const closing = document.querySelector<HTMLElement>('.closing')!;
-  gsap.fromTo(closing, { '--beam': '16%', '--foot-rise': '13%' }, {
-    '--beam': '83%',
-    '--foot-rise': '0%',
-    ease: 'none',
-    scrollTrigger: { trigger: closing, start: 'top bottom', end: 'bottom bottom', scrub: .26 },
-  });
-
-  function catchLight(event: PointerEvent) {
-    if (event.pointerType !== 'mouse') return;
-    closing.style.setProperty('--beam-pointer', (event.clientX / innerWidth * 100) + '%');
-  }
-  function releaseLight() { closing.style.removeProperty('--beam-pointer'); }
-
-  closing.addEventListener('pointermove', catchLight);
-  closing.addEventListener('pointerleave', releaseLight);
-  return () => {
-    closing.removeEventListener('pointermove', catchLight);
-    closing.removeEventListener('pointerleave', releaseLight);
-    releaseLight();
-  };
+function mountCommissionProof() {
+  gsap.timeline({
+    scrollTrigger: { trigger: '.commission-spread', start: 'top 95%', end: 'top 50%', scrub: .43 },
+  })
+    .from('.commission-proof', { y: 42, opacity: .62, duration: 1, ease: 'power2.out' })
+    .from('.proof-layer--mid', { x: -11, rotation: -3, duration: .7, ease: 'power2.out' }, .15)
+    .from('.proof-layer--back', { x: -16, rotation: -5, duration: .78, ease: 'power2.out' }, .23);
 }

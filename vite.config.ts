@@ -7,10 +7,18 @@ export default defineConfig({
     name: 'studio-html',
     transformIndexHtml: {
       order: 'pre',
-      handler(html) {
+      handler(html, context) {
         for (const part of ['footer', 'instrument']) {
           const slot = `<!-- studio-${part} -->`;
-          if (html.includes(slot)) html = html.replace(slot, readFileSync(resolve(__dirname, 'src/showroom', part + '.html'), 'utf8'));
+          if (!html.includes(slot)) continue;
+          let markup = readFileSync(resolve(__dirname, 'src/showroom', part + '.html'), 'utf8');
+          if (part === 'footer') {
+            const onCommission = resolve(context.filename) === resolve(__dirname, 'commission/index.html');
+            const enquiry = onCommission ? 'mailto:hello@bevamped.studio' : '/commission/#enquire';
+            markup = markup.replace('__STUDIO_ENQUIRY__', enquiry);
+            html = html.replace('</head>', '  <link rel="stylesheet" href="/src/showroom/footer.css">\n</head>');
+          }
+          html = html.replace(slot, markup);
         }
         return html;
       },

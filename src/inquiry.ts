@@ -64,7 +64,7 @@ function initLoader() {
   if (!loaderScreen) return;
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReducedMotion) {
+  if (prefersReducedMotion || document.getElementById(location.hash.slice(1))) {
     gsap.set(loaderScreen, { display: 'none' });
     gsap.set('.hero-word, .hero-subtext, .hero-capabilities', {
       y: '0%',
@@ -504,99 +504,6 @@ function initFaqAnimations() {
   });
 }
 
-// 9. Contact Section Animations
-function initContactAnimations() {
-  const headline = document.querySelector('.contact-title.split-reveal');
-  if (headline) {
-    const text = headline.textContent || '';
-    headline.innerHTML = '';
-    const words = text.split(' ');
-    
-    words.forEach((word, wordIndex) => {
-      const maskSpan = document.createElement('span');
-      maskSpan.style.display = 'inline-block';
-      maskSpan.style.overflow = 'hidden';
-      maskSpan.style.marginRight = wordIndex === words.length - 1 ? '0' : '0.25em';
-      maskSpan.style.paddingBottom = '0.1em';
-      maskSpan.style.marginBottom = '-0.1em';
-      maskSpan.style.verticalAlign = 'top';
-
-      const wordSpan = document.createElement('span');
-      wordSpan.textContent = word;
-      wordSpan.classList.add('contact-word');
-      // Set initial state via CSS variable or inline style for GSAP to animate from
-      wordSpan.style.display = 'inline-block';
-      wordSpan.style.transform = 'translateY(110%)';
-      wordSpan.style.opacity = '0';
-      
-      maskSpan.appendChild(wordSpan);
-      headline.appendChild(maskSpan);
-    });
-
-    gsap.to('.contact-word', {
-      y: '0%',
-      opacity: 1,
-      duration: 1.0,
-      stagger: 0.05,
-      ease: 'power3.out',
-      scrollTrigger: {
-        trigger: '.pre-footer-contact',
-        start: 'top 60%',
-        toggleActions: 'play none none reverse'
-      }
-    });
-  }
-}
-
-// 10. Footer Curtain Reveal / Parallax
-function initFooterParallax() {
-  // Select the inner grid and watermark to parallax them upwards as the footer enters
-  gsap.from('.footer-grid, .footer-watermark', {
-    yPercent: -40,
-    scale: 0.95,
-    ease: 'none',
-    scrollTrigger: {
-      trigger: '.negative-footer',
-      start: 'top bottom', // when top of footer hits bottom of viewport
-      end: 'bottom bottom', // when bottom of footer hits bottom of viewport
-      scrub: true
-    }
-  });
-}
-
-// 11. CTA Parallax Reveal
-function initCTAParallax() {
-  let mm = gsap.matchMedia();
-
-  // Desktop: Deep parallax
-  mm.add("(min-width: 1024px)", () => {
-    gsap.from('.contact-video-bg, .contact-content-overlay', {
-      yPercent: -30,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: '.pre-footer-contact',
-        start: 'top bottom',
-        end: 'top top',
-        scrub: true
-      }
-    });
-  });
-
-  // Mobile: Subtle parallax, preventing heavy top cutoff
-  mm.add("(max-width: 1023px)", () => {
-    gsap.from('.contact-video-bg, .contact-content-overlay', {
-      yPercent: -10,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: '.pre-footer-contact',
-        start: 'top bottom',
-        end: 'top top',
-        scrub: true
-      }
-    });
-  });
-}
-
 // 12. Menu Overlay Animation
 function initMenuOverlay() {
   const menuBtn = document.querySelector('.btn-menu');
@@ -744,9 +651,6 @@ document.addEventListener('DOMContentLoaded', () => {
     initProcessTextReveal();
     initFoundationTextReveal();
     initFaqAnimations();
-    initContactAnimations();
-    initCTAParallax();
-    initFooterParallax();
   });
 });
 
@@ -754,12 +658,11 @@ document.addEventListener('DOMContentLoaded', () => {
 function initQualificationModal() {
   const modalOverlay = document.getElementById('qual-modal-overlay');
   const modalContainer = document.querySelector('.qual-modal-container');
-  const btnClose = document.querySelector('.btn-qual-close');
-  // Only grab CTA buttons OUTSIDE the modal — nav, engagement cards, pre-footer
-  const triggerBtns = document.querySelectorAll(
+  const btnClose = document.querySelector<HTMLButtonElement>('.btn-qual-close');
+  const triggerBtns = document.querySelectorAll<HTMLElement>(
     '.inquiry-nav .btn-cta-main, .inquiry-nav .btn-cta-icon,' +
     '.engage-card .btn-cta-main, .engage-card .btn-cta-icon,' +
-    '.contact-cta-wrapper .btn-cta-main, .contact-cta-wrapper .btn-cta-icon'
+    '[data-open-enquiry]'
   );
   
   const steps = document.querySelectorAll('.qual-step');
@@ -768,6 +671,7 @@ function initQualificationModal() {
   if (!modalOverlay || !modalContainer) return;
 
   let currentStep = 1;
+  let returnFocus: HTMLElement | null = null;
   const formData = {
     scope: '',
     timeline: '',
@@ -775,7 +679,9 @@ function initQualificationModal() {
   };
 
   // Open Modal
-  const openModal = () => {
+  const openModal = (trigger: HTMLElement | null) => {
+    if (modalOverlay.classList.contains('is-active')) return;
+    returnFocus = trigger;
     // Reset to step 1
     currentStep = 1;
     modalContainer.classList.remove('is-cal-step');
@@ -805,7 +711,18 @@ function initQualificationModal() {
     }
     
     modalOverlay.classList.add('is-active');
-    gsap.fromTo(modalContainer, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'power3.out' });
+    modalOverlay.setAttribute('aria-hidden', 'false');
+    gsap.fromTo(modalContainer, { y: 40, opacity: 0 }, {
+      y: 0,
+      opacity: 1,
+      duration: 0.6,
+      ease: 'power3.out',
+      onComplete: () => {
+        if (modalOverlay.classList.contains('is-active') && !modalOverlay.contains(document.activeElement)) {
+          btnClose?.focus({ preventScroll: true });
+        }
+      },
+    });
   };
 
   // Close Modal
@@ -814,6 +731,8 @@ function initQualificationModal() {
       y: 40, opacity: 0, duration: 0.4, ease: 'power3.in',
       onComplete: () => {
         modalOverlay.classList.remove('is-active');
+        returnFocus?.focus({ preventScroll: true });
+        modalOverlay.setAttribute('aria-hidden', 'true');
       }
     });
   };
@@ -821,10 +740,32 @@ function initQualificationModal() {
   triggerBtns.forEach(btn => btn.addEventListener('click', (e) => {
     // Prevent default if it's inside a link
     e.preventDefault();
-    openModal();
+    openModal(btn);
   }));
   
   btnClose?.addEventListener('click', closeModal);
+  document.addEventListener('keydown', (event) => {
+    if (!modalOverlay.classList.contains('is-active')) return;
+    if (event.key === 'Escape') {
+      closeModal();
+      return;
+    }
+    if (event.key !== 'Tab') return;
+
+    const focusable = Array.from(modalContainer.querySelectorAll<HTMLElement>('button, a[href], input, iframe'))
+      .filter((element) => element.tabIndex >= 0 && !element.matches(':disabled') &&
+        !element.closest('.qual-step:not(.active)') && getComputedStyle(element).visibility === 'visible' &&
+        element.getClientRects().length);
+    const first = focusable[0];
+    const last = focusable.at(-1);
+    if (!first || !last) return;
+    const current = document.activeElement;
+    const atEdge = event.shiftKey ? current === first : current === last;
+    if (atEdge || !modalContainer.contains(current)) {
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
+    }
+  });
 
   const updateSteps = () => {
     steps.forEach((step, index) => {
@@ -889,6 +830,16 @@ function initQualificationModal() {
       }
     }, 100);
   };
+
+  function openLinkedEnquiry() {
+    if (location.hash !== '#enquire') return;
+    const trigger = document.querySelector<HTMLElement>('[data-open-enquiry]');
+    history.replaceState(history.state, '', location.pathname + location.search + '#section-build');
+    openModal(trigger);
+  }
+
+  openLinkedEnquiry();
+  window.addEventListener('hashchange', openLinkedEnquiry);
 }
 
 // 14. Page Exit Shutter Transition
