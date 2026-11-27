@@ -44,7 +44,11 @@ const fragmentSource = `
     pixel += dot(pixel, pixel.yzx + 33.33);
     float grain = fract((pixel.x + pixel.y) * pixel.z) - .5;
     colour += grain * .025;
-    gl_FragColor = vec4(colour, 1.);
+    // Grade the two glass planes into the flagship ink, plum and pale bronze.
+    float exposure = dot(colour, vec3(.21, .72, .07));
+    vec3 glass = mix(vec3(.112, .083, .105), vec3(.46, .372, .344), smoothstep(.075, .46, exposure));
+    glass += vec3(.32, .23, .15) * smoothstep(.40, .73, exposure);
+    gl_FragColor = vec4(glass, 1.);
   }
 `;
 

@@ -1,6 +1,6 @@
 /* The photograph and its controls are always present in the studio chapter. */
 .instrument {
-  --surface: linear-gradient(134deg, #222e36 16%, #283840 68%, #1e292f 100%);
+  --surface: linear-gradient(134deg, #32262e 16%, #3b2d36 68%, #2c2128 100%);
   --study-dusk: 0;
   color: #f2eddf;
 }
@@ -9,9 +9,9 @@
 
 .studio-light::before {
   inset: -24% -17% -19%;
-  background: linear-gradient(180deg, #bfd7dc00 8%, #a9c9d247 39%, #a9c9d228 72%, #a9c9d200 99%),
-    linear-gradient(90deg, transparent 49%, #b0c9d143 49.2%, #b0c9d158 64%,
-      #b0c9d100 64.3%, #b0c9d100 66%, #b0c9d150 66.4%, #b0c9d130 79%, transparent 79.6%);
+  background: linear-gradient(180deg, #d6cec500 8%, #c9beb247 39%, #c9beb228 72%, #c9beb200 99%),
+    linear-gradient(90deg, transparent 49%, #cbc1b643 49.2%, #cbc1b658 64%,
+      #cbc1b600 64.3%, #cbc1b600 66%, #cbc1b650 66.4%, #cbc1b630 79%, transparent 79.6%);
   clip-path: polygon(49% 5%, 80% 5%, 83% 48%, 88% 92%, 41% 92%);
   transform: translateY(var(--light-drift, 0%)) translateX(calc(var(--study-dusk) * 7%)) skewX(-21deg) rotate(-5deg);
   opacity: calc(1 - var(--study-dusk) * .52);
@@ -20,7 +20,7 @@
 }
 
 .studio-light::after {
-  background: conic-gradient(from 204deg at 86% 0%, #283a3d0a 0deg, #0e19235e 23deg, #0e192315 27deg, transparent 33deg),
+  background: conic-gradient(from 204deg at 86% 0%, #392c350a 0deg, #1c151a5e 23deg, #1c151a15 27deg, transparent 33deg),
     radial-gradient(ellipse 45% 53% at 75% 68%, #ab785855, transparent 89%);
   transform: translateY(calc(var(--light-drift, 0%) * -.6));
   opacity: calc(.38 + var(--study-dusk) * .62);
@@ -114,7 +114,7 @@
 }
 
 .console button[aria-pressed="true"] { background: #ead4be; color: #30242a; border-color: #ead4be; }
-.console button:hover:not([aria-pressed="true"]) { background: #4b5960; border-color: #e9d3bc; }
+.console button:hover:not([aria-pressed="true"]) { background: #5f504c; border-color: #e9d3bc; }
 .observation { margin-top: 15px; max-width: 58ch; min-height: 2.8em; color: #eae4d8; font-size: clamp(16px, 1.32vw, 22px); }
 
 /* The project pages also use this class for their motion studies. */

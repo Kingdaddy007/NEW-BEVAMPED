@@ -7,20 +7,23 @@ gsap.registerPlugin(ScrollTrigger);
 export function mountScenes() {
   const media = gsap.matchMedia();
   media.add({
+    always: "all",
     motion: '(prefers-reduced-motion: no-preference)',
     wide: '(min-width: 801px) and (min-height: 580px)',
+    tall: '(min-height: 510px)',
     wheel: '(hover: hover) and (pointer: fine)',
     processStage: '(min-width: 861px) and (min-height: 680px)',
   }, (context) => {
     const { motion, wide, wheel, processStage } = context.conditions!;
-    if (!motion) return;
+    const restoreArt = processStage && motion ? undefined : placeProcessArt();
+    if (!motion) return restoreArt;
 
     const cleanCuts = mountHandoffs(wide);
     mountSurfaces(wide);
     mountType(wide);
-    mountVisit(wide);
+    const restoreVisit = mountVisit(wide);
     const cleanProcess = processStage ? mountProcessStage() : undefined;
-    if (wide) mountExhibition();
+    mountExhibition(wide);
     const cleanWheel = wide && wheel ? mountWheel() : undefined;
 
     function refresh() { ScrollTrigger.refresh(); }
@@ -29,7 +32,9 @@ export function mountScenes() {
 
     return () => {
       document.removeEventListener('toggle', refresh, true);
+      restoreArt?.();
       cleanCuts();
+      restoreVisit?.();
       cleanProcess?.();
       cleanWheel?.();
     };
@@ -63,21 +68,11 @@ function handoff(panel: HTMLElement, wide: boolean) {
 }
 
 function mountHandoffs(wide: boolean) {
-  const straightCuts = [
-    { selector: '.method', left: .29, right: .79 },
-    { selector: '.collection', left: .78, right: .24 },
-    { selector: '.standard', left: .23, right: .78 },
-    { selector: '.instrument', left: .68, right: .22 },
-  ];
-
-  for (const { selector, left, right } of straightCuts) {
-    const panel = document.querySelector<HTMLElement>(selector)!;
-    handoff(panel, wide).to(panel, {
-      '--cut-left': wide ? left : .65 + left * .35,
-      '--cut-right': wide ? right : .65 + right * .35,
-      ease: 'power1.inOut',
-    });
-  }
+  const chapters = Array.from(document.querySelectorAll<HTMLElement>('.method, .collection, .standard, .instrument'));
+  chapters.forEach((panel, index) => {
+    const reverse = index % 2 === 1;
+    bendEdge(panel, handoff(panel, wide), reverse ? .18 : .85, reverse ? .79 : .24, .55, .95);
+  });
 
   const about = document.querySelector<HTMLElement>('.point')!;
   const questions = document.querySelector<HTMLElement>('.questions')!;
@@ -92,7 +87,7 @@ function mountHandoffs(wide: boolean) {
   bendEdge(questions, fromStudy, .68, .34, .69, .88);
   fromStudy.fromTo('.question-grid', { y: wide ? 65 : 24 }, { y: 0 }, 0);
 
-  return () => [about, questions].forEach((panel) => panel.style.removeProperty('--cut-outline'));
+  return () => [...chapters, about, questions].forEach((panel) => panel.style.removeProperty('--cut-outline'));
 }
 
 function bendEdge(panel: HTMLElement, timeline: ReturnType<typeof gsap.timeline>, start: number, end: number, breadth: number, depth: number) {
@@ -154,7 +149,7 @@ function mountType(wide: boolean) {
     if (copy) reveal.from(copy, { y: 17, opacity: .45, duration: .91, ease: 'power2.out' }, .54);
   }
 
-  for (const description of document.querySelectorAll('.process-step > p:last-child')) {
+  for (const description of document.querySelectorAll('.process-step > p:not(.label)')) {
     gsap.from(description, {
       y: 14,
       opacity: .46,
@@ -201,6 +196,31 @@ function mountAboutType(wide: boolean) {
     .to(echoes, { x: 0, y: 0, opacity: 0, scale: .54, duration: .52, stagger: .06, ease: 'power2.inOut' }, 1.77);
 }
 
+// Compact layouts put each original demonstration beside its own explanation.
+function placeProcessArt() {
+  const source = document.querySelector<HTMLElement>('.process-stage .stage-glass')!;
+  const plates = Array.from(source.querySelectorAll<HTMLElement>('[data-process-art]'));
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      entry.target.toggleAttribute('data-visible', entry.isIntersecting);
+    }
+  }, { threshold: .28 });
+  const frames = plates.map(plate => {
+    const frame = document.createElement('div');
+    frame.className = 'process-illustration stage-glass';
+    frame.setAttribute('aria-hidden', 'true');
+    document.getElementById(plate.dataset.processArt!)!.append(frame);
+    frame.append(plate);
+    observer.observe(frame);
+    return frame;
+  });
+  return () => {
+    observer.disconnect();
+    source.append(...plates);
+    frames.forEach(frame => frame.remove());
+  };
+}
+
 function mountProcessStage() {
   const process = document.querySelector<HTMLElement>('.process')!;
   const stage = process.querySelector<HTMLElement>('.process-stage')!;
@@ -237,49 +257,41 @@ function mountProcessStage() {
   return () => steps.forEach((step) => step.classList.remove('is-current'));
 }
 
-function mountExhibition() {
-  const prints = Array.from(document.querySelectorAll<HTMLElement>('.print'));
+function mountExhibition(wide: boolean) {
+  const prints = document.querySelectorAll<HTMLElement>('.print');
   prints.forEach((print, index) => {
     const mount = print.querySelector('.print-mount');
-    // The still and film share the same plane while the mounted print moves.
-    gsap.fromTo(mount, { y: 54, z: -74, rotateX: 12, rotateY: index % 2 ? -9 : 9, opacity: .68 }, {
-      y: 0,
-      z: 0,
-      rotateX: 0,
-      rotateY: 0,
-      opacity: 1,
-      ease: 'power2.out',
-      scrollTrigger: { trigger: print, start: 'top 96%', end: 'top 51%', scrub: .42 },
+    const side = index % 2 ? 1 : -1;
+    const turn = gsap.timeline({
+      scrollTrigger: { trigger: print, start: 'top bottom', end: 'bottom top', scrub: wide ? .34 : .17 },
+      defaults: { ease: 'sine.inOut' },
     });
+    turn.fromTo(mount, {
+      rotationY: side * (wide ? 31 : 19), rotationX: 10, rotationZ: side * 3,
+      xPercent: side * (wide ? 12 : 4), z: wide ? -105 : -48,
+    }, { rotationY: 0, rotationX: 0, rotationZ: 0, xPercent: 0, z: 0, duration: .34 })
+      .to(mount, { rotationY: -side * (wide ? 18 : 11), rotationX: -5, xPercent: -side * 3, z: -35, duration: .30 }, .70);
   });
 }
 
 function mountVisit(wide: boolean) {
-  const sequence = document.querySelector<HTMLOListElement>('.visit-sequence')!;
-  if (wide) {
-    gsap.fromTo('.standard-header', { clipPath: 'inset(-4% -5% -12% -5%)' }, {
-      clipPath: 'inset(0% -5% 97% -5%)',
-      y: -65,
-      opacity: .32,
-      ease: 'power1.inOut',
-      scrollTrigger: { trigger: sequence, start: 'top 51%', end: 'top 22%', scrub: .36 },
-    });
-  }
-  gsap.fromTo(sequence, { '--visit-progress': 0 }, {
-    '--visit-progress': 1,
-    ease: 'none',
-    scrollTrigger: { trigger: sequence, start: 'top 75%', end: 'bottom 55%', scrub: .37 },
-  });
+  const passage = document.querySelector<HTMLElement>('.visit-passage')!;
+  const spreads = Array.from(passage.querySelectorAll<HTMLElement>('li'));
+  const stage = passage.querySelector<HTMLElement>('.visit-stage')!;
+  if (innerHeight < 510) return;
 
-  for (const row of sequence.children) {
-    ScrollTrigger.create({ trigger: row, start: 'top 72%', end: 'bottom 34%', toggleClass: 'in-view' });
-    gsap.from(row.children, {
-      y: wide ? 27 : 13,
-      opacity: .54,
-      stagger: .11,
-      duration: .98,
-      ease: 'power2.out',
-      scrollTrigger: { trigger: row, start: 'top 82%', toggleActions: 'play none none reverse' },
-    });
+  passage.classList.add('is-directed');
+  const turns = gsap.timeline({
+    scrollTrigger: { trigger: passage, start: 'top top', end: 'bottom bottom', scrub: .24, invalidateOnRefresh: true },
+  });
+  for (let index = 1; index < spreads.length; index++) {
+    const at = index - .58;
+    turns.to(spreads[index - 1], { yPercent: -22, opacity: 0, duration: .40 }, at)
+      .fromTo(spreads[index], { clipPath: 'inset(100% 0 0 0)', yPercent: 16 }, {
+        clipPath: 'inset(0% 0 0 0)', yPercent: 0, duration: .46, ease: 'power2.out',
+      }, at + .15);
   }
+  turns.fromTo(stage, { '--iris-turn': '-34deg', '--blade-spread': wide ? '12%' : '8%' },
+    { '--iris-turn': '115deg', '--blade-spread': '38%', ease: 'none', duration: 2.4 }, 0);
+  return () => passage.classList.remove('is-directed');
 }
