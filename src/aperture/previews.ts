@@ -1,3 +1,5 @@
+import { getMotionState, subscribeMotionState, type MotionState } from '../utils/motion-contract';
+
 interface Preview {
   figure: HTMLElement;
   frame: HTMLElement;
@@ -8,18 +10,22 @@ interface Preview {
   seen: boolean;
 }
 
-export function mountPreviews(gallery: HTMLElement, reducedMotion: MediaQueryList) {
-  const previews = Array.from(gallery.querySelectorAll<HTMLElement>('.print'), (figure): Preview => ({
-    figure,
-    frame: figure.querySelector('.print-frame')!,
-    video: figure.querySelector('video')!,
-    button: figure.querySelector('.motion-preview')!,
-    project: figure.querySelector('.project-title a')!.textContent!.trim(),
-    visible: 0,
-    seen: false,
-  }));
-  const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-  const byFrame = new Map(previews.map((preview) => [preview.frame, preview]));
+export function mountPreviews(gallery: HTMLElement) {
+  const previews = Array.from(
+    gallery.querySelectorAll<HTMLElement>('.print'),
+    (figure): Preview => ({
+      figure,
+      frame: figure.querySelector('.print-frame')!,
+      video: figure.querySelector('video')!,
+      button: figure.querySelector('.motion-preview')!,
+      project: figure.querySelector('.project-title a')!.textContent!.trim(),
+      visible: 0,
+      seen: false,
+    }),
+  );
+
+  let motionState: MotionState = getMotionState();
+  const byFrame = new Map(previews.map(preview => [preview.frame, preview]));
   let active: { preview: Preview; manual: boolean } | undefined;
   let scheduled = 0;
 
@@ -61,14 +67,16 @@ export function mountPreviews(gallery: HTMLElement, reducedMotion: MediaQueryLis
   function update() {
     scheduled = 0;
 
-    if (document.hidden || (active && active.preview.visible < .12)) stop();
-    if (active || document.hidden || reducedMotion.matches || saveData) return;
+    if (document.hidden || (active && active.preview.visible < 0.12)) stop();
+    const canAutoplay =
+      (!motionState.reduced && !motionState.saveData) || motionState.explicitMediaAllowed;
+    if (active || document.hidden || !canAutoplay) return;
 
-    const centre = innerHeight * .54;
+    const centre = innerHeight * 0.54;
     let nearest: Preview | undefined;
     let shortestDistance = Infinity;
     for (const preview of previews) {
-      if (preview.seen || preview.visible < .54) continue;
+      if (preview.seen || preview.visible < 0.54) continue;
       const rect = preview.frame.getBoundingClientRect();
       const distance = Math.abs(rect.top + rect.height / 2 - centre);
       if (distance < shortestDistance) {
@@ -84,14 +92,17 @@ export function mountPreviews(gallery: HTMLElement, reducedMotion: MediaQueryLis
     if (!scheduled) scheduled = requestAnimationFrame(update);
   }
 
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      const preview = byFrame.get(entry.target as HTMLElement)!;
-      preview.visible = entry.intersectionRatio;
-      if (!entry.isIntersecting) preview.seen = false;
-    }
-    schedule();
-  }, { rootMargin: '-62px 0px -4% 0px', threshold: [0, .12, .54, .78, 1] });
+  const observer = new IntersectionObserver(
+    entries => {
+      for (const entry of entries) {
+        const preview = byFrame.get(entry.target as HTMLElement)!;
+        preview.visible = entry.intersectionRatio;
+        if (!entry.isIntersecting) preview.seen = false;
+      }
+      schedule();
+    },
+    { rootMargin: '-62px 0px -4% 0px', threshold: [0, 0.12, 0.54, 0.78, 1] },
+  );
 
   for (const preview of previews) {
     updateButton(preview, 'Preview motion');
@@ -116,8 +127,9 @@ export function mountPreviews(gallery: HTMLElement, reducedMotion: MediaQueryLis
   }
 
   document.addEventListener('visibilitychange', schedule);
-  reducedMotion.addEventListener('change', () => {
-    if (reducedMotion.matches) stop();
+  subscribeMotionState(state => {
+    motionState = state;
+    if (state.reduced && !state.explicitMediaAllowed) stop();
     schedule();
   });
 }

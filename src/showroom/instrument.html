@@ -1,22 +1,36 @@
 <section class="instrument transition-panel" id="direct-the-space" aria-labelledby="instrument-title">
   <span class="route-anchor" id="studio-lab" aria-hidden="true"></span>
+  <div class="chapter-halo" aria-hidden="true"></div>
   <div class="chapter-light studio-light" aria-hidden="true"></div>
   <header class="chapter-head instrument-heading">
-    <h2 class="display" id="instrument-title" data-chapter-title>
-      <span class="type-line"><span class="type-ink">Direct the <em>space.</em></span></span>
-    </h2>
-    <p data-chapter-copy>What should someone notice first? Move from a wide shot to a detail, then try the same room with a different layout or light.</p>
+    <div>
+      <p class="label instrument-eyebrow">Interactive studio · Try it live</p>
+      <h2 class="display" id="instrument-title" data-chapter-title>
+        <span class="type-line"><span class="type-ink">Direct the <em>space<span class="type-dot">.</span></em></span></span>
+      </h2>
+    </div>
+    <div class="instrument-intro-copy">
+      <p data-chapter-copy>Presentation changes what a visitor notices first. Adjust the framing, layout and light below to test how the same room reads before you ever write a word.</p>
+      <div class="instrument-nav-hints">
+        <a class="instrument-skip-link" href="#standard">← Back to overview</a>
+        <a class="instrument-skip-link" href="#questions">Continue to questions ↓</a>
+      </div>
+    </div>
   </header>
   <div class="instrument-workspace">
-    <div>
+    <div class="instrument-stage-col">
       <div class="composition" data-layout="cover">
         <div class="photo-bay">
-          <div class="camera"><img src="/more-than-a-gallery/principles/restraint-1600.webp" alt="Low sofa beside a wall cut by diagonal sunlight" loading="lazy"></div>
+          <div class="camera"><img src="/more-than-a-gallery/principles/restraint-1600.webp" alt="Low sofa beside a wall cut by diagonal sunlight" loading="lazy" decoding="async"></div>
           <div class="grade"></div>
+          <div class="composition-veil" aria-hidden="true"></div>
         </div>
         <div class="plate-type"><small>Room study</small><strong>Shadow wall</strong></div>
       </div>
-      <p class="observation" aria-live="polite" aria-atomic="true">The wide frame lets you follow the diagonal light from the floor to the wall.</p>
+      <div class="observation-bar">
+        <p class="observation" aria-live="polite" aria-atomic="true">The wide frame lets you follow the diagonal light from the floor to the wall.</p>
+        <button type="button" class="instrument-reset" data-instrument-reset>Reset view</button>
+      </div>
     </div>
     <div class="console" role="group" aria-label="Art direction controls">
       <label for="framing">Framing <span><i>Wide</i><i>Detail</i></span><input id="framing" type="range" value="0" min="0" max="100"></label>

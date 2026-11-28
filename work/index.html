@@ -16,57 +16,92 @@
   <a class="skip" href="#main">Skip to content</a>
   <!-- studio-masthead -->
   <main id="main">
+    <div class="work-atmosphere" aria-hidden="true"></div>
     <canvas class="page-optics" data-optics="work" aria-hidden="true" hidden></canvas>
+
     <header class="work-cover">
+      <p class="label">Selected work</p>
       <h1 data-reveal><span class="type-line"><span class="type-ink">The <em>work.</em></span></span></h1>
-      <p>Websites built around the character of the work they introduce.</p>
+      <p>Four websites shaped around the architecture, pacing, and decisions of the practices they introduce.</p>
     </header>
+
     <section class="work-index" aria-label="Project index">
-      <article class="index-project">
-        <a href="/work/quantum-africa/" class="index-project__link" aria-labelledby="title-quantum-africa action-quantum-africa">
-          <div class="index-project__media">
-            <div class="index-project__image"><img src="/aperture/quantum-cover.webp" alt="Hands lifting a virtual reality headset" fetchpriority="high" decoding="async"></div>
-            <span class="index-project__cursor" aria-hidden="true">View project</span>
+      <article class="index-project" data-work-entry>
+        <a href="/work/quantum-africa/" class="index-project__link" data-transition="project" aria-labelledby="title-quantum-africa action-quantum-africa">
+          <div class="index-project__media" data-pointer-light>
+            <div class="index-project__image">
+              <img src="/aperture/quantum-cover.webp" alt="Hands lifting a virtual reality headset over a sunlit architectural courtyard" fetchpriority="high" decoding="async">
+              <video data-case-preview data-media-title="Quantum Africa" data-src="/aperture/clips/quantum-work-preview.mp4" poster="/aperture/quantum-cover.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+            </div>
+            <span class="index-project__edge-light" aria-hidden="true"></span>
           </div>
           <div class="index-project__title">
-            <div><p class="label">Event website</p><h2 id="title-quantum-africa">Quantum Africa</h2></div>
-            <span class="index-project__action" id="action-quantum-africa">View project</span>
+            <div class="index-project__meta">
+              <p class="label">Summit website redesign · Lagos</p>
+              <h2 id="title-quantum-africa">Quantum Africa</h2>
+              <p class="index-project__summary">A moving invitation that takes visitors from headset lens to property.</p>
+            </div>
+            <span class="index-project__action" id="action-quantum-africa">Explore project</span>
           </div>
         </a>
       </article>
-      <article class="index-project">
-        <a href="/work/studio-bespoke/" class="index-project__link" aria-labelledby="title-studio-bespoke action-studio-bespoke">
-          <div class="index-project__media">
-            <div class="index-project__image"><img src="/aperture/bespoke.webp" alt="Mira Villa elevation opening into the finished interior" loading="lazy" decoding="async"></div>
-            <span class="index-project__cursor" aria-hidden="true">View project</span>
+
+      <article class="index-project" data-work-entry>
+        <a href="/work/studio-bespoke/" class="index-project__link" data-transition="project" aria-labelledby="title-studio-bespoke action-studio-bespoke">
+          <div class="index-project__media" data-pointer-light>
+            <div class="index-project__image">
+              <img src="/flagship/media/studio-bespoke-screen.webp" alt="Opening sunlit living room of the Studio Bespoke website concept" loading="lazy" decoding="async">
+              <video data-case-preview data-media-title="Studio Bespoke" data-src="/aperture/clips/bespoke-work-preview.mp4" poster="/flagship/media/studio-bespoke-screen.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+            </div>
+            <span class="index-project__edge-light" aria-hidden="true"></span>
           </div>
           <div class="index-project__title">
-            <div><p class="label">Independent website concept</p><h2 id="title-studio-bespoke">Studio Bespoke</h2></div>
-            <span class="index-project__action" id="action-studio-bespoke">View project</span>
+            <div class="index-project__meta">
+              <p class="label">Independent website concept</p>
+              <h2 id="title-studio-bespoke">Studio Bespoke</h2>
+              <p class="index-project__summary">An architectural portfolio pairing finished rooms with the drawings behind them.</p>
+            </div>
+            <span class="index-project__action" id="action-studio-bespoke">Explore project</span>
           </div>
         </a>
       </article>
-      <article class="index-project">
-        <a href="/work/laterite/" class="index-project__link" aria-labelledby="title-laterite action-laterite">
-          <div class="index-project__media">
-            <div class="index-project__image"><img src="/aperture/laterite.webp" alt="The Laterite wordmark opening onto a timber interior" loading="lazy" decoding="async"></div>
-            <span class="index-project__cursor" aria-hidden="true">View project</span>
+
+      <article class="index-project" data-work-entry>
+        <a href="/work/laterite/" class="index-project__link" data-transition="project" aria-labelledby="title-laterite action-laterite">
+          <div class="index-project__media" data-pointer-light>
+            <div class="index-project__image">
+              <img src="/flagship/media/laterite-screen.webp" alt="The Laterite wordmark opening onto a sunlit timber interior" loading="lazy" decoding="async">
+              <video data-case-preview data-media-title="Laterite" data-src="/aperture/clips/laterite-work-preview.mp4" poster="/flagship/media/laterite-screen.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+            </div>
+            <span class="index-project__edge-light" aria-hidden="true"></span>
           </div>
           <div class="index-project__title">
-            <div><p class="label">Independent website concept</p><h2 id="title-laterite">Laterite</h2></div>
-            <span class="index-project__action" id="action-laterite">View project</span>
+            <div class="index-project__meta">
+              <p class="label">Independent website concept</p>
+              <h2 id="title-laterite">Laterite</h2>
+              <p class="index-project__summary">A paced reveal that lets daylight and timber emerge through the name.</p>
+            </div>
+            <span class="index-project__action" id="action-laterite">Explore project</span>
           </div>
         </a>
       </article>
-      <article class="index-project">
-        <a href="/work/xbd-collective/" class="index-project__link" aria-labelledby="title-xbd-collective action-xbd-collective">
-          <div class="index-project__media">
-            <div class="index-project__image"><img src="/aperture/xbd.webp" alt="The founder and team arranged across the XBD Collective site" loading="lazy" decoding="async"></div>
-            <span class="index-project__cursor" aria-hidden="true">View project</span>
+
+      <article class="index-project" data-work-entry>
+        <a href="/work/xbd-collective/" class="index-project__link" data-transition="project" aria-labelledby="title-xbd-collective action-xbd-collective">
+          <div class="index-project__media" data-pointer-light>
+            <div class="index-project__image">
+              <img src="/flagship/media/xbd-collective-screen.webp" alt="Spatial Mastery dusk facade and pool opening of XBD Collective" loading="lazy" decoding="async">
+              <video data-case-preview data-media-title="XBD Collective" data-src="/aperture/clips/xbd-work-preview.mp4" poster="/flagship/media/xbd-collective-screen.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+            </div>
+            <span class="index-project__edge-light" aria-hidden="true"></span>
           </div>
           <div class="index-project__title">
-            <div><p class="label">Independent website concept</p><h2 id="title-xbd-collective">XBD Collective</h2></div>
-            <span class="index-project__action" id="action-xbd-collective">View project</span>
+            <div class="index-project__meta">
+              <p class="label">Independent website concept</p>
+              <h2 id="title-xbd-collective">XBD Collective</h2>
+              <p class="index-project__summary">Masterplanning, architecture, interiors, and the people leading them in one place.</p>
+            </div>
+            <span class="index-project__action" id="action-xbd-collective">Explore project</span>
           </div>
         </a>
       </article>

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>BEVAMPED — Bespoke flagship websites</title>
   <meta name="description" content="BEVAMPED designs and builds flagship websites for established studios and independent principals. Explore the work and commission a website.">
-  <meta name="theme-color" content="#eee7dd">
+  <meta name="theme-color" content="#ede8de">
   <link rel="canonical" href="https://www.bevamped.studio/">
   <meta property="og:title" content="BEVAMPED — Bespoke flagship websites">
   <meta property="og:description" content="A digital presence studio for established practices and independent principals.">
@@ -15,11 +15,19 @@
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/aperture/jost-latin.woff2">
   <link rel="stylesheet" href="/src/aperture/style.css">
   <script>
-    if (!location.hash &&
-        matchMedia('(min-width: 801px) and (min-height: 580px) and (prefers-reduced-motion: no-preference)').matches &&
-        performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
-      document.documentElement.classList.add('arrival');
-    }
+    (function () {
+      try {
+        if (localStorage.getItem('bevamped-motion') === 'paused') {
+          document.documentElement.dataset.motion = 'paused';
+          return;
+        }
+      } catch (e) {}
+      if (!location.hash &&
+          matchMedia('(min-width: 801px) and (min-height: 580px) and (prefers-reduced-motion: no-preference)').matches &&
+          performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+        document.documentElement.classList.add('arrival');
+      }
+    })();
   </script>
 </head>
 <body id="top">
@@ -41,9 +49,10 @@
 
       <section class="hero" aria-labelledby="headline">
         <div class="hero-content">
+          <p class="label hero-eyebrow">Closing the perception gap</p>
           <h1 id="headline">
             <span class="type-line"><span class="type-ink">Let your work</span></span>
-            <span class="type-line"><em class="type-ink">make the case.</em></span>
+            <span class="type-line"><em class="type-ink">make the case<span class="type-dot">.</span></em></span>
           </h1>
           <div class="hero-note">
             <p>We design and build flagship websites for established studios and independent principals. What people find online should live up to what they’ve heard about you.</p>
@@ -56,6 +65,7 @@
       </section>
 
       <section class="point transition-panel" id="point-of-view" aria-labelledby="pov-title">
+        <div class="chapter-halo" aria-hidden="true"></div>
         <div class="point-surface" aria-hidden="true"><canvas></canvas></div>
         <div class="point-content">
           <p class="label">About the studio</p>
@@ -71,22 +81,51 @@
       </section>
     </div>
 
+    <!-- T12: How We Work — Canonical 4-Stage Progression with Desktop & Mobile Visuals -->
     <section class="method transition-panel" id="approach" aria-labelledby="method-title">
+      <div class="chapter-halo chapter-halo--light" aria-hidden="true"></div>
       <div class="chapter-light method-light" aria-hidden="true"></div>
       <header class="chapter-head">
         <h2 class="display" id="method-title" data-chapter-title>
-          <span class="type-line"><span class="type-ink">How we <em>work.</em></span></span>
+          <span class="type-line"><span class="type-ink">How we <em>work<span class="type-dot">.</span></em></span></span>
         </h2>
-        <p data-chapter-copy>First we find what makes the work distinct. Then we decide how someone should discover it.</p>
+        <p data-chapter-copy>Four deliberate stages take your real work from initial positioning to a finished website built for close inspection.</p>
       </header>
       <div class="process">
         <div class="process-stage" aria-hidden="true" data-stage="direction">
           <div class="stage-glass">
-            <div class="stage-pass stage-direction" data-process-art="direction"><i></i><i></i><i></i><b></b></div>
-            <div class="stage-pass stage-edit" data-process-art="edit"><span>The work</span><span>The decision</span><span>The detail</span></div>
+            <div class="stage-pass stage-direction" data-process-art="direction">
+              <div class="direction-stage">
+                <div class="direction-notes">
+                  <span>Real work</span>
+                  <span>Ideal client</span>
+                  <span>Perception gap</span>
+                </div>
+                <div class="direction-brief">
+                  <small>01 · Direction brief</small>
+                  <strong>What should they<br><em>remember?</em></strong>
+                </div>
+              </div>
+            </div>
+            <div class="stage-pass stage-edit" data-process-art="edit">
+              <div class="edit-composition">
+                <small>02 · Page narrative</small>
+                <strong>A clear point of view.</strong>
+                <div class="edit-proof">
+                  <span>Curated projects</span>
+                  <span>Design reasoning</span>
+                </div>
+                <p>Direct enquiry path →</p>
+              </div>
+            </div>
             <div class="stage-pass stage-design" data-process-art="design">
               <div class="rhythm-monitor">
-                <div class="rhythm-window"><div class="rhythm-subject"><i></i></div></div>
+                <div class="rhythm-window">
+                  <div class="rhythm-subject">
+                    <i></i>
+                    <strong>Space to<br><em>be understood.</em></strong>
+                  </div>
+                </div>
                 <div class="rhythm-track">
                   <span>Reveal</span><span>Hold</span><span>Detail</span>
                   <i class="rhythm-playhead"></i>
@@ -109,33 +148,40 @@
 
         <div class="process-steps">
           <article class="process-step" id="direction">
-            <p class="label">Direction</p>
-            <h3>Find the reason they choose you.</h3>
-            <p>We look at what earns you referrals and decide what a new visitor should understand first.</p>
+            <p class="label">01 · Discovery &amp; direction</p>
+            <h3>Align on what makes you worth choosing.</h3>
+            <p>We audit how your practice appears today, clarify who needs to trust it, and lock a shared direction brief before design begins.</p>
           </article>
           <article class="process-step" id="edit">
-            <p class="label">The edit</p>
-            <h3>Put the evidence in order.</h3>
-            <p>We pair the decision that shaped a project with the image or drawing that explains it.</p>
+            <p class="label">02 · Narrative &amp; architecture</p>
+            <h3>Turn real work into a coherent first visit.</h3>
+            <p>We select the projects that prove your standard, shape the story around each piece, and structure a calm path to get in touch.</p>
           </article>
           <article class="process-step" id="design">
-            <p class="label">Design</p>
-            <h3>Give the work its own rhythm.</h3>
-            <p>You review a working sequence. We adjust the type, crop and pace until the important detail has time to register.</p>
+            <p class="label">03 · Creative direction &amp; motion</p>
+            <h3>Review a living design in the browser.</h3>
+            <p>Typography, imagery, layered light and purposeful movement come together in a working prototype you can inspect and refine with us.</p>
           </article>
           <article class="process-step" id="build">
-            <p class="label">Build</p>
-            <h3>Test it on real screens.</h3>
-            <p>We follow the visit from the first frame to enquiry on wide screens, phones and a keyboard.</p>
+            <p class="label">04 · Bespoke build &amp; QA</p>
+            <h3>Verify every screen before launch.</h3>
+            <p>We hand-code the site, tune media and frame pacing, and test desktop, phone, keyboard navigation and enquiry flow end to end.</p>
           </article>
         </div>
+      </div>
+      <div class="process-footer">
+        <a class="process-more optic-btn optic-btn--on-light" href="/approach/">
+          <span>Explore the full approach</span>
+          <i aria-hidden="true">→</i>
+        </a>
       </div>
     </section>
 
     <section class="collection transition-panel" id="work" aria-labelledby="work-title">
+      <div class="chapter-halo" aria-hidden="true"></div>
       <header class="chapter-head">
         <h2 class="display" id="work-title" data-chapter-title>
-          <span class="type-line"><span class="type-ink">Selected <em>work.</em></span></span>
+          <span class="type-line"><span class="type-ink">Selected <em>work<span class="type-dot">.</span></em></span></span>
         </h2>
         <p data-chapter-copy>Four websites. Each has a moment that shows how it was designed to be experienced.</p>
       </header>
@@ -148,7 +194,7 @@
             </a>
           </div>
           <figcaption>
-            <p class="print-kind">Client website · Event</p>
+            <p class="print-kind">Summit website redesign</p>
             <div class="print-title-row">
               <h3 class="project-title"><a href="/work/quantum-africa/">Quantum Africa</a></h3>
               <button class="motion-preview" type="button" hidden>Preview motion</button>
@@ -207,40 +253,91 @@
           </figcaption>
         </figure>
       </div>
-      <a class="work-all" href="/work/">View all projects</a>
+      <a class="work-all optic-btn" href="/work/">
+        <span>View all projects</span>
+        <i aria-hidden="true">→</i>
+      </a>
     </section>
 
+    <!-- T13: Rotating Aperture Composition connected to Positioning, Work & Contact -->
     <section class="standard transition-panel" id="standard" aria-labelledby="standard-title">
+      <div class="chapter-halo chapter-halo--light" aria-hidden="true"></div>
       <div class="chapter-light commission-light" aria-hidden="true"></div>
       <header class="standard-header">
+        <p class="label">What one destination does</p>
         <h2 id="standard-title" class="display" data-chapter-title>
           <span class="type-line"><span class="type-ink">One link you can</span></span>
-          <span class="type-line"><em class="type-ink">send with confidence.</em></span>
+          <span class="type-line"><em class="type-ink">send with confidence<span class="type-dot">.</span></em></span>
         </h2>
-        <p data-chapter-copy>A prospective client opens the link you shared. By the end of that first visit, they should be able to do three things.</p>
+        <p data-chapter-copy>When someone clicks the link you shared, one clear website should answer three questions before you ever get on a call.</p>
       </header>
-      <div class="visit-passage">
+      <div class="visit-passage" data-visit-step="0">
         <div class="visit-stage">
-          <div class="visit-optic" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="visit-optic" aria-hidden="true">
+            <div class="visit-window">
+              <div class="visit-window__view is-active" data-view-index="0">
+                <small>01 · Positioning</small>
+                <strong>Who you are &amp;<br><em>who you serve.</em></strong>
+                <span class="visit-window__rule"></span>
+              </div>
+              <div class="visit-window__view" data-view-index="1">
+                <img src="/aperture/bespoke.webp" width="1200" height="568" alt="" loading="lazy" decoding="async">
+                <small>02 · Proof in real work</small>
+              </div>
+              <div class="visit-window__view" data-view-index="2">
+                <small>03 · Clear next step</small>
+                <strong>Ready to<br><em>begin.</em></strong>
+                <span class="visit-window__pill">Discuss a project →</span>
+              </div>
+            </div>
+            <i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
           <ol class="visit-sequence" role="list">
-            <li><h3>Know what <em>you do.</em></h3><p>See what kind of work you take on and how it relates to what they need.</p></li>
-            <li><h3>See how <em>you think.</em></h3><p>Follow a real project from the brief to the decision that shaped it.</p></li>
-            <li><h3>Know how <em>to begin.</em></h3><p>Know what to bring to the first conversation about their project.</p></li>
+            <li data-step-index="0" class="is-active">
+              <span class="label">01 · Positioning</span>
+              <h3>Know what <em>you do.</em></h3>
+              <p>Your focus, experience and point of view are clear immediately, so the right client knows they are in the right place.</p>
+            </li>
+            <li data-step-index="1">
+              <span class="label">02 · Real evidence</span>
+              <h3>See how <em>you think.</em></h3>
+              <p>Selected work is presented with context and craft, giving people real proof of your judgement rather than a flat gallery.</p>
+            </li>
+            <li data-step-index="2">
+              <span class="label">03 · Clear invitation</span>
+              <h3>Know how <em>to begin.</em></h3>
+              <p>A direct, welcoming path makes it simple to move from reviewing your work to starting a real project conversation.</p>
+            </li>
           </ol>
         </div>
       </div>
-      <a class="scope-link" href="/commission/">See scope and timelines</a>
+      <div class="standard-actions">
+        <a class="scope-link optic-btn optic-btn--on-light" href="/commission/">
+          <span>See scope and timelines</span>
+          <i aria-hidden="true">→</i>
+        </a>
+        <a class="studio-bridge-link" href="#direct-the-space">
+          <span>Try the interactive direction studio</span>
+          <i aria-hidden="true">↓</i>
+        </a>
+      </div>
     </section>
 
     <!-- studio-instrument -->
 
+    <!-- T16: Reconciled Home FAQ with tactile light response -->
     <section class="questions transition-panel" id="questions" aria-labelledby="faq-title">
+      <div class="chapter-halo" aria-hidden="true"></div>
       <div class="chapter-light question-light" aria-hidden="true"></div>
       <div class="question-grid">
-        <h2 class="display" id="faq-title" data-chapter-title>
-          <span class="type-line"><span class="type-ink">Before</span></span>
-          <span class="type-line"><em class="type-ink">we meet.</em></span>
-        </h2>
+        <div class="question-intro">
+          <p class="label">Common questions</p>
+          <h2 class="display" id="faq-title" data-chapter-title>
+            <span class="type-line"><span class="type-ink">Before</span></span>
+            <span class="type-line"><em class="type-ink">we meet<span class="type-dot">.</span></em></span>
+          </h2>
+          <p class="question-note">Straight answers on scope, timing, working together and how payments are structured.</p>
+        </div>
         <div class="answers">
           <div class="answer-light" aria-hidden="true"></div>
           <details><summary><span>Can we start with the work I already have?</span><i aria-hidden="true"></i></summary><p>Yes. Send the link or portfolio you currently share. We review the projects, photography and credentials you have, then identify what the site needs.</p></details>
@@ -248,7 +345,7 @@
           <details><summary><span>What goes into a build?</span><i aria-hidden="true"></i></summary><p>We shape how you introduce the practice, organise the work and build the responsive site. We agree the pages, interactions and other production needs in the scope.</p></details>
           <details><summary><span>Who will I work with?</span><i aria-hidden="true"></i></summary><p>You work directly with the studio lead who sets the creative direction and oversees the build.</p></details>
           <details><summary><span>Why do you quote per project?</span><i aria-hidden="true"></i></summary><p>We price each build around the material you have, the pages you need and the work required to bring them together. We agree the scope and fee before production.</p></details>
-          <details><summary><span>How are scope and timing decided?</span><i aria-hidden="true"></i></summary><p>We agree the pages, content and production needs after reviewing your material. <a href="/commission/#section-cycle">See indicative timelines</a> on the commission page.</p></details>
+          <details><summary><span>How are scope and timing decided?</span><i aria-hidden="true"></i></summary><p>We agree the pages, content and production needs after reviewing your material. Portfolio builds typically run two to three weeks and Showroom builds four to six weeks. <a href="/commission/#section-cycle">See indicative timelines</a> on the commission page.</p></details>
           <details><summary><span>What if I need a larger scope?</span><i aria-hidden="true"></i></summary><p>Tell us what the site needs to do. We can scope additional sites, interactive campaigns or ongoing design support around the brief.</p></details>
           <details><summary><span>How do payments work?</span><i aria-hidden="true"></i></summary><p>A 50% deposit reserves the build slot. We agree the remaining payments and launch milestones in the proposal.</p></details>
         </div>

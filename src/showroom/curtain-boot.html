@@ -1,26 +1,56 @@
   <script>
     (() => {
       try {
-        const stored = sessionStorage.getItem('bevamped-curtain');
+        const root = document.documentElement;
+        const motionPaused = localStorage.getItem('bevamped-motion') === 'paused';
+        if (motionPaused) root.dataset.motion = 'paused';
+        const stored = sessionStorage.getItem('bevamped-transition');
         if (!stored) return;
+        sessionStorage.removeItem('bevamped-transition');
+        const navEntry = performance.getEntriesByType('navigation')[0];
+        if (navEntry && navEntry.type === 'back_forward') return;
+        if (motionPaused || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
         const ticket = JSON.parse(stored);
-        sessionStorage.removeItem('bevamped-curtain');
-        if (ticket.url !== location.href || Date.now() - ticket.time > 10000 ||
-            matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        document.documentElement.dataset.studioCurtain = 'arrival';
-        document.documentElement.classList.remove('arrival');
-        window.addEventListener('pagereveal', event => {
+        const normalize = (u) => {
+          const parsed = new URL(u, location.origin);
+          return parsed.origin + parsed.pathname.replace(/\/index\.html$/i, '/').replace(/\/?$/, '/');
+        };
+        if (!ticket || !ticket.url || Date.now() - Number(ticket.time || 0) > 8000) return;
+        if (normalize(ticket.url) !== normalize(location.href)) return;
+
+        const kind = ticket.kind === 'project' || ticket.kind === 'handoff' ? ticket.kind : 'aperture';
+        if (typeof ticket.tone === 'string' && /^#[0-9a-f]{3,8}$/i.test(ticket.tone)) {
+          root.style.setProperty('--route-ground', ticket.tone);
+        }
+        if (typeof ticket.veil === 'string' && ticket.veil.length < 64) {
+          root.style.setProperty('--route-veil', ticket.veil);
+        }
+        if (typeof ticket.ox === 'string' && /^\d+(\.\d+)?%$/.test(ticket.ox)) {
+          root.style.setProperty('--route-ox', ticket.ox);
+        }
+        if (typeof ticket.oy === 'string' && /^\d+(\.\d+)?%$/.test(ticket.oy)) {
+          root.style.setProperty('--route-oy', ticket.oy);
+        }
+
+        root.dataset.transitionKind = kind;
+        root.dataset.studioCurtain = 'arrival';
+        root.classList.remove('arrival');
+
+        window.addEventListener('pagereveal', (event) => {
           if (!event.viewTransition) return;
           void event.viewTransition.ready.catch(() => {});
           event.viewTransition.skipTransition();
         }, { once: true });
+
         window.setTimeout(() => {
-          if (document.documentElement.dataset.studioCurtain === 'arrival') {
-            delete document.documentElement.dataset.studioCurtain;
+          if (root.dataset.studioCurtain === 'arrival') {
+            delete root.dataset.studioCurtain;
+            delete root.dataset.transitionKind;
           }
-        }, 1050);
+        }, 980);
       } catch {
-        // Direct navigation still works in browsers with restricted session storage.
+        // Direct navigation still works when storage or URL parsing is restricted.
       }
     })();
   </script>

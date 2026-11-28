@@ -1,4 +1,10 @@
 import { createWebGLSurface } from '../utils/webgl-surface';
+import {
+  getMotionState,
+  setMotionPreference,
+  subscribeMotionState,
+  type MotionState,
+} from '../utils/motion-contract';
 
 const fragmentSource = `
   precision mediump float;
@@ -31,15 +37,14 @@ const fragmentSource = `
   }
 `;
 
-export function mountLight(field: HTMLElement, hero: HTMLElement, motion: MediaQueryList) {
-  if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return;
-  if (motion.matches) {
-    motion.addEventListener('change', () => mountLight(field, hero, motion), { once: true });
-    return;
-  }
+export function mountLight(field: HTMLElement, hero: HTMLElement) {
+  const initialState = getMotionState();
+  if (initialState.saveData) return;
 
-  const canvas = field.querySelector('canvas')!;
-  const control = hero.querySelector<HTMLButtonElement>('.motion-switch')!;
+  const canvas = field.querySelector('canvas');
+  const control = hero.querySelector<HTMLButtonElement>('.motion-switch');
+  if (!canvas || !control) return;
+
   const surface = createWebGLSurface(canvas, fragmentSource);
   if (!surface) return;
   const { gl, program } = surface;
@@ -49,25 +54,27 @@ export function mountLight(field: HTMLElement, hero: HTMLElement, motion: MediaQ
   const clock = gl.getUniformLocation(program, 'phase');
   const travel = gl.getUniformLocation(program, 'travel');
   const plate = new Image();
+
+  let motionState: MotionState = initialState;
   let targetX = 0;
   let targetY = 0;
   let x = 0;
   let y = 0;
   let visible = false;
   let ready = false;
-  let paused = false;
   let frame = 0;
   let previous = 0;
+  let lastDraw = 0;
   let phase = 0;
   let texture: WebGLTexture | null = null;
 
   function draw() {
     if (!ready) return;
 
-    x += (targetX - x) * .085;
-    y += (targetY - y) * .085;
+    x += (targetX - x) * 0.085;
+    y += (targetY - y) * 0.085;
     const bounds = hero.getBoundingClientRect();
-    const progress = Math.min(1, Math.max(0, -bounds.top / (bounds.height * .72)));
+    const progress = Math.min(1, Math.max(0, -bounds.top / (bounds.height * 0.72)));
     gl.uniform2f(hand, x, y);
     gl.uniform1f(clock, phase);
     gl.uniform1f(travel, progress);
@@ -76,29 +83,39 @@ export function mountLight(field: HTMLElement, hero: HTMLElement, motion: MediaQ
 
   function size() {
     if (!ready || !field.clientWidth || !field.clientHeight) return;
-
-    canvas.width = Math.min(1180, field.clientWidth);
-    canvas.height = Math.max(1, Math.round(canvas.width * field.clientHeight / field.clientWidth));
-    gl.viewport(0, 0, canvas.width, canvas.height);
-    const ratio = (field.clientWidth / field.clientHeight) / (plate.naturalWidth / plate.naturalHeight);
+    // Cap internal resolution cleanly for smooth 60fps scroll headroom
+    canvas!.width = Math.min(640, field.clientWidth);
+    canvas!.height = Math.max(1, Math.round((canvas!.width * field.clientHeight) / field.clientWidth));
+    gl.viewport(0, 0, canvas!.width, canvas!.height);
+    const ratio = field.clientWidth / field.clientHeight / (plate.naturalWidth / plate.naturalHeight);
     gl.uniform2f(fit, Math.min(1, ratio), Math.min(1, 1 / ratio));
     draw();
   }
 
   function tick(now: number) {
-    if (previous) phase += Math.min(60, now - previous) * .00108;
+    frame = requestAnimationFrame(tick);
+    if (now - lastDraw < 40) return; // ~25fps ambient glass optics keeps scroll headroom open
+    lastDraw = now;
+    if (previous) phase += Math.min(60, now - previous) * 0.00108;
     previous = now;
     draw();
-    frame = requestAnimationFrame(tick);
   }
 
   function sync() {
     cancelAnimationFrame(frame);
+    frame = 0;
     previous = 0;
-    const canPlay = ready && !motion.matches;
-    canvas.classList.toggle('ready', canPlay);
-    control.hidden = !canPlay;
-    if (canPlay && visible && !paused && !document.hidden) frame = requestAnimationFrame(tick);
+    const canShow = ready && !motionState.systemReduced;
+    canvas!.classList.toggle('ready', canShow);
+    control!.hidden = !canShow;
+    const isPaused = motionState.preference === 'paused';
+    control!.textContent = isPaused ? '▷' : 'Ⅱ';
+    control!.setAttribute('aria-label', isPaused ? 'Resume ambient light' : 'Pause ambient light');
+    control!.setAttribute('aria-pressed', String(isPaused));
+
+    if (canShow && visible && !motionState.reduced && !document.hidden) {
+      frame = requestAnimationFrame(tick);
+    }
   }
 
   plate.onload = () => {
@@ -119,33 +136,45 @@ export function mountLight(field: HTMLElement, hero: HTMLElement, motion: MediaQ
   const sizes = new ResizeObserver(size);
   sizes.observe(field);
   const intersection = new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
+    visible = Boolean(entry?.isIntersecting);
     sync();
   });
   intersection.observe(hero);
 
-  hero.addEventListener('pointermove', (event) => {
-    if (event.pointerType !== 'mouse') return;
-    targetX = event.clientX / innerWidth * 2 - 1;
-    targetY = event.clientY / innerHeight * 2 - 1;
+  hero.addEventListener(
+    'pointermove',
+    event => {
+      if (event.pointerType !== 'mouse' || motionState.reduced) return;
+      targetX = (event.clientX / innerWidth) * 2 - 1;
+      targetY = (event.clientY / innerHeight) * 2 - 1;
+    },
+    { passive: true },
+  );
+  hero.addEventListener('pointerleave', () => {
+    targetX = 0;
+    targetY = 0;
   });
-  hero.addEventListener('pointerleave', () => { targetX = 0; targetY = 0; });
+
   control.addEventListener('click', () => {
-    paused = !paused;
-    control.textContent = paused ? '▷' : 'Ⅱ';
-    control.setAttribute('aria-label', paused ? 'Resume ambient light' : 'Pause ambient light');
+    const next = getMotionState().preference === 'paused' ? 'auto' : 'paused';
+    setMotionPreference(next);
+  });
+
+  const unsubscribeMotion = subscribeMotionState(state => {
+    motionState = state;
     sync();
   });
-  motion.addEventListener('change', sync);
+
   document.addEventListener('visibilitychange', sync);
   canvas.addEventListener('webglcontextlost', () => {
     ready = false;
     sync();
   });
-  window.addEventListener('pagehide', (event) => {
+  window.addEventListener('pagehide', event => {
     if (event.persisted) return;
     ready = false;
     sync();
+    unsubscribeMotion();
     plate.onload = null;
     sizes.disconnect();
     intersection.disconnect();

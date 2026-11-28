@@ -1,12 +1,54 @@
-<div class="studio-curtain" aria-hidden="true"></div>
-  <header class="mast">
+<div class="studio-curtain" aria-hidden="true"><span></span><span></span></div>
+<header class="mast" data-studio-masthead>
+  <div class="mast-bar">
     <a class="signature" href="/" aria-label="BEVAMPED home"><b>BE</b>VAMPED</a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>Menu <span aria-hidden="true"></span></button>
-    <nav class="main-nav" id="main-nav" aria-label="Main">
-      <a href="/work/">Work</a>
-      <a href="/approach/">Approach</a>
-      <a href="/about/">About</a>
-      <a href="/commission/">Commission</a>
-    </nav>
-    <a class="enquire" href="/contact/">Enquire</a>
-  </header>
+    <div class="mast-actions">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>
+        <span class="menu-caption">Menu</span>
+        <i class="menu-glyph" aria-hidden="true"></i>
+      </button>
+      <a class="enquire" href="/contact/"><span class="enquire-label">Let's work together</span></a>
+    </div>
+  </div>
+  <nav class="main-nav" id="main-nav" aria-label="Main" data-lenis-prevent>
+    <div class="nav-atmosphere" aria-hidden="true">
+      <span class="nav-plane nav-plane--a"></span>
+      <span class="nav-plane nav-plane--b"></span>
+      <span class="nav-glow"></span>
+    </div>
+    <div class="nav-stage">
+      <ul class="menu-destinations">
+        <li><a href="/"><span class="nav-index" aria-hidden="true">01</span><span class="nav-title">Home</span><span class="nav-meta">Studio overview</span></a></li>
+        <li><a href="/work/"><span class="nav-index" aria-hidden="true">02</span><span class="nav-title">Work</span><span class="nav-meta">Selected projects</span></a></li>
+        <li><a href="/approach/"><span class="nav-index" aria-hidden="true">03</span><span class="nav-title">Approach</span><span class="nav-meta">How we work</span></a></li>
+        <li><a href="/about/"><span class="nav-index" aria-hidden="true">04</span><span class="nav-title">About</span><span class="nav-meta">The studio</span></a></li>
+        <li><a href="/commission/"><span class="nav-index" aria-hidden="true">05</span><span class="nav-title">Commission</span><span class="nav-meta">Scope &amp; engagements</span></a></li>
+        <li><a href="/contact/"><span class="nav-index" aria-hidden="true">06</span><span class="nav-title">Contact</span><span class="nav-meta">Start a conversation</span></a></li>
+      </ul>
+      <div class="menu-aside">
+        <div class="menu-statement">
+          <p class="menu-eyebrow">BEVAMPED</p>
+          <p class="menu-tagline">Closing the perception gap between the standard of your work and how it is seen online.</p>
+        </div>
+        <div class="menu-contact">
+          <p class="menu-eyebrow">Direct</p>
+          <a class="menu-email" href="mailto:hello@bevamped.studio">hello@bevamped.studio</a>
+          <a class="menu-cta" href="/contact/">Let's work together <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="menu-preferences" role="group" aria-label="Motion and playback preferences">
+          <p class="menu-eyebrow">Experience</p>
+          <div class="menu-pref-controls">
+            <button class="menu-pref-btn" type="button" data-motion-toggle aria-pressed="false">
+              <span class="pref-label" data-motion-label>Pause motion</span>
+              <span class="pref-state" data-motion-state>Auto</span>
+            </button>
+            <button class="menu-pref-btn menu-pref-btn--media" type="button" data-media-play hidden>
+              <span class="pref-label">Play project film</span>
+              <span class="pref-state">Inline</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>

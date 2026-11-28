@@ -1,45 +1,73 @@
 <footer class="studio-footer" id="footer">
   <span class="studio-footer__anchor" id="enquire"></span>
+  <div class="studio-footer__upper-halo" aria-hidden="true"></div>
+  <div class="studio-footer__upper-edge" aria-hidden="true"></div>
+
   <div class="studio-footer__scene" id="section-build">
     <div class="studio-footer__atmosphere" aria-hidden="true">
       <div class="studio-footer__film">
         <img src="/aperture/footer-drift.webp" width="960" height="540" loading="lazy" decoding="async" alt="">
         <video muted loop playsinline preload="none" data-src="/aperture/footer-drift.mp4" tabindex="-1"></video>
       </div>
+      <div class="studio-footer__planes">
+        <span class="studio-footer__plane studio-footer__plane--far"></span>
+        <span class="studio-footer__plane studio-footer__plane--near"></span>
+      </div>
       <div class="studio-footer__reflection"></div>
     </div>
+
     <div class="studio-footer__content">
-      <h2 class="studio-footer__title">
-        <span class="studio-footer__line"><span>Start a</span></span>
-        <span class="studio-footer__line"><em>conversation.</em></span>
-      </h2>
+      <div class="studio-footer__lead">
+        <p class="studio-footer__eyebrow">Begin a conversation</p>
+        <h2 class="studio-footer__title">
+          <span class="studio-footer__line"><span>Start a</span></span>
+          <span class="studio-footer__line"><em>conversation<span class="studio-footer__stop">.</span></em></span>
+        </h2>
+      </div>
       <div class="studio-footer__contact">
         <p>Tell us what you’re building and what you want people to understand when they first visit.</p>
-        <a class="studio-footer__cta" href="__STUDIO_ENQUIRY__" data-open-enquiry>Discuss a project</a>
-        <a class="studio-footer__email" href="mailto:hello@bevamped.studio">hello@bevamped.studio</a>
+        <div class="studio-footer__actions">
+          <a class="studio-footer__cta" href="__STUDIO_ENQUIRY__" data-open-enquiry>
+            <span>Discuss a project</span>
+            <i aria-hidden="true">→</i>
+          </a>
+          <a class="studio-footer__email" href="mailto:hello@bevamped.studio">hello@bevamped.studio</a>
+        </div>
       </div>
     </div>
+
     <button class="studio-footer__motion" type="button" hidden>Pause light</button>
   </div>
+
   <div class="studio-footer__index">
-    <div class="studio-footer__identity">
-      <a class="studio-footer__brand" href="/" aria-label="BEVAMPED home"><b>BE</b>VAMPED</a>
-      <small>© 2026 BEVAMPED Studio</small>
+    <div class="studio-footer__lower-halo" aria-hidden="true"></div>
+    <div class="studio-footer__lower-edge" aria-hidden="true"></div>
+
+    <div class="studio-footer__index-inner">
+      <div class="studio-footer__identity">
+        <a class="studio-footer__brand" href="/" aria-label="BEVAMPED home"><b>BE</b>VAMPED</a>
+        <p class="studio-footer__tagline">Digital presence studio for established practices and independent principals.</p>
+        <small>© 2026 BEVAMPED Studio</small>
+      </div>
+      <nav class="studio-footer__links" aria-label="Studio">
+        <span class="studio-footer__nav-label">Studio</span>
+        <a href="/work/">Work</a>
+        <a href="/approach/">Approach</a>
+        <a href="/about/">About</a>
+        <a href="/commission/">Commission</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+      <nav class="studio-footer__links" aria-label="Social">
+        <span class="studio-footer__nav-label">Connect</span>
+        <a href="https://instagram.com/bevampedstudio" rel="noopener">Instagram</a>
+        <a href="https://wa.me/2347038243754" rel="noopener">WhatsApp</a>
+      </nav>
+      <nav class="studio-footer__links" aria-label="Legal">
+        <span class="studio-footer__nav-label">Legal</span>
+        <a href="/privacy.html">Privacy policy</a>
+        <a href="/legal.html">Legal notice</a>
+      </nav>
     </div>
-    <nav class="studio-footer__links" aria-label="Studio">
-      <a href="/work/">Work</a>
-      <a href="/approach/">Approach</a>
-      <a href="/about/">About</a>
-      <a href="/commission/">Commission</a>
-    </nav>
-    <nav class="studio-footer__links" aria-label="Social">
-      <a href="https://instagram.com/bevampedstudio">Instagram</a>
-      <a href="https://wa.me/2347038243754">WhatsApp</a>
-    </nav>
-    <nav class="studio-footer__links" aria-label="Legal">
-      <a href="/privacy.html">Privacy policy</a>
-      <a href="/legal.html">Legal notice</a>
-    </nav>
   </div>
 </footer>
 <script type="module" src="/src/showroom/footer.ts"></script>

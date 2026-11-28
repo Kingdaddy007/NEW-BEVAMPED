@@ -4,41 +4,95 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact — BEVAMPED</title>
-  <meta name="description" content="Tell BEVAMPED about your flagship website project or arrange an introductory call.">
+  <meta name="description" content="Start a conversation with BEVAMPED about your website via a pre-filled email draft, direct email or a 30-minute introductory call.">
   <meta name="theme-color" content="#ede8de">
   <link rel="icon" href="/og-bevamped.svg">
   <link rel="canonical" href="https://www.bevamped.studio/contact/">
   <link rel="stylesheet" href="/src/aperture/style.css">
   <link rel="stylesheet" href="/src/showroom/pages.css">
   <script type="module" src="/src/showroom/pages.ts"></script>
+  <script type="module" src="/src/showroom/editorial-pages.ts"></script>
 </head>
 <body class="studio-page contact-page">
   <a class="skip" href="#main">Skip to content</a>
   <!-- studio-masthead -->
   <main id="main">
-    <header class="contact-layout" id="enquiry-form">
+    <header class="ed-contact light-surface" id="enquiry-form">
       <div class="contact-intro">
-        <p class="label">Contact</p>
-        <h1 data-reveal><span class="type-line"><span class="type-ink">Tell us what</span></span><span class="type-line"><em class="type-ink">you’re building.</em></span></h1>
-        <p>Share the work you’re known for, what needs to change and what you’d like people to understand when they open your site.</p>
-        <div class="contact-options">
-          <a class="text-link" href="mailto:hello@bevamped.studio">hello@bevamped.studio</a>
-          <a class="text-link" href="https://cal.com/godswill-beloved-gjve7v/30min">Book a 30-minute call</a>
-        </div>
+        <p class="label">A conversation is a good beginning</p>
+        <h1 data-reveal><span class="type-line"><span class="type-ink">Let’s work</span></span><span class="type-line"><em class="type-ink">together.</em></span></h1>
+        <p class="contact-lead">Tell us about the work you are known for and what feels misaligned online. We reply directly to arrange a focused first call.</p>
+
+        <section class="contact-prep" aria-label="What helps the first conversation">
+          <h2>What helps the first conversation</h2>
+          <ul>
+            <li>What your studio or practice is known for today</li>
+            <li>What needs to change in how new visitors perceive your work</li>
+            <li>Your current site or a link to one project worth seeing</li>
+            <li>Your preferred engagement or rough timing, if you have one</li>
+          </ul>
+        </section>
+
+        <nav class="contact-routes" aria-label="Direct contact routes">
+          <div class="contact-routes-primary">
+            <a class="text-link" href="mailto:hello@bevamped.studio">hello@bevamped.studio</a>
+            <a class="text-link" href="https://cal.com/godswill-beloved-gjve7v/30min" target="_blank" rel="noopener noreferrer">Book a 30-minute call</a>
+          </div>
+          <div class="contact-routes-secondary">
+            <a class="text-link" href="https://wa.me/2347038243754" target="_blank" rel="noopener noreferrer">Message on WhatsApp</a>
+            <a class="text-link" href="https://instagram.com/bevampedstudio" target="_blank" rel="noopener noreferrer">Instagram (@bevampedstudio)</a>
+          </div>
+        </nav>
       </div>
-      <form class="contact-form" hidden>
-        <h2>Describe your project.</h2>
-        <label for="contact-name">Name</label>
-        <input id="contact-name" name="name" autocomplete="name" maxlength="120" required>
-        <label for="contact-email">Email</label>
-        <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="180" required>
-        <label for="contact-site">Current website or portfolio <span>(optional)</span></label>
-        <input id="contact-site" name="site" type="url" inputmode="url" placeholder="https://" maxlength="300">
-        <label for="contact-project">What are you building?</label>
-        <textarea id="contact-project" name="project" rows="5" maxlength="1200" required></textarea>
-        <button type="submit" aria-describedby="enquiry-help">Open email draft</button>
-        <p id="enquiry-help">This opens your email app with the brief filled in.</p>
-        <p role="status"></p>
+
+      <form class="ed-contact-form" novalidate aria-labelledby="enquiry-heading">
+        <div class="form-reflection" aria-hidden="true"></div>
+        <p class="label">Prepare your first note</p>
+        <h2 id="enquiry-heading">What’s on<br>your mind?</h2>
+
+        <p class="form-disclosure" id="enquiry-disclosure">
+          <strong>How this form works:</strong> Submitting prepares a pre-filled email draft to <a href="mailto:hello@bevamped.studio">hello@bevamped.studio</a> in your email app — nothing is sent automatically from this page. You can also write directly or <a href="https://cal.com/godswill-beloved-gjve7v/30min" target="_blank" rel="noopener noreferrer">book a 30-minute call</a>.
+        </p>
+
+        <div class="form-field">
+          <label for="contact-name">Name</label>
+          <input id="contact-name" name="name" type="text" autocomplete="name" maxlength="120" required aria-describedby="error-contact-name">
+          <p class="field-error" id="error-contact-name" aria-live="polite"></p>
+        </div>
+
+        <div class="form-field">
+          <label for="contact-email">Email</label>
+          <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="180" required aria-describedby="error-contact-email">
+          <p class="field-error" id="error-contact-email" aria-live="polite"></p>
+        </div>
+
+        <div class="form-field">
+          <label for="contact-engagement">Engagement <span>(optional)</span></label>
+          <select id="contact-engagement" name="engagement">
+            <option value="">Not sure yet — let’s scope it on the call</option>
+            <option value="portfolio">The Portfolio (Single page, 2–3 weeks)</option>
+            <option value="showroom">The Showroom (Multi-page flagship, 4–6 weeks)</option>
+            <option value="retainer">The Retainer (Ongoing partnership)</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="contact-site">Current website or portfolio <span>(optional)</span></label>
+          <input id="contact-site" name="site" type="url" inputmode="url" placeholder="https://" maxlength="300" aria-describedby="error-contact-site">
+          <p class="field-error" id="error-contact-site" aria-live="polite"></p>
+        </div>
+
+        <div class="form-field">
+          <label for="contact-project">What are you building?</label>
+          <textarea id="contact-project" name="project" rows="5" maxlength="1200" required aria-describedby="error-contact-project"></textarea>
+          <p class="field-error" id="error-contact-project" aria-live="polite"></p>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="ed-cta" aria-describedby="enquiry-disclosure enquiry-help">Open email draft <i class="ed-cta-arrow" aria-hidden="true">↗</i></button>
+        </div>
+        <p class="form-help" id="enquiry-help">Opens a pre-filled draft addressed to hello@bevamped.studio so you can review and send it from your email app.</p>
+        <div class="form-status" role="status" aria-live="polite"></div>
       </form>
     </header>
   </main>

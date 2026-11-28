@@ -1,0 +1,492 @@
+/* ============================================================================
+ * Study A Optical Boundaries, T04 Work Previews, T05-T09 Case Media, T10 Handoff
+ * Uses BEVAMPED active tokens (--paper, --ink, --plum, --ivory, --bronze, --stone).
+ * ============================================================================ */
+
+/* Study A dual-layer optical arch halo ahead of solid ground cut */
+.page-fold::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--edge-depth) - 10px) 0 auto;
+  height: calc(var(--edge-depth) + 12px);
+  background: linear-gradient(180deg, rgba(226, 181, 148, 0.24), rgba(214, 195, 176, 0.08) 70%, transparent);
+  clip-path: var(--cut-halo, var(--cut-outline));
+  pointer-events: none;
+  z-index: -2;
+}
+.page-fold.ink::after {
+  background: linear-gradient(180deg, rgba(194, 154, 98, 0.22), rgba(40, 29, 37, 0.14) 72%, transparent);
+}
+
+/* T05 / T09: Full-recording openings match active frame proportions without letterbox bars */
+.case-header .case-cover {
+  aspect-ratio: var(--recording-ratio, 2.12);
+}
+.case-tone--laterite .case-cover { --recording-ratio: 2; }
+.case-tone--quantum-africa .case-cover { --recording-ratio: 16 / 9; }
+.case-header .case-cover > img,
+.case-header .case-cover > video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.case-header .case-cover > video {
+  transition: opacity .35s ease;
+}
+
+/* Explicit fallback shown ONLY when the browser rejects autoplay */
+.case-media-fallback {
+  position: absolute;
+  top: clamp(12px, 2vw, 24px);
+  right: clamp(12px, 2vw, 24px);
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 44px;
+  padding: .55rem 1.05rem;
+  border: 1px solid #c29a62a6;
+  background: #281d25eb;
+  color: #f2e9dd;
+  font: 500 13px/1 var(--sans, system-ui, sans-serif);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background-color .22s ease, border-color .22s ease, color .22s ease;
+}
+.case-media-fallback:is(:hover, :focus-visible) {
+  background: #f2e9dd;
+  border-color: #f2e9dd;
+  color: #251e24;
+}
+.case-media-fallback:focus-visible {
+  outline: 2px solid #c29a62;
+  outline-offset: 2px;
+}
+.case-media-fallback::before {
+  content: '';
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 5px 0 5px 8px;
+  border-color: transparent transparent transparent currentColor;
+}
+
+/* T06-T09 Case Narrative, Brief Attribution & Excerpt Stages */
+.case-brief-meta {
+  display: grid;
+  align-content: start;
+  gap: .55rem;
+}
+.case-credit {
+  max-width: 28ch;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #6b4939;
+}
+
+.case-film {
+  position: relative;
+  padding-bottom: clamp(56px, 8vw, 128px);
+}
+.case-film__stage {
+  position: relative;
+  width: min(calc(100% - 2 * var(--gut)), 1560px);
+  margin-inline: auto;
+  overflow: hidden;
+  background: #1a1519;
+  aspect-ratio: 16 / 9;
+  box-shadow: 0 28px 72px -34px rgba(10, 7, 10, 0.72);
+}
+.case-stage--wide { aspect-ratio: 1280 / 604; }
+.case-stage--laterite { aspect-ratio: 1280 / 640; }
+.case-stage--sixteen { aspect-ratio: 16 / 9; }
+
+.case-film__stage > img,
+.case-film__stage > video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.case-film__stage > video {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .35s ease;
+}
+.case-film__stage > video.has-played {
+  opacity: 1;
+}
+
+/* Inside the website spreads */
+.case-spreads__intro {
+  grid-column: 1 / -1;
+}
+.case-spread--wide {
+  grid-column: 1 / -1;
+}
+.case-spreads .case-spread--wide {
+  margin-top: 0;
+}
+.case-detail-film,
+.case-detail-still {
+  position: relative;
+  overflow: hidden;
+  background: var(--ink);
+  aspect-ratio: 16 / 9;
+  box-shadow: 0 20px 58px -28px rgba(37, 30, 36, 0.22);
+}
+.case-detail-film--wide { aspect-ratio: 1280 / 604; }
+.case-detail-film--laterite { aspect-ratio: 1280 / 640; }
+
+.case-detail-film > img,
+.case-detail-film > video,
+.case-detail-still > img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.case-detail-film > video {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .35s ease;
+}
+.case-detail-film > video.has-played {
+  opacity: 1;
+}
+
+.case-spreads figcaption {
+  margin-top: clamp(14px, 1.8vw, 26px);
+}
+.case-spreads figcaption .label {
+  margin-bottom: .45rem;
+}
+.case-spreads figcaption h3 {
+  max-width: 24ch;
+}
+.case-spreads figcaption p:not(.label) {
+  max-width: 52ch;
+  line-height: 1.62;
+}
+
+.case-outcome {
+  padding: clamp(72px, 9vw, 148px) var(--gut);
+  display: grid;
+  grid-template-columns: .82fr 1.18fr;
+  gap: clamp(24px, 6vw, 96px);
+  background: #f3ece2;
+}
+.case-outcome h2 {
+  max-width: 16ch;
+}
+.case-outcome .copy {
+  max-width: 54ch;
+}
+.case-outcome p:not(.label) {
+  font-size: clamp(18px, 1.5vw, 23px);
+  line-height: 1.58;
+}
+
+/* T10 — Continuous Scroll into Next Project */
+.next-study {
+  --handoff-progress: 0;
+  min-height: 100svh;
+  align-content: center;
+  gap: clamp(16px, 2.2svh, 28px);
+  padding-top: clamp(88px, 11.5svh, 122px);
+  padding-bottom: clamp(28px, 4svh, 52px);
+  cursor: pointer;
+}
+.next-study .case-heading {
+  position: relative;
+  z-index: 2;
+  transform: translate3d(0, calc(var(--handoff-progress) * -8px), 0);
+  transition: transform .18s linear;
+}
+.next-study .case-heading h2 {
+  font-size: clamp(38px, 5.8vw, 92px);
+}
+.next-study .case-cover {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  aspect-ratio: auto;
+  height: clamp(220px, 42svh, 430px);
+  transform: scale(calc(0.985 + var(--handoff-progress) * 0.015)) translate3d(0, calc((1 - var(--handoff-progress)) * 8px), 0);
+  transition: transform .22s var(--ease);
+}
+.next-study.case-tone--laterite .case-cover { --recording-ratio: 2; }
+.next-study.case-tone--quantum-africa .case-cover { --recording-ratio: 16 / 9; }
+
+.next-study__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 24px;
+  margin-top: clamp(16px, 2vw, 26px);
+}
+.next-study__action {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 44px;
+  padding: .55rem 1.15rem;
+  background: var(--ivory);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: .04em;
+  text-decoration: none;
+  transition: background-color .24s ease, color .24s ease, transform .24s var(--ease);
+}
+/* Stretched link lets the entire next-project opening be clicked/tapped while keeping 1 clean Tab stop */
+.next-study__action::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.next-study__action::before {
+  content: "→";
+  order: 2;
+  transition: transform .24s var(--ease);
+}
+.next-study:is(:hover, :focus-within) .next-study__action {
+  background: var(--bronze);
+  color: var(--ink);
+}
+.next-study:is(:hover, :focus-within) .next-study__action::before {
+  transform: translateX(4px);
+}
+.next-study__action:focus-visible {
+  outline: 2px solid var(--logo-brass, #c29a62);
+  outline-offset: 3px;
+}
+
+.next-study__hint {
+  font-size: 14px;
+  letter-spacing: .04em;
+  color: var(--stone);
+}
+.next-study__meter {
+  width: min(320px, 100%);
+  height: 2px;
+  margin-top: 14px;
+  background: rgba(242, 233, 221, 0.2);
+  overflow: hidden;
+}
+.next-study__bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--logo-brass, #c29a62), var(--ivory));
+  transform-origin: left center;
+  transform: scaleX(var(--handoff-progress, 0));
+  transition: transform .12s linear;
+}
+.next-study.is-committing .next-study__bar {
+  transform: scaleX(1);
+}
+
+/* ============================================================================
+ * T04 — Work Page Living Previews & Study A Layered Light Atmosphere
+ * ============================================================================ */
+.work-atmosphere {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -2;
+  background:
+    radial-gradient(62% 48% at 18% 18%, rgba(226, 181, 148, 0.22), transparent 70%),
+    radial-gradient(54% 46% at 84% 72%, rgba(194, 154, 98, 0.16), transparent 72%),
+    linear-gradient(168deg, #f3ece1 8%, #eae0d4 52%, #f1e8dc 100%);
+  animation: work-light-drift 18s ease-in-out infinite alternate;
+}
+@keyframes work-light-drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-1.5%, 1.2%, 0) scale(1.03); }
+}
+
+.work-index {
+  perspective: 1400px;
+}
+.index-project {
+  width: min(91%, 1520px);
+  transform:
+    translate3d(0, var(--work-shift, 0px), 0)
+    rotateX(var(--work-tilt-x, 0deg))
+    rotateY(var(--work-tilt-y, 0deg))
+    scale(var(--work-scale, 1));
+  opacity: var(--work-opacity, 1);
+  transform-origin: center top;
+  will-change: transform, opacity;
+}
+.index-project:nth-child(even) {
+  width: min(82%, 1390px);
+  justify-self: end;
+}
+
+.index-project__media {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--ink);
+  box-shadow: 0 26px 68px -36px rgba(37, 30, 36, 0.34);
+}
+/* Unified aspect ratio for poster img + looping video prevents any edge duplication */
+.index-project__image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.92;
+  overflow: hidden;
+  background: var(--ink);
+}
+.index-project__image img,
+.index-project__image video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.index-project__image video {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .42s ease;
+}
+.index-project__image video.has-played {
+  opacity: 1;
+}
+
+/* Restrained Study A curved light highlight along the image edge */
+.index-project__edge-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  background:
+    radial-gradient(44% 58% at var(--surface-light-x, 72%) var(--surface-light-y, 38%), rgba(242, 233, 221, 0.2), transparent 72%),
+    radial-gradient(92% 30% at var(--surface-light-x, 62%) 100%, rgba(226, 181, 148, 0.34), transparent 76%);
+  box-shadow: inset 0 0 0 1px rgba(226, 181, 148, 0.56);
+  transition: opacity .35s ease;
+}
+.index-project__link:is(:hover, :focus-visible) .index-project__edge-light {
+  opacity: 1;
+}
+.index-project__link:focus-visible {
+  outline: 2px solid var(--logo-brass, #c29a62);
+  outline-offset: 8px;
+}
+
+.index-project__meta {
+  display: grid;
+  gap: .3rem;
+}
+.index-project__summary {
+  max-width: 46ch;
+  font-size: clamp(16px, 1.25vw, 19px);
+  line-height: 1.48;
+  color: #4b3b42;
+}
+.index-project__action {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  padding: .35rem .15rem;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: rgba(194, 154, 98, 0.85);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: .32em;
+  transition: color .22s ease, text-decoration-color .22s ease;
+}
+.index-project__action::after {
+  content: "→";
+  display: inline-block;
+  transition: transform .25s var(--ease);
+}
+.index-project__link:is(:hover, :focus-visible) .index-project__action {
+  color: #50362e;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
+}
+.index-project__link:is(:hover, :focus-visible) .index-project__action::after {
+  transform: translateX(5px);
+}
+
+@media (hover: none) {
+  .index-project__edge-light {
+    opacity: .55;
+  }
+}
+
+@media (max-width: 800px) {
+  .case-outcome {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .case-header .case-cover {
+    max-height: 80svh;
+  }
+  .case-film__stage {
+    width: calc(100% - 2 * var(--gut));
+  }
+  .index-project {
+    width: 100%;
+  }
+  .index-project:nth-child(even) {
+    width: 100%;
+    justify-self: stretch;
+  }
+  .next-study {
+    min-height: 82svh;
+  }
+}
+
+@media (max-width: 760px) {
+  /* Quantum mobile walkthrough is recorded natively at portrait 390x844 */
+  .case-tone--quantum-africa .case-cover {
+    --recording-ratio: 390 / 844;
+    max-height: 62svh;
+    width: min(100%, 300px);
+    margin-inline: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-atmosphere { animation: none; }
+  .index-project { transform: none; opacity: 1; will-change: auto; }
+  .index-project__image video,
+  .case-header .case-cover > video,
+  .case-film__stage > video,
+  .case-detail-film > video,
+  .case-media-fallback,
+  .next-study .case-heading,
+  .next-study .case-cover {
+    transition: none;
+  }
+  /* Keep layout box for IntersectionObserver so menu explicit playback works cleanly */
+  .case-cover video { display: block; }
+  .next-study__meter,
+  .next-study__hint { display: none; }
+}
+
+html[data-motion="paused"] .work-atmosphere { animation: none; }
+html[data-motion="paused"] .page-optics { opacity: 0; }
+html[data-motion="paused"] .index-project { transform: none; opacity: 1; }
+html[data-motion="paused"] .next-study__meter,
+html[data-motion="paused"] .next-study__hint { display: none; }

@@ -278,32 +278,29 @@ h1 em, .display em { font-weight: 400; }
 }
 
 .transition-panel {
-  --edge-depth: min(20svh, var(--chapter-space));
-  --panel-outline: var(--cut-outline, polygon(0 var(--edge-depth), 100% var(--edge-depth), 100% 100%, 0 100%));
+  --edge-depth: clamp(56px, 9.5vw, 134px);
+  --panel-outline: var(--cut-outline, polygon(0% calc(var(--edge-depth) * 0.56), 25% calc(var(--edge-depth) * 0.24), 50% calc(var(--edge-depth) * 0.14), 75% calc(var(--edge-depth) * 0.24), 100% calc(var(--edge-depth) * 0.56), 100% 100%, 0% 100%));
   position: relative;
   isolation: isolate;
+  background: var(--surface, var(--paper));
   padding: var(--chapter-space) var(--gut);
 }
 
+/* Only the shallow --edge-depth lip bends; full section bodies & canvases never re-clip. */
 .transition-panel::before {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: 0 0 -1px;
-  background: var(--surface, var(--paper));
+  inset: calc(-1 * var(--edge-depth)) 0 auto;
+  height: calc(var(--edge-depth) + 2px);
+  background: var(--edge-bg, var(--surface, var(--paper)));
   pointer-events: none;
 }
 
 @supports (clip-path: polygon(0 0, 100% 0, 100% 100%)) {
-  .transition-panel::before, .transition-panel > .chapter-light {
-    top: calc(-1 * var(--edge-depth));
-  }
-
-  .transition-panel::before, .transition-panel > .chapter-light {
+  .transition-panel::before {
     clip-path: var(--panel-outline);
   }
-
-
 }
 
 .label {
@@ -316,12 +313,15 @@ h1 em, .display em { font-weight: 400; }
 
 .display { font-size: clamp(58px, 7.6vw, 150px); }
 .point {
-  --edge-depth: clamp(125px, 34svh, 360px);
-  min-height: 87svh;
+  --edge-depth: clamp(64px, 11vw, 148px);
+  --surface: transparent;
+  background: transparent;
+  min-height: 86svh;
   display: grid;
   align-items: center;
   color: var(--paper);
 }
+.point > .chapter-halo { display: none; }
 
 .point.transition-panel::before, .point.transition-panel::after { content: none; }
 
@@ -375,7 +375,8 @@ h1 em, .display em { font-weight: 400; }
 
 /* Process is an unbroken scroll. The optical plate follows the active step. */
 .method {
-  --surface: linear-gradient(105deg, var(--ivory) 40%, var(--paper) 85%, var(--stone) 112%);
+  --edge-bg: var(--ivory);
+  --surface: linear-gradient(180deg, var(--ivory) 0%, var(--paper) 64%, var(--stone) 118%);
   padding-bottom: clamp(88px, 12vw, 178px);
 }
 
@@ -741,7 +742,8 @@ h1 em, .display em { font-weight: 400; }
 
 /* One visit, from introduction to enquiry */
 .standard {
-  --surface: linear-gradient(119deg, var(--paper) 27%, var(--ivory) 70%, var(--stone) 115%);
+  --edge-bg: var(--paper);
+  --surface: linear-gradient(180deg, var(--paper) 0%, var(--ivory) 62%, var(--stone) 116%);
   color: var(--ink);
 }
 
@@ -816,8 +818,9 @@ h1 em, .display em { font-weight: 400; }
 
 /* Before we meet */
 .questions {
-  --surface: linear-gradient(174deg, var(--plum), var(--ink) 74%, #211a20);
-  --edge-depth: min(clamp(84px, 23svh, 244px), calc(var(--chapter-space) * 1.14));
+  --edge-bg: var(--plum);
+  --surface: linear-gradient(180deg, var(--plum) 0%, var(--ink) 74%, #211a20 100%);
+  --edge-depth: clamp(56px, 9.5vw, 134px);
   color: #f3e9de;
 }
 .questions.transition-panel::after { content: none; }
@@ -1001,3 +1004,378 @@ h1 em, .display em { font-weight: 400; }
 }
 @keyframes compose-line { from { transform: translateX(18%); opacity: .1; } }
 @keyframes find-frame { from { translate: 12% 6%; rotate: -18deg; opacity: .25; } }
+
+/* ==========================================================================
+   Study A Continuity, T12 Process Visuals, T13 Visit Window & T16 Tactile FAQ
+   ========================================================================== */
+.hero-eyebrow {
+  color: #6b4939;
+  margin-bottom: 16px;
+}
+.type-dot {
+  display: inline-block;
+  color: var(--logo-brass);
+  font-style: normal;
+}
+
+/* Study A leading translucent optical halo ahead of curved section boundaries */
+.chapter-halo {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(-1 * var(--edge-depth) - clamp(14px, 2vw, 28px));
+  height: calc(var(--edge-depth) + clamp(18px, 2.4vw, 32px));
+  z-index: -2;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(194, 154, 98, .34) 0%, rgba(40, 29, 37, .28) 58%, transparent 100%);
+  clip-path: var(--cut-halo, polygon(0% 54%, 25% 18%, 50% 6%, 75% 18%, 100% 54%, 100% 100%, 0% 100%));
+}
+.chapter-halo--light {
+  background: linear-gradient(180deg, rgba(226, 181, 148, .36) 0%, rgba(242, 233, 221, .2) 58%, transparent 100%);
+}
+
+/* Shared Study A anchored button response (contained light sweep, fixed hitbox) */
+.optic-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1px solid rgba(226, 181, 148, .55);
+  background: rgba(242, 233, 221, .06);
+  color: var(--ivory);
+  font-size: 15.5px;
+  letter-spacing: .01em;
+  transition: border-color 300ms var(--ease), background-color 300ms var(--ease), color 300ms var(--ease), box-shadow 300ms var(--ease);
+}
+.optic-btn::before {
+  content: "";
+  position: absolute;
+  inset: -45%;
+  z-index: -1;
+  background: radial-gradient(circle at var(--surface-light-x, 50%) var(--surface-light-y, 50%), rgba(194, 154, 98, .44), transparent 56%);
+  opacity: 0;
+  transition: opacity 300ms var(--ease);
+  pointer-events: none;
+}
+.optic-btn i {
+  display: inline-block;
+  font-style: normal;
+  transition: transform 280ms var(--ease);
+}
+.optic-btn:is(:hover, :focus-visible) {
+  border-color: var(--bronze);
+  background: rgba(226, 181, 148, .15);
+  box-shadow: 0 12px 28px -18px rgba(194, 154, 98, .55);
+}
+.optic-btn:is(:hover, :focus-visible)::before { opacity: 1; }
+.optic-btn:is(:hover, :focus-visible) i { transform: translateX(4px); }
+
+.optic-btn--on-light {
+  border-color: rgba(37, 30, 36, .34);
+  background: var(--ink);
+  color: var(--ivory);
+}
+.optic-btn--on-light:is(:hover, :focus-visible) {
+  background: #3b2a34;
+  border-color: var(--logo-brass);
+  color: var(--ivory);
+}
+
+/* T12 — How We Work: Complete visual styling for all 4 stage demonstrations */
+.direction-stage {
+  width: 84%;
+  display: grid;
+  gap: 14px;
+  align-content: center;
+}
+.direction-notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.direction-notes span {
+  padding: 5px 11px;
+  font-size: 12.5px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  border: 1px solid rgba(226, 181, 148, .46);
+  background: rgba(242, 233, 221, .08);
+  color: #f3e4d4;
+}
+.direction-brief {
+  padding: clamp(14px, 2vw, 24px);
+  background: linear-gradient(142deg, var(--ivory) 0%, var(--paper) 100%);
+  color: var(--ink);
+  border-left: 3px solid var(--logo-brass);
+  box-shadow: 0 18px 34px -22px rgba(10, 6, 9, .8);
+}
+.direction-brief small {
+  display: block;
+  font-size: 11.5px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #6b4939;
+  margin-bottom: 6px;
+}
+.direction-brief strong {
+  display: block;
+  font: 400 clamp(22px, 2.3vw, 36px)/1.05 var(--serif);
+  letter-spacing: -.035em;
+}
+.direction-brief em { color: #694d43; font-style: italic; }
+
+.edit-composition {
+  width: 84%;
+  padding: clamp(14px, 2vw, 22px);
+  background: rgba(242, 233, 221, .08);
+  border: 1px solid rgba(226, 181, 148, .36);
+  display: grid;
+  gap: 10px;
+}
+.edit-composition small {
+  font-size: 11.5px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--bronze);
+}
+.edit-composition strong {
+  font: 400 clamp(22px, 2.2vw, 34px)/1.05 var(--serif);
+  color: var(--ivory);
+  letter-spacing: -.035em;
+}
+.edit-proof {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.edit-proof span {
+  padding: 10px 12px;
+  background: rgba(242, 233, 221, .12);
+  border-top: 2px solid var(--logo-brass);
+  font-size: 13px;
+  color: #f3e8db;
+}
+.edit-composition p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--bronze);
+  letter-spacing: .04em;
+}
+
+.rhythm-subject strong {
+  position: relative;
+  z-index: 2;
+  display: block;
+  padding: 16px;
+  font: 400 clamp(19px, 1.9vw, 30px)/1.06 var(--serif);
+  color: var(--ivory);
+  text-shadow: 0 2px 16px rgba(24, 16, 22, .7);
+}
+.rhythm-subject em { color: var(--bronze); }
+
+.process-footer {
+  margin-top: clamp(32px, 4.5vw, 60px);
+}
+.process-more {
+  margin: 0;
+}
+
+.work-all {
+  display: inline-flex;
+  margin: clamp(42px, 6vw, 92px) auto 0;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Mobile & reduced-motion inline process demonstrations */
+.process-illustration {
+  height: clamp(210px, 48vw, 275px);
+  margin-top: 20px;
+  border: 1px solid rgba(37, 30, 36, .16);
+  box-shadow: 0 18px 34px -26px rgba(37, 30, 36, .45);
+}
+.process-illustration .stage-pass {
+  opacity: 1;
+  transform: none;
+  clip-path: none;
+  padding: 14px;
+}
+.process-illustration .direction-stage,
+.process-illustration .edit-composition,
+.process-illustration .rhythm-monitor,
+.process-illustration .build-monitor {
+  width: 100%;
+}
+
+/* T13 — Visit Window inside Rotating Aperture Iris */
+.visit-window {
+  position: absolute;
+  inset: 14%;
+  z-index: 2;
+  border-radius: 50%;
+  overflow: hidden;
+  background: radial-gradient(circle at 42% 34%, #3c2b35 0%, var(--plum) 72%, #1a1218 100%);
+  border: 1px solid rgba(226, 181, 148, .42);
+  box-shadow: inset 0 0 28px rgba(10, 6, 9, .65);
+}
+.visit-window__view {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 18%;
+  color: var(--ivory);
+  opacity: 0;
+  transform: scale(.94);
+  transition: opacity 420ms var(--ease), transform 520ms var(--ease);
+}
+.visit-window__view.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+.visit-window__view small {
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--bronze);
+}
+.visit-window__view strong {
+  font: 400 clamp(22px, 2.3vw, 36px)/1.04 var(--serif);
+  letter-spacing: -.035em;
+}
+.visit-window__view em { color: var(--bronze); font-style: italic; }
+.visit-window__rule {
+  width: 34px;
+  height: 1px;
+  background: var(--logo-brass);
+  margin-top: 4px;
+}
+.visit-window__view img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .84;
+}
+.visit-window__view:nth-child(2) small {
+  position: relative;
+  z-index: 2;
+  padding: 5px 10px;
+  background: rgba(27, 22, 25, .82);
+  border: 1px solid rgba(226, 181, 148, .48);
+  color: var(--ivory);
+  margin-top: auto;
+}
+.visit-window__pill {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 5px 12px;
+  border: 1px solid rgba(226, 181, 148, .55);
+  background: rgba(242, 233, 221, .1);
+  font-size: 12px;
+  color: var(--ivory);
+}
+
+.visit-optic i { z-index: 3; opacity: .76; pointer-events: none; }
+.visit-sequence li > .label {
+  display: block;
+  color: #6b4939;
+  margin-bottom: 10px;
+}
+.standard-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px 28px;
+  margin-top: clamp(28px, 4.5vw, 64px);
+}
+.standard-actions .scope-link { margin: 0; }
+.studio-bridge-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  font-size: 15.5px;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: .26em;
+  transition: color 240ms var(--ease);
+}
+.studio-bridge-link:is(:hover, :focus-visible) { color: #6b4939; }
+
+/* T16 — Home FAQ Tactile Light Deformation */
+.question-intro > .label { color: var(--bronze); margin-bottom: 12px; }
+.question-note {
+  margin-top: 18px;
+  max-width: 30ch;
+  color: #dcd1c8;
+  font-size: clamp(16px, 1.25vw, 20px);
+}
+.answers details {
+  position: relative;
+  overflow: clip;
+  border-bottom: 1px solid rgba(226, 181, 148, .22);
+  transition: background-color 320ms var(--ease);
+}
+.answers details::before {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  left: var(--question-x, 65%);
+  top: -85px;
+  transform: translateX(-50%) scale(.35);
+  background: radial-gradient(circle, rgba(194, 154, 98, .26), transparent 68%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 380ms var(--ease), transform 460ms var(--ease);
+}
+.answers details:is(:hover, :focus-within, [open]) {
+  background: rgba(242, 233, 221, .045);
+}
+.answers details:is(:hover, :focus-within, [open])::before {
+  opacity: 1;
+  transform: translateX(-50%) scale(1.45);
+}
+.answers details[open] p {
+  animation: note-in .42s var(--ease);
+}
+
+/* Site-wide Pause Motion (`dataset.motion="paused"`) parity with OS reduced motion */
+html[data-motion="paused"] .ident { display: none !important; }
+html[data-motion="paused"] .process { display: block; }
+html[data-motion="paused"] .process-stage { display: none; }
+html[data-motion="paused"] .process-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px clamp(24px, 5vw, 70px); }
+html[data-motion="paused"] .process-step { min-height: 0; align-content: start; }
+html[data-motion="paused"] *,
+html[data-motion="paused"] *::before,
+html[data-motion="paused"] *::after {
+  animation-duration: .001ms !important;
+  transition-duration: .001ms !important;
+}
+html[data-motion="paused"] .point,
+html[data-motion="paused"] .questions,
+html[data-motion="paused"] .transition-panel {
+  --cut-outline: polygon(0% calc(var(--edge-depth) * 0.56), 25% calc(var(--edge-depth) * 0.24), 50% calc(var(--edge-depth) * 0.14), 75% calc(var(--edge-depth) * 0.24), 100% calc(var(--edge-depth) * 0.56), 100% 100%, 0% 100%) !important;
+  --cut-halo: polygon(0% calc(var(--edge-depth) * 0.48), 25% calc(var(--edge-depth) * 0.14), 50% calc(var(--edge-depth) * 0.04), 75% calc(var(--edge-depth) * 0.14), 100% calc(var(--edge-depth) * 0.48), 100% 100%, 0% 100%) !important;
+}
+
+@media (max-width: 800px) {
+  .visit-optic { width: min(68vw, 270px); }
+  .visit-window__view strong { font-size: 20px; }
+  .visit-window__view small { font-size: 10px; }
+  .visit-window__pill { display: none; }
+  .standard-actions { justify-content: flex-start; }
+  .work-all { left: 0; transform: none; }
+}

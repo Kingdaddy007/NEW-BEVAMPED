@@ -1,0 +1,1237 @@
+/* ==========================================================================
+   BEVAMPED T01 — Motion Direction Studies (Study A vs Study B)
+   Strict brand palette:
+     paper #ede8de | ink #251e24 | plum #281d25 | ivory #f2e9dd
+     bronze #e2b594 | stone #d6c3b0 | logo brass #c29a62 | logo ink #1b1619
+   No blue/green casts. Project imagery retains 100% faithful source color.
+   ========================================================================== */
+
+@font-face {
+  font-family: Barlow;
+  src: url('/flagship/fonts/Barlow-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Jost;
+  src: url('/aperture/jost-latin.woff2') format('woff2');
+  font-weight: 500 600;
+  font-display: swap;
+}
+
+:root {
+  /* Active BEVAMPED palette tokens */
+  --paper: #ede8de;
+  --ink: #251e24;
+  --plum: #281d25;
+  --ivory: #f2e9dd;
+  --bronze: #e2b594;
+  --stone: #d6c3b0;
+  --logo-brass: #c29a62;
+  --logo-ink: #1b1619;
+  --umber: #6b4939;
+  --plum-deep: #1c141a;
+
+  /* Shared Motion & Optics Contract tokens */
+  --motion-scale: 1;
+  --ease-aperture: cubic-bezier(.19, .78, .22, 1);
+  --ease-settle: cubic-bezier(.22, .68, .28, 1);
+  --dur-arrival: 880ms;
+  --dur-route: 760ms;
+  --edge-depth: clamp(56px, 9.5vw, 138px);
+  --surface-light-x: 62%;
+  --surface-light-y: 34%;
+
+  /* Layout & typography */
+  --gut: clamp(18px, 5vw, 108px);
+  --serif: Baskerville, "Baskerville Old Face", Georgia, serif;
+  --sans: Barlow, Arial, sans-serif;
+  --brand: Jost, Barlow, sans-serif;
+
+  font: 400 17px/1.48 var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: auto; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p, figure, ul, dl, dd { margin: 0; }
+img, video { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--logo-brass); outline-offset: 3px; }
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -5rem;
+  z-index: 100;
+  padding: .65rem 1rem;
+  background: var(--ivory);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  text-decoration: none;
+}
+.skip-link:focus { top: .75rem; }
+
+/* --------------------------------------------------------------------------
+   Study Control Bar (Minimal, sticky, brand-true, fits 320px cleanly)
+   -------------------------------------------------------------------------- */
+.study-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(237, 232, 222, .97);
+  border-bottom: 1px solid rgba(37, 30, 36, .14);
+}
+.study-bar__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+  padding: 10px var(--gut);
+  min-height: 60px;
+}
+.study-brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  text-decoration: none;
+}
+.study-wordmark {
+  font-family: var(--brand);
+  font-weight: 500;
+  font-size: clamp(18px, 1.5vw, 22px);
+  letter-spacing: .11em;
+  color: var(--logo-ink);
+  line-height: 1;
+}
+.study-wordmark b {
+  color: var(--logo-brass);
+  font-weight: 600;
+}
+.study-tag {
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--umber);
+}
+
+.study-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.study-tabs {
+  display: inline-flex;
+  padding: 3px;
+  background: rgba(37, 30, 36, .08);
+  border: 1px solid rgba(37, 30, 36, .14);
+  border-radius: 999px;
+}
+.study-tab {
+  position: relative;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  letter-spacing: .01em;
+  color: var(--ink);
+  transition: background-color 260ms var(--ease-aperture), color 260ms var(--ease-aperture);
+  white-space: nowrap;
+}
+.study-tab[aria-selected="true"] {
+  background: var(--plum);
+  color: var(--ivory);
+}
+.study-tab:not([aria-selected="true"]):hover {
+  background: rgba(37, 30, 36, .08);
+}
+
+.study-util-btn,
+.study-archive-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 0 12px;
+  font-size: 13px;
+  border: 1px solid rgba(37, 30, 36, .22);
+  border-radius: 999px;
+  background: rgba(242, 233, 221, .75);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 240ms var(--ease-aperture), border-color 240ms var(--ease-aperture), color 240ms var(--ease-aperture);
+}
+.study-util-btn:hover,
+.study-archive-link:hover {
+  background: var(--plum);
+  border-color: var(--plum);
+  color: var(--ivory);
+}
+.study-util-btn[aria-pressed="true"] {
+  background: var(--umber);
+  border-color: var(--umber);
+  color: var(--ivory);
+}
+.study-util-btn__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: .78;
+}
+
+/* Compact direction banner under control bar */
+.study-context-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  padding: 8px var(--gut);
+  background: var(--plum-deep);
+  color: var(--ivory);
+  font-size: 13px;
+  border-bottom: 1px solid rgba(226, 181, 148, .18);
+}
+.study-context-strip strong {
+  color: var(--bronze);
+  font-weight: 500;
+}
+.study-beat-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.study-beat-nav a {
+  text-decoration: none;
+  color: rgba(242, 233, 221, .78);
+  padding-block: 4px;
+  border-bottom: 1px solid transparent;
+  transition: color 200ms, border-color 200ms;
+}
+.study-beat-nav a:hover,
+.study-beat-nav a[aria-current="true"] {
+  color: var(--bronze);
+  border-color: var(--bronze);
+}
+
+/* --------------------------------------------------------------------------
+   Shared Passage Structure & Typography (Identical content for A & B)
+   -------------------------------------------------------------------------- */
+.study-stage {
+  position: relative;
+  isolation: isolate;
+}
+.eyebrow {
+  font-size: 12.5px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+.surface-dark {
+  background: var(--plum);
+  color: var(--ivory);
+}
+.surface-dark .eyebrow { color: var(--bronze); }
+.surface-light {
+  background: var(--paper);
+  color: var(--ink);
+}
+.surface-light .eyebrow { color: var(--umber); }
+
+.display-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -.048em;
+  line-height: .96;
+}
+.beat-heading {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -.042em;
+  line-height: 1.03;
+}
+.line-clip {
+  display: block;
+  overflow: hidden;
+  padding-block: .08em .14em;
+  margin-block: -.08em -.14em;
+}
+.line-ink {
+  display: block;
+  will-change: transform, opacity;
+}
+.type-punctuation {
+  display: inline-block;
+  color: var(--logo-brass);
+}
+
+/* Shared button response: anchored hit target, contained curved light highlight */
+.optic-action {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 22px;
+  border: 1px solid rgba(226, 181, 148, .44);
+  background: rgba(242, 233, 221, .06);
+  color: var(--ivory);
+  text-decoration: none;
+  font-size: 15px;
+  letter-spacing: .02em;
+  transition: border-color 320ms var(--ease-aperture), background-color 320ms var(--ease-aperture), color 320ms var(--ease-aperture);
+}
+.optic-action::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  z-index: -1;
+  background: radial-gradient(circle at var(--surface-light-x, 50%) var(--surface-light-y, 50%), rgba(226, 181, 148, .34), transparent 56%);
+  opacity: 0;
+  transition: opacity 320ms var(--ease-aperture);
+  pointer-events: none;
+}
+.optic-action:is(:hover, :focus-visible) {
+  border-color: var(--bronze);
+  background: rgba(226, 181, 148, .14);
+}
+.optic-action:is(:hover, :focus-visible)::before { opacity: 1; }
+.optic-action--on-light {
+  border-color: rgba(37, 30, 36, .34);
+  background: var(--ink);
+  color: var(--ivory);
+}
+.optic-action--on-light:is(:hover, :focus-visible) {
+  background: #3d2c34;
+  border-color: var(--logo-brass);
+}
+.optic-action__arrow {
+  display: inline-block;
+  transition: transform 280ms var(--ease-aperture);
+}
+.optic-action:is(:hover, :focus-visible) .optic-action__arrow {
+  transform: translateX(4px);
+}
+
+/* Media mount shared baseline — preserves exact XBD colors without tinting */
+.media-frame {
+  position: relative;
+  overflow: hidden;
+  background: #171216;
+  aspect-ratio: 16 / 9;
+}
+.media-frame--team {
+  aspect-ratio: 1440 / 680;
+  background: #f6f4f0;
+}
+.media-frame img,
+.media-frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.media-frame--team img,
+.media-frame--team video {
+  object-fit: contain;
+}
+.media-frame video {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 360ms var(--ease-settle);
+  pointer-events: none;
+}
+.media-frame video.is-playing { opacity: 1; }
+
+/* Explicit fallback button ONLY revealed when browser rejects autoplay */
+.media-fallback-play {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 6;
+  min-height: 40px;
+  padding: 0 14px;
+  background: rgba(27, 22, 25, .86);
+  color: var(--ivory);
+  border: 1px solid rgba(226, 181, 148, .65);
+  font-size: 13px;
+  letter-spacing: .04em;
+}
+.media-fallback-play:hover { background: var(--plum); }
+
+/* ==========================================================================
+   STUDY A — Light Through Layered Surfaces
+   - Autonomous warm layered glass planes on Canvas 2D (no blue/green)
+   - Broad translucent overlapping veils shifting past each other on scroll
+   - Curved optical openings with leading warm light halo between sections
+   - Shallow damped pointer reflection
+   - Clean arrival & completely settled reading hold
+   ========================================================================== */
+
+.study-a {
+  --a-hero-p: 0;
+  --a-brief-p: 0;
+  --a-team-p: 0;
+  background: var(--plum);
+}
+
+/* Beat 1 — Opening Film */
+.a-opening {
+  position: relative;
+  isolation: isolate;
+  min-height: 92svh;
+  padding: clamp(30px, 4.8svh, 64px) var(--gut) clamp(118px, 15vw, 205px);
+  background: radial-gradient(ellipse 84% 72% at var(--surface-light-x, 62%) var(--surface-light-y, 34%), rgba(194, 154, 98, .14), transparent 62%),
+    linear-gradient(156deg, #1d151b 0%, var(--plum) 52%, #31232b 100%);
+  color: var(--ivory);
+  overflow: clip;
+}
+.a-optics-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .92;
+}
+
+/* Broad translucent atmospheric leaves overlapping behind & across margins */
+.a-glass-field {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: clip;
+}
+.a-leaf {
+  position: absolute;
+  border-radius: 48% 52% 44% 56% / 38% 42% 58% 62%;
+  pointer-events: none;
+  will-change: transform;
+}
+.a-leaf--near {
+  width: 56vw;
+  height: 148%;
+  top: -12%;
+  right: -14vw;
+  background: linear-gradient(124deg, rgba(242, 233, 221, .03) 0%, rgba(226, 181, 148, .12) 42%, rgba(194, 154, 98, .05) 56%, transparent 74%);
+  border-left: 1px solid rgba(242, 233, 221, .15);
+  transform: translate3d(calc(var(--a-hero-shift, 0) * -42px), calc(var(--a-hero-shift, 0) * 18px), 0) rotate(calc(-8deg + var(--a-hero-shift, 0) * 5deg));
+}
+.a-leaf--mid {
+  width: 48vw;
+  height: 142%;
+  top: -8%;
+  right: 8vw;
+  background: linear-gradient(110deg, transparent 22%, rgba(242, 233, 221, .085) 48%, rgba(214, 195, 176, .035) 68%, transparent 86%);
+  border-left: 1px solid rgba(226, 181, 148, .11);
+  transform: translate3d(calc(var(--a-hero-shift, 0) * 28px), calc(var(--a-hero-shift, 0) * -14px), 0) rotate(calc(5deg - var(--a-hero-shift, 0) * 4deg));
+}
+
+.a-opening__inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: clamp(28px, 4vw, 52px);
+}
+.a-opening__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(24ch, .75fr);
+  align-items: end;
+  gap: 20px clamp(24px, 5vw, 84px);
+}
+.a-opening__head h1 {
+  font-size: clamp(48px, 8.2vw, 134px);
+  margin-top: .22em;
+}
+.a-opening__aside {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+  padding-bottom: .35rem;
+}
+.a-opening__pitch {
+  max-width: 36ch;
+  font-size: clamp(17px, 1.45vw, 22px);
+  color: #e6d8ca;
+  line-height: 1.42;
+}
+.a-opening__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 13px;
+  color: rgba(242, 233, 221, .72);
+}
+
+/* Film aperture framed by parting translucent optical shutters */
+.a-aperture-stage {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(8px, 1vw, 14px);
+  background: linear-gradient(140deg, rgba(242, 233, 221, .16), rgba(194, 154, 98, .08) 46%, rgba(40, 29, 37, .42));
+  border: 1px solid rgba(242, 233, 221, .18);
+  box-shadow: 0 36px 80px -36px rgba(10, 6, 9, .78);
+}
+.a-aperture-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 48% 58% at var(--surface-light-x, 62%) var(--surface-light-y, 34%), rgba(242, 233, 221, .13), transparent 64%);
+  mix-blend-mode: screen;
+  opacity: .75;
+}
+.a-aperture-veils {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+.a-veil {
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  width: 54%;
+  will-change: transform, opacity;
+}
+.a-veil--left {
+  left: -4%;
+  background: linear-gradient(90deg, rgba(40, 29, 37, .74) 0%, rgba(194, 154, 98, .18) 84%, rgba(242, 233, 221, .28) 98%, transparent 100%);
+  transform: translate3d(calc(var(--a-veil-spread, 1) * -102%), 0, 0);
+  opacity: calc(1 - var(--a-veil-spread, 1) * .96);
+}
+.a-veil--right {
+  right: -4%;
+  background: linear-gradient(270deg, rgba(40, 29, 37, .72) 0%, rgba(226, 181, 148, .16) 82%, rgba(242, 233, 221, .26) 98%, transparent 100%);
+  transform: translate3d(calc(var(--a-veil-spread, 1) * 102%), 0, 0);
+  opacity: calc(1 - var(--a-veil-spread, 1) * .96);
+}
+
+/* Curved Opening Boundary — Study A's signature dual-layer optical arch
+   Localized strictly to the top edge band so section bodies & videos never re-clip. */
+.a-curved-section {
+  position: relative;
+  isolation: isolate;
+  background: var(--section-bg, var(--paper));
+  padding-top: clamp(56px, 7.5vw, 118px);
+}
+.a-curved-section__halo,
+.a-curved-section__ground {
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+}
+/* Translucent leading optical surface ahead of the solid ground edge */
+.a-curved-section__halo {
+  top: calc(-1 * var(--edge-depth) - clamp(16px, 2.4vw, 34px));
+  height: calc(var(--edge-depth) + clamp(20px, 2.8vw, 38px));
+  z-index: 0;
+  background: linear-gradient(180deg, rgba(226, 181, 148, .34) 0%, rgba(242, 233, 221, .18) 65%, transparent 100%);
+  clip-path: var(--a-halo-clip, polygon(0 100%, 50% 24%, 100% 100%, 100% 100%, 0 100%));
+}
+.a-curved-section__ground {
+  top: calc(-1 * var(--edge-depth));
+  height: calc(var(--edge-depth) + 2px);
+  z-index: 1;
+  background: var(--section-edge-bg, var(--paper));
+  clip-path: var(--a-edge-clip, polygon(0 100%, 50% 30%, 100% 100%, 100% 100%, 0 100%));
+}
+
+/* Beat 2 — First Explanation (Warm paper settled reading surface) */
+.a-brief {
+  --section-edge-bg: var(--ivory);
+  --section-bg: linear-gradient(180deg, var(--ivory) 0%, var(--paper) 48%, #e5dbcd 100%);
+  color: var(--ink);
+  padding-inline: var(--gut);
+  padding-bottom: clamp(132px, 16vw, 228px);
+}
+.a-brief__ambient {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: clip;
+}
+.a-brief__ambient::before {
+  content: "";
+  position: absolute;
+  width: 64vw;
+  height: 115%;
+  right: -12vw;
+  top: -8%;
+  border-radius: 52% 48% 50% 50%;
+  background: radial-gradient(ellipse at 45% 42%, rgba(194, 154, 98, .17), rgba(214, 195, 176, .08) 52%, transparent 74%);
+  transform: translate3d(calc(var(--a-brief-drift, 0) * -28px), calc(var(--a-brief-drift, 0) * 24px), 0);
+}
+.a-brief__ambient::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 46% 52% at var(--surface-light-x, 62%) var(--surface-light-y, 34%), rgba(194, 154, 98, .12), transparent 62%);
+}
+
+.a-brief__grid {
+  display: grid;
+  grid-template-columns: minmax(0, .38fr) minmax(0, 1fr);
+  gap: clamp(24px, 6vw, 96px);
+  align-items: start;
+}
+.a-brief__sidebar {
+  display: grid;
+  gap: 14px;
+  padding-top: .45rem;
+}
+.a-brief__role {
+  max-width: 24ch;
+  font-size: 15.5px;
+  color: #4f3e43;
+}
+.a-brief__state {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--umber);
+  padding-top: 12px;
+  border-top: 1px solid rgba(37, 30, 36, .16);
+  max-width: 24ch;
+}
+.a-brief__body h2 {
+  font-size: clamp(34px, 5.1vw, 84px);
+  max-width: 15ch;
+}
+.a-brief__paragraphs {
+  margin-top: clamp(22px, 3vw, 38px);
+  display: grid;
+  gap: 1.15em;
+  max-width: 56ch;
+  font-size: clamp(17.5px, 1.42vw, 22px);
+  line-height: 1.54;
+  color: #2f252b;
+}
+
+/* Architectural proof strip beneath the brief — shows overlap light reveal */
+.a-proof-row {
+  margin-top: clamp(40px, 5.5vw, 76px);
+  display: grid;
+  grid-template-columns: 1.35fr .65fr;
+  gap: clamp(16px, 2.5vw, 32px);
+  align-items: end;
+}
+.a-proof-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(37, 30, 36, .14);
+  background: var(--ivory);
+}
+.a-proof-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transform: scale(calc(1 + (1 - var(--a-brief-settled, 1)) * .05));
+  transition: transform 180ms linear;
+}
+.a-proof-card figcaption {
+  padding: 12px 16px;
+  font-size: 14px;
+  color: #4d3d42;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.a-proof-card figcaption strong {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 18px;
+  color: var(--ink);
+}
+.a-proof-note {
+  padding: clamp(20px, 2.5vw, 32px);
+  border-left: 2px solid var(--logo-brass);
+  background: rgba(242, 233, 221, .76);
+  display: grid;
+  gap: 12px;
+}
+.a-proof-note p {
+  font-size: 15.5px;
+  color: #44353b;
+  max-width: 34ch;
+}
+
+/* Beat 3 — Transition into the Team Sequence (Dark plum curved opening) */
+.a-team {
+  --section-edge-bg: var(--plum);
+  --section-bg: linear-gradient(180deg, var(--plum) 0%, #231921 62%, #1b141a 100%);
+  color: var(--ivory);
+  padding-inline: var(--gut);
+  padding-bottom: clamp(88px, 11vw, 152px);
+}
+.a-team .a-curved-section__halo {
+  background: linear-gradient(180deg, rgba(194, 154, 98, .38) 0%, rgba(40, 29, 37, .48) 26%, transparent 56%);
+}
+.a-team__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(24ch, .58fr);
+  align-items: end;
+  gap: 20px clamp(24px, 5vw, 72px);
+  margin-bottom: clamp(28px, 4.5vw, 56px);
+}
+.a-team__head h2 {
+  font-size: clamp(34px, 5.2vw, 86px);
+  max-width: 13ch;
+  margin-top: .2em;
+}
+.a-team__head p:not(.eyebrow) {
+  max-width: 40ch;
+  font-size: clamp(16.5px, 1.32vw, 21px);
+  color: #e4d7ca;
+  line-height: 1.5;
+}
+.a-team__stage {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid rgba(226, 181, 148, .22);
+  background: #161015;
+  overflow: hidden;
+}
+.a-team__stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(108deg, rgba(242, 233, 221, .16) 0%, transparent 24%, transparent 76%, rgba(194, 154, 98, .12) 100%);
+  opacity: calc(1 - var(--a-team-settled, 1) * .72);
+}
+.a-team__footer {
+  margin-top: clamp(22px, 3vw, 36px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.a-team__caption {
+  max-width: 46ch;
+  font-size: 14.5px;
+  color: rgba(242, 233, 221, .76);
+}
+
+/* ==========================================================================
+   STUDY B — Editorial Surface in Tension
+   - Continuous architectural sheets that gently incline & bend on scroll
+   - Multi-depth parallax: ground, media, and type travel at distinct depths
+   - Generous zero-distortion hold plateau where type & media lock into alignment
+   - Directional raking light shifts with sheet inclination
+   - Pushes substantially beyond the archived flat-box clip-path bump
+   ========================================================================== */
+
+.study-b {
+  background: #1a1419;
+  color: var(--ivory);
+  padding-bottom: clamp(48px, 6vw, 88px);
+}
+
+.b-sheet-track {
+  position: relative;
+  perspective: 1850px;
+  perspective-origin: 50% 42%;
+  padding-inline: clamp(0px, 1.8vw, 28px);
+}
+
+.b-sheet {
+  --b-tilt: 0deg;
+  --b-scale: 1;
+  --b-type-y: 0px;
+  --b-media-y: 0px;
+  --b-rake-y: 0%;
+
+  position: relative;
+  isolation: isolate;
+  transform-origin: 50% 48%;
+  transform: rotateX(var(--b-tilt)) scale(var(--b-scale));
+  border-radius: 14px;
+  overflow: clip;
+  will-change: transform;
+  box-shadow: 0 28px 64px -32px rgba(10, 6, 9, .26);
+}
+
+/* Directional raking architectural light across the inclining surface (compositor-only) */
+.b-sheet::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(242, 233, 221, .16) 0%,
+    transparent 16%,
+    transparent 84%,
+    rgba(27, 22, 25, .24) 100%
+  );
+  opacity: calc(var(--b-tension, 0) * .95);
+}
+.b-sheet::after {
+  content: "";
+  position: absolute;
+  inset: -25% 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 74% 38% at 50% 50%,
+    rgba(226, 181, 148, .14),
+    transparent 68%
+  );
+  transform: translate3d(0, var(--b-rake-y, 0%), 0);
+  will-change: transform;
+}
+
+/* Continuous spine line linking sheets vertically across tension seams */
+.b-spine {
+  position: relative;
+  height: clamp(28px, 4.5vw, 64px);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.b-spine::before {
+  content: "";
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(194, 154, 98, .12), rgba(226, 181, 148, .58), rgba(194, 154, 98, .12));
+}
+.b-spine span {
+  position: absolute;
+  padding: 2px 10px;
+  background: #1a1419;
+  color: rgba(226, 181, 148, .72);
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.b-sheet--opening {
+  background: linear-gradient(164deg, #211820 0%, var(--plum) 58%, #2e2129 100%);
+  color: var(--ivory);
+  padding: clamp(30px, 4.8svh, 64px) var(--gut) clamp(56px, 8vw, 108px);
+  min-height: 88svh;
+  border-bottom: 1px solid rgba(226, 181, 148, .2);
+}
+
+.b-sheet--brief {
+  background: linear-gradient(168deg, var(--ivory) 0%, var(--paper) 60%, #e4dacb 100%);
+  color: var(--ink);
+  padding: clamp(68px, 10vw, 136px) var(--gut) clamp(74px, 10vw, 142px);
+  border-top: 1px solid rgba(194, 154, 98, .38);
+  border-bottom: 1px solid rgba(37, 30, 36, .16);
+}
+.b-sheet--brief::before {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 251, 244, .46) 0%,
+    transparent 18%,
+    transparent 82%,
+    rgba(37, 30, 36, .14) 100%
+  );
+}
+.b-sheet--brief::after {
+  background: radial-gradient(
+    ellipse 70% 38% at 50% 50%,
+    rgba(194, 154, 98, .13),
+    transparent 65%
+  );
+}
+
+.b-sheet--team {
+  background: linear-gradient(168deg, #2b1f27 0%, var(--ink) 62%, #1c151a 100%);
+  color: var(--ivory);
+  padding: clamp(68px, 10vw, 132px) var(--gut) clamp(76px, 10vw, 138px);
+  border-top: 1px solid rgba(226, 181, 148, .28);
+}
+
+/* Depth-separated layers that converge to 0px offset during the reading hold */
+.b-depth-type {
+  position: relative;
+  z-index: 3;
+  transform: translate3d(0, var(--b-type-y, 0px), 0);
+  will-change: transform;
+}
+.b-depth-media {
+  position: relative;
+  z-index: 3;
+  transform: translate3d(0, var(--b-media-y, 0px), 0) scale(var(--b-media-scale, 1));
+  will-change: transform;
+}
+
+/* Alignment indicator rule (subtle architectural registration mark that locks on hold) */
+.b-register {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.b-register__ticks {
+  display: inline-flex;
+  align-items: center;
+  width: 34px;
+  height: 10px;
+  position: relative;
+}
+.b-register__ticks::before,
+.b-register__ticks::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: currentColor;
+  transition: transform 220ms var(--ease-settle);
+}
+.b-register__ticks::before {
+  top: 4px;
+  transform: translateY(calc(var(--b-tension-signed, 0) * -4px));
+}
+.b-register__ticks::after {
+  top: 4px;
+  transform: translateY(calc(var(--b-tension-signed, 0) * 4px));
+  opacity: .55;
+}
+
+.b-opening__layout {
+  display: grid;
+  gap: clamp(28px, 4vw, 48px);
+}
+.b-opening__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(24ch, .75fr);
+  align-items: end;
+  gap: 20px clamp(24px, 5vw, 84px);
+}
+.b-opening__head h1 {
+  font-size: clamp(48px, 8.2vw, 134px);
+  margin-top: .18em;
+}
+.b-opening__pitch {
+  max-width: 36ch;
+  font-size: clamp(17px, 1.45vw, 22px);
+  color: #e6d8ca;
+  line-height: 1.42;
+}
+.b-frame-mount {
+  border: 1px solid rgba(242, 233, 221, .2);
+  padding: clamp(6px, .9vw, 12px);
+  background: rgba(27, 22, 25, .64);
+}
+
+.b-brief__grid {
+  display: grid;
+  grid-template-columns: minmax(0, .38fr) minmax(0, 1fr);
+  gap: clamp(24px, 6vw, 96px);
+  align-items: start;
+}
+.b-brief__body h2 {
+  font-size: clamp(34px, 5.1vw, 84px);
+  max-width: 15ch;
+}
+.b-brief__paragraphs {
+  margin-top: clamp(22px, 3vw, 38px);
+  display: grid;
+  gap: 1.15em;
+  max-width: 56ch;
+  font-size: clamp(17.5px, 1.42vw, 22px);
+  line-height: 1.54;
+  color: #2f252b;
+}
+.b-proof-row {
+  margin-top: clamp(40px, 5.5vw, 76px);
+  display: grid;
+  grid-template-columns: 1.35fr .65fr;
+  gap: clamp(16px, 2.5vw, 32px);
+  align-items: end;
+}
+.b-proof-card {
+  border: 1px solid rgba(37, 30, 36, .16);
+  background: var(--ivory);
+  overflow: hidden;
+}
+.b-proof-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.b-proof-card figcaption {
+  padding: 12px 16px;
+  font-size: 14px;
+  color: #4d3d42;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.b-proof-card figcaption strong {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 18px;
+  color: var(--ink);
+}
+.b-proof-note {
+  padding: clamp(20px, 2.5vw, 32px);
+  border-top: 2px solid var(--ink);
+  background: rgba(242, 233, 221, .84);
+  display: grid;
+  gap: 12px;
+}
+.b-proof-note p { font-size: 15.5px; color: #44353b; }
+
+.b-team__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(24ch, .58fr);
+  align-items: end;
+  gap: 20px clamp(24px, 5vw, 72px);
+  margin-bottom: clamp(28px, 4.5vw, 56px);
+}
+.b-team__head h2 {
+  font-size: clamp(34px, 5.2vw, 86px);
+  max-width: 13ch;
+  margin-top: .16em;
+}
+.b-team__head p:not(.eyebrow) {
+  max-width: 40ch;
+  font-size: clamp(16.5px, 1.32vw, 21px);
+  color: #e4d7ca;
+  line-height: 1.5;
+}
+.b-team__footer {
+  margin-top: clamp(22px, 3vw, 36px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* ==========================================================================
+   Passage Exit, Telemetry & Shared Motion Contract Summary Band
+   ========================================================================== */
+.study-review-dock {
+  background: var(--paper);
+  color: var(--ink);
+  border-top: 1px solid rgba(37, 30, 36, .16);
+  padding: clamp(56px, 8vw, 110px) var(--gut);
+}
+.study-review-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: start;
+}
+.study-review-dock h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(30px, 3.8vw, 56px);
+  letter-spacing: -.04em;
+  line-height: 1.04;
+  margin-top: .25em;
+}
+.study-review-dock p.lead {
+  margin-top: 14px;
+  max-width: 52ch;
+  color: #46373d;
+}
+.study-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.telemetry-panel {
+  background: var(--ivory);
+  border: 1px solid rgba(37, 30, 36, .16);
+  padding: clamp(18px, 2.5vw, 28px);
+  display: grid;
+  gap: 16px;
+}
+.telemetry-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.telemetry-stat {
+  padding: 12px;
+  background: var(--paper);
+  border: 1px solid rgba(37, 30, 36, .1);
+}
+.telemetry-stat dt {
+  font-size: 11.5px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--umber);
+}
+.telemetry-stat dd {
+  margin-top: 4px;
+  font-family: var(--brand);
+  font-size: clamp(18px, 2vw, 24px);
+  color: var(--ink);
+}
+.contract-list {
+  display: grid;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(37, 30, 36, .14);
+  font-size: 14px;
+  color: #44353b;
+}
+.contract-list code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 12.5px;
+  background: rgba(37, 30, 36, .08);
+  padding: 1px 5px;
+  border-radius: 3px;
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   Arrival Choreography (clean settle into readable hold)
+   ========================================================================== */
+[data-study-panel].is-entering .line-ink {
+  animation: study-line-arrive var(--dur-arrival) var(--ease-aperture) both;
+}
+[data-study-panel].is-entering .line-clip:nth-child(2) .line-ink {
+  animation-delay: 110ms;
+}
+[data-study-panel].is-entering [data-arrive-sub] {
+  animation: study-sub-arrive 720ms var(--ease-settle) 180ms both;
+}
+[data-study-panel].is-entering [data-arrive-media] {
+  animation: study-media-arrive 860ms var(--ease-aperture) 120ms both;
+}
+
+@keyframes study-line-arrive {
+  from { opacity: 0; transform: translate3d(0, 102%, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes study-sub-arrive {
+  from { opacity: 0; transform: translate3d(0, 16px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes study-media-arrive {
+  from { opacity: .68; transform: translate3d(0, 22px, 0) scale(.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (1440x900 desktop, 390x844 mobile, 320x740 narrow)
+   ========================================================================== */
+@media (max-width: 900px) {
+  .a-opening__head,
+  .a-brief__grid,
+  .a-proof-row,
+  .a-team__head,
+  .b-opening__head,
+  .b-brief__grid,
+  .b-proof-row,
+  .b-team__head,
+  .study-review-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .a-leaf--near { width: 88vw; right: -28vw; opacity: .75; }
+  .a-leaf--mid { width: 76vw; right: -10vw; opacity: .65; }
+  .a-opening { min-height: auto; padding-bottom: clamp(92px, 18vw, 150px); }
+  .b-sheet-track { padding-inline: 0; }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --gut: 16px;
+    --edge-depth: 42px;
+  }
+  .study-bar__inner {
+    padding: 8px 14px;
+    gap: 8px;
+  }
+  .study-tag { display: none; }
+  .study-tabs { width: 100%; justify-content: space-between; }
+  .study-tab { flex: 1; padding: 0 8px; font-size: 13px; text-align: center; }
+  .study-controls { width: 100%; }
+  .study-util-btn, .study-archive-link { font-size: 12px; padding: 0 10px; min-height: 36px; }
+  .study-context-strip { padding: 8px 14px; font-size: 12px; }
+  .a-opening__head h1, .b-opening__head h1 { font-size: clamp(38px, 12.2vw, 56px); }
+  .a-brief__body h2, .b-brief__body h2,
+  .a-team__head h2, .b-team__head h2 { font-size: clamp(30px, 9.4vw, 44px); }
+  .telemetry-stats { grid-template-columns: 1fr; }
+  .a-proof-card figcaption, .b-proof-card figcaption { flex-direction: column; gap: 2px; }
+}
+
+/* ==========================================================================
+   Reduced Motion Equivalence (honors BOTH prefers-reduced-motion AND
+   document.documentElement.dataset.motion === 'paused')
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-scale: 0; }
+  .a-optics-canvas { display: none; }
+  .a-leaf, .a-veil, .a-proof-card img,
+  .b-sheet, .b-depth-type, .b-depth-media,
+  .line-ink, [data-arrive-sub], [data-arrive-media] {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+  .a-veil { opacity: 0 !important; }
+  .b-sheet { border-radius: 0 !important; }
+  .a-curved-section__ground { clip-path: polygon(0 62%, 50% 16%, 100% 62%, 100% 100%, 0 100%) !important; }
+  .a-curved-section__halo { clip-path: polygon(0 54%, 50% 6%, 100% 54%, 100% 100%, 0 100%) !important; }
+}
+
+html[data-motion="paused"] .a-optics-canvas { opacity: .35; }
+html[data-motion="paused"] .a-leaf,
+html[data-motion="paused"] .a-veil,
+html[data-motion="paused"] .a-proof-card img,
+html[data-motion="paused"] .b-sheet,
+html[data-motion="paused"] .b-depth-type,
+html[data-motion="paused"] .b-depth-media,
+html[data-motion="paused"] .line-ink,
+html[data-motion="paused"] [data-arrive-sub],
+html[data-motion="paused"] [data-arrive-media] {
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+}
+html[data-motion="paused"] .a-veil { opacity: 0 !important; }
+html[data-motion="paused"] .b-sheet { border-radius: 0 !important; }
+html[data-motion="paused"] .a-curved-section__ground {
+  clip-path: polygon(0 62%, 50% 16%, 100% 62%, 100% 100%, 0 100%) !important;
+}
+html[data-motion="paused"] .a-curved-section__halo {
+  clip-path: polygon(0 54%, 50% 6%, 100% 54%, 100% 100%, 0 100%) !important;
+}

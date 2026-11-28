@@ -1,4 +1,5 @@
 import { createWebGLSurface } from '../utils/webgl-surface';
+import { getMotionState, subscribeMotionState, type MotionState } from '../utils/motion-contract';
 
 const fragmentSource = `
   precision mediump float;
@@ -39,12 +40,11 @@ const fragmentSource = `
     colour += vec3(.365, .290, .225) * sheen(frontFold, .0037) * (.42 + .54 * sheen(y - .36, .34));
     colour += vec3(.043, .050, .072) * sheen(frontFold - .103, .012);
 
-    // Screen-space grain stays still while the material moves beneath it.
     vec3 pixel = fract(vec3(gl_FragCoord.xyx) * .1031);
     pixel += dot(pixel, pixel.yzx + 33.33);
     float grain = fract((pixel.x + pixel.y) * pixel.z) - .5;
     colour += grain * .025;
-    // Grade the two glass planes into the flagship ink, plum and pale bronze.
+    // Grade the two glass planes strictly into BEVAMPED plum, ink and warm bronze.
     float exposure = dot(colour, vec3(.21, .72, .07));
     vec3 glass = mix(vec3(.112, .083, .105), vec3(.46, .372, .344), smoothstep(.075, .46, exposure));
     glass += vec3(.32, .23, .15) * smoothstep(.40, .73, exposure);
@@ -52,11 +52,13 @@ const fragmentSource = `
   }
 `;
 
-export function mountStudioLight(section: HTMLElement, motion: MediaQueryList) {
-  const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-  if (saveData) return;
+export function mountStudioLight(section: HTMLElement) {
+  let motionState: MotionState = getMotionState();
+  if (motionState.saveData) return;
 
-  const canvas = section.querySelector('canvas')!;
+  const canvas = section.querySelector('canvas');
+  if (!canvas) return;
+
   let surface: ReturnType<typeof createWebGLSurface>;
   let unavailable = false;
   let visible = false;
@@ -68,12 +70,16 @@ export function mountStudioLight(section: HTMLElement, motion: MediaQueryList) {
   let x = 0;
   let y = 0;
   let passage = 0;
-  let uniforms: { pointer: WebGLUniformLocation | null; passage: WebGLUniformLocation | null; settle: WebGLUniformLocation | null };
+  let uniforms: {
+    pointer: WebGLUniformLocation | null;
+    passage: WebGLUniformLocation | null;
+    settle: WebGLUniformLocation | null;
+  };
 
   function enable() {
     if (surface) return true;
     if (unavailable) return false;
-    surface = createWebGLSurface(canvas, fragmentSource);
+    surface = createWebGLSurface(canvas!, fragmentSource);
     if (!surface) {
       unavailable = true;
       return false;
@@ -93,8 +99,8 @@ export function mountStudioLight(section: HTMLElement, motion: MediaQueryList) {
 
   function draw(now: number) {
     frame = 0;
-    if (!surface || !visible || document.hidden || motion.matches) return;
-    if (now - lastSample < 27) {
+    if (!surface || !visible || document.hidden || motionState.reduced) return;
+    if (now - lastSample < 44) {
       schedule();
       return;
     }
@@ -102,52 +108,63 @@ export function mountStudioLight(section: HTMLElement, motion: MediaQueryList) {
     const { gl } = surface;
     const bounds = section.getBoundingClientRect();
     const track = clamp((innerHeight - bounds.top) / (innerHeight + bounds.height));
-    passage += (track - passage) * .24;
-    x += (targetX - x) * .11;
-    y += (targetY - y) * .11;
+    passage += (track - passage) * 0.24;
+    x += (targetX - x) * 0.11;
+    y += (targetY - y) * 0.11;
     const elapsed = clamp((now - enteredAt) / 3790);
 
     gl.uniform2f(uniforms.pointer, x, y);
     gl.uniform1f(uniforms.passage, passage);
     gl.uniform1f(uniforms.settle, 1 - Math.pow(1 - elapsed, 2));
     gl.drawArrays(gl.TRIANGLES, 0, 3);
-    if (!canvas.classList.contains('ready')) canvas.classList.add('ready');
+    if (!canvas!.classList.contains('ready')) canvas!.classList.add('ready');
     lastSample = now;
 
-    const settling = Math.abs(track - passage) > .001 || Math.abs(targetX - x) + Math.abs(targetY - y) > .007;
+    const settling =
+      Math.abs(track - passage) > 0.001 || Math.abs(targetX - x) + Math.abs(targetY - y) > 0.007;
     if (elapsed < 1 || settling) schedule();
   }
 
   function schedule() {
-    if (!frame && visible && !document.hidden && !motion.matches && enable()) frame = requestAnimationFrame(draw);
+    if (!frame && visible && !document.hidden && !motionState.reduced && enable()) {
+      frame = requestAnimationFrame(draw);
+    }
   }
 
   function resize() {
-    if (!surface || !canvas.clientWidth || !canvas.clientHeight) return;
+    if (!surface || !canvas!.clientWidth || !canvas!.clientHeight) return;
     const narrow = innerWidth < 800;
-    const scale = Math.min(1, (narrow ? 420 : 880) / canvas.clientWidth, (narrow ? 620 : 640) / canvas.clientHeight);
-    canvas.width = Math.max(1, Math.round(canvas.clientWidth * scale));
-    canvas.height = Math.max(1, Math.round(canvas.clientHeight * scale));
-    surface.gl.viewport(0, 0, canvas.width, canvas.height);
+    const scale = Math.min(
+      1,
+      (narrow ? 320 : 520) / canvas!.clientWidth,
+      (narrow ? 440 : 420) / canvas!.clientHeight,
+    );
+    canvas!.width = Math.max(1, Math.round(canvas!.clientWidth * scale));
+    canvas!.height = Math.max(1, Math.round(canvas!.clientHeight * scale));
+    surface.gl.viewport(0, 0, canvas!.width, canvas!.height);
   }
 
-  function syncMotion() {
-    if (!motion.matches) {
+  const unsubscribeMotion = subscribeMotionState(state => {
+    motionState = state;
+    if (!state.reduced) {
       schedule();
       return;
     }
     cancelAnimationFrame(frame);
     frame = 0;
     canvas.classList.remove('ready');
-  }
+  });
 
-  const intersection = new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    if (visible) {
-      enteredAt = performance.now();
-      schedule();
-    }
-  }, { rootMargin: '0px' });
+  const intersection = new IntersectionObserver(
+    ([entry]) => {
+      visible = Boolean(entry?.isIntersecting);
+      if (visible) {
+        enteredAt = performance.now();
+        schedule();
+      }
+    },
+    { rootMargin: '0px' },
+  );
   const sizes = new ResizeObserver(() => {
     resize();
     schedule();
@@ -158,33 +175,45 @@ export function mountStudioLight(section: HTMLElement, motion: MediaQueryList) {
   sizes.observe(canvas);
   window.addEventListener('scroll', schedule, options);
   document.addEventListener('visibilitychange', schedule, options);
-  motion.addEventListener('change', syncMotion, options);
 
-  section.addEventListener('pointermove', (event) => {
-    if (event.pointerType !== 'mouse' || motion.matches) return;
-    const bounds = section.getBoundingClientRect();
-    targetX = 2 * (event.clientX - bounds.left) / bounds.width - 1;
-    targetY = 2 * (event.clientY - bounds.top) / bounds.height - 1;
-    schedule();
-  }, options);
+  section.addEventListener(
+    'pointermove',
+    event => {
+      if (event.pointerType !== 'mouse' || motionState.reduced) return;
+      const bounds = section.getBoundingClientRect();
+      targetX = (2 * (event.clientX - bounds.left)) / bounds.width - 1;
+      targetY = (2 * (event.clientY - bounds.top)) / bounds.height - 1;
+      schedule();
+    },
+    options,
+  );
 
-  section.addEventListener('pointerleave', () => {
-    targetX = targetY = 0;
-    schedule();
-  }, options);
+  section.addEventListener(
+    'pointerleave',
+    () => {
+      targetX = targetY = 0;
+      schedule();
+    },
+    options,
+  );
 
   function dispose() {
     cancelAnimationFrame(frame);
     frame = 0;
+    unsubscribeMotion();
     listeners.abort();
     intersection.disconnect();
     sizes.disconnect();
     surface?.dispose();
-    canvas.classList.remove('ready');
+    canvas!.classList.remove('ready');
   }
 
   canvas.addEventListener('webglcontextlost', dispose, options);
-  window.addEventListener('pagehide', (event) => {
-    if (!event.persisted) dispose();
-  }, options);
+  window.addEventListener(
+    'pagehide',
+    event => {
+      if (!event.persisted) dispose();
+    },
+    options,
+  );
 }
