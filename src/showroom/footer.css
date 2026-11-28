@@ -231,3 +231,20 @@
   .studio-footer *, .studio-footer *::before, .studio-footer *::after { animation: none !important; transition: none !important; }
   .studio-footer__film { transform: none; }
 }
+
+/* The same scrolling edge as the homepage, confined to one shallow strip. */
+.studio-footer {
+  --edge-depth: clamp(40px, 8vw, 118px);
+}
+.studio-footer::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--edge-depth)) 0 auto;
+  height: calc(var(--edge-depth) + 1px);
+  background: linear-gradient(90deg, #251c22 35%, #281d24 75%, #21191f);
+  clip-path: var(--cut-outline, polygon(0 84%, 21% 68%, 40% 50%, 57% 51%, 78% 70%, 100% 88%, 100% 100%, 0 100%));
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio-footer, .page-fold { --cut-outline: initial !important; }
+}

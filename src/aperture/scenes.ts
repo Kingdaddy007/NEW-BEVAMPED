@@ -1,6 +1,7 @@
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
+import { paintChapterEdge } from '../utils/chapter-edge';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -94,20 +95,7 @@ function bendEdge(panel: HTMLElement, timeline: ReturnType<typeof gsap.timeline>
   const cut = { progress: 0 };
   timeline.to(cut, {
     progress: 1,
-    onUpdate() {
-      const { progress } = cut;
-      const crest = start + (end - start) * progress;
-      const opening = 1 - Math.pow(1 - Math.min(1, progress * 2.35), 3);
-      const points: string[] = [];
-      for (let index = 0; index <= 24; index++) {
-        const x = index / 24;
-        const distance = (x - crest) / breadth;
-        const wave = Math.exp(-distance * distance);
-        const edge = 1 - Math.min(.96, depth * opening * (wave * .83 + progress * .1));
-        points.push((x * 100).toFixed(2) + '% calc(var(--edge-depth) * ' + edge.toFixed(4) + ')');
-      }
-      panel.style.setProperty('--cut-outline', 'polygon(' + points.join(',') + ',100% 100%,0 100%)');
-    },
+    onUpdate: () => paintChapterEdge(panel, cut.progress, start, end, breadth, depth),
   }, 0);
 }
 

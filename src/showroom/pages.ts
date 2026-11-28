@@ -1,5 +1,11 @@
+import { mountChapterEdges } from '../utils/chapter-edge';
+import { mountPageOptics } from './page-optics';
+
+const folds = document.querySelectorAll<HTMLElement>('.page-fold');
+if (folds.length) mountChapterEdges(folds);
+for (const canvas of document.querySelectorAll<HTMLCanvasElement>('[data-optics]')) mountPageOptics(canvas);
+
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
-const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
 
 const entrance = new IntersectionObserver((entries, observer) => {
   for (const entry of entries) {
@@ -10,7 +16,7 @@ const entrance = new IntersectionObserver((entries, observer) => {
     entry.target.querySelectorAll('.type-ink').forEach((line, index) => {
       line.animate(
         [{ transform: 'translateY(102%) skewY(2deg)' }, { transform: 'none' }],
-        { duration: 780, delay: 105 * index, easing: 'cubic-bezier(.17,.79,.25,1)', fill: 'backwards' },
+        { duration: entry.target.closest('.work-cover') ? 1040 : 780, delay: 105 * index, easing: 'cubic-bezier(.17,.79,.25,1)', fill: 'backwards' },
       );
     });
   }
@@ -29,26 +35,16 @@ for (const recording of document.querySelectorAll<HTMLDetailsElement>('.recordin
   });
 }
 
-const montage = document.querySelector<HTMLVideoElement>('.work-feature video');
-if (montage && !saveData) {
-  let visible = false;
-  montage.addEventListener('playing', () => montage.classList.add('playing'));
-  montage.addEventListener('pause', () => montage.classList.remove('playing'));
-  function playVisible() {
-    if (!visible || document.hidden || motion.matches || montage!.ended) {
-      montage!.pause();
-    } else {
-      if (!montage!.hasAttribute('src')) montage!.src = montage!.dataset.src!;
-      void montage!.play().catch(() => {});
-    }
+if (matchMedia('(hover: hover) and (pointer: fine)').matches && !motion.matches) {
+  for (const surface of document.querySelectorAll<HTMLElement>('.index-project__media')) {
+    surface.addEventListener('pointermove', event => {
+      const bounds = surface.getBoundingClientRect();
+      surface.style.setProperty('--pointer-x', Math.max(80, Math.min(bounds.width - 80, event.clientX - bounds.left)) + 'px');
+      surface.style.setProperty('--pointer-y', Math.max(23, Math.min(bounds.height - 23, event.clientY - bounds.top)) + 'px');
+      surface.classList.add('has-pointer');
+    }, { passive: true });
+    surface.addEventListener('pointerleave', () => surface.classList.remove('has-pointer'));
   }
-
-  new IntersectionObserver(([entry]) => {
-    visible = entry.intersectionRatio >= .62;
-    playVisible();
-  }, { threshold: .62 }).observe(montage);
-  document.addEventListener('visibilitychange', playVisible);
-  motion.addEventListener('change', playVisible);
 }
 
 const preview = document.querySelector<HTMLElement>('.method-demo');

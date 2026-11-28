@@ -1,5 +1,10 @@
+import { mountChapterEdges } from '../utils/chapter-edge';
+
 const scene = document.querySelector<HTMLElement>('.studio-footer__scene');
-if (scene) mountFooter(scene);
+if (scene) {
+  mountFooter(scene);
+  mountChapterEdges([scene.closest<HTMLElement>('.studio-footer')!]);
+}
 
 function mountFooter(scene: HTMLElement) {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
