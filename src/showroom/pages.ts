@@ -1,9 +1,12 @@
 import { mountChapterEdges } from '../utils/chapter-edge';
 import { mountPageOptics } from './page-optics';
+import { mountCasePreviews } from './case-previews';
 
 const folds = document.querySelectorAll<HTMLElement>('.page-fold');
 if (folds.length) mountChapterEdges(folds);
 for (const canvas of document.querySelectorAll<HTMLCanvasElement>('[data-optics]')) mountPageOptics(canvas);
+
+mountCasePreviews(document.querySelectorAll<HTMLVideoElement>('[data-case-preview]'));
 
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 

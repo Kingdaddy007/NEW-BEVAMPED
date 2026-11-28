@@ -1,0 +1,26 @@
+  <script>
+    (() => {
+      try {
+        const stored = sessionStorage.getItem('bevamped-curtain');
+        if (!stored) return;
+        const ticket = JSON.parse(stored);
+        sessionStorage.removeItem('bevamped-curtain');
+        if (ticket.url !== location.href || Date.now() - ticket.time > 10000 ||
+            matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        document.documentElement.dataset.studioCurtain = 'arrival';
+        document.documentElement.classList.remove('arrival');
+        window.addEventListener('pagereveal', event => {
+          if (!event.viewTransition) return;
+          void event.viewTransition.ready.catch(() => {});
+          event.viewTransition.skipTransition();
+        }, { once: true });
+        window.setTimeout(() => {
+          if (document.documentElement.dataset.studioCurtain === 'arrival') {
+            delete document.documentElement.dataset.studioCurtain;
+          }
+        }, 1050);
+      } catch {
+        // Direct navigation still works in browsers with restricted session storage.
+      }
+    })();
+  </script>

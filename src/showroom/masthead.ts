@@ -1,3 +1,5 @@
+import { mountPageCurtain } from './page-curtain';
+
 function mountMasthead() {
   const mast = document.querySelector<HTMLElement>('.mast')!;
   const menu = mast.querySelector<HTMLButtonElement>('.menu-toggle')!;
@@ -52,3 +54,4 @@ function followLegacyAnchor() {
 followLegacyAnchor();
 window.addEventListener('hashchange', followLegacyAnchor);
 mountMasthead();
+mountPageCurtain();

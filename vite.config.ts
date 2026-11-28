@@ -13,6 +13,8 @@ export default defineConfig({
           if (!html.includes(slot)) continue;
           let markup = readFileSync(resolve(__dirname, 'src/showroom', part + '.html'), 'utf8');
           if (part === 'masthead') {
+            const curtainBoot = readFileSync(resolve(__dirname, 'src/showroom/curtain-boot.html'), 'utf8');
+            html = html.replace('</head>', curtainBoot + '</head>');
             html = html.replace('</head>', '  <link rel="stylesheet" href="/src/showroom/navigation.css">\n  <script type="module" src="/src/showroom/masthead.ts"></script>\n</head>');
           }
           if (part === 'footer') {

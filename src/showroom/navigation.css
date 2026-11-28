@@ -40,3 +40,26 @@
   @view-transition { navigation: none; }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 }
+
+.studio-curtain {
+  position: fixed;
+  z-index: 1000;
+  inset: -1px;
+  visibility: hidden;
+  pointer-events: none;
+  background: linear-gradient(180deg, #271c23 0%, #30202a 70%, #56353a 93%, #bc8867 100%);
+}
+[data-studio-curtain] .studio-curtain { visibility: visible; }
+[data-studio-curtain="departure"] .studio-curtain { animation: curtain-depart .4s cubic-bezier(.54,.04,.21,1) both; }
+[data-studio-curtain="arrival"] .studio-curtain { animation: curtain-arrive .52s cubic-bezier(.64,.02,.23,1) both; }
+@keyframes curtain-depart {
+  0% { transform: translateY(-101%); }
+  84%,100% { transform: translateY(0); }
+}
+@keyframes curtain-arrive {
+  0%,15% { transform: translateY(0); }
+  100% { transform: translateY(101%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-studio-curtain] .studio-curtain { display: none; }
+}
