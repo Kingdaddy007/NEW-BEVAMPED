@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — BEVAMPED</title>
+  <meta name="description" content="Tell BEVAMPED about your flagship website project or arrange an introductory call.">
+  <meta name="theme-color" content="#ede8de">
+  <link rel="icon" href="/og-bevamped.svg">
+  <link rel="canonical" href="https://www.bevamped.studio/contact/">
+  <link rel="stylesheet" href="/src/aperture/style.css">
+  <link rel="stylesheet" href="/src/showroom/pages.css">
+  <script type="module" src="/src/showroom/pages.ts"></script>
+</head>
+<body class="studio-page contact-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <!-- studio-masthead -->
+  <main id="main">
+    <header class="contact-layout" id="enquiry-form">
+      <div class="contact-intro">
+        <p class="label">Contact</p>
+        <h1 data-reveal><span class="type-line"><span class="type-ink">Tell us what</span></span><span class="type-line"><em class="type-ink">you’re building.</em></span></h1>
+        <p>Share the work you’re known for, what needs to change and what you’d like people to understand when they open your site.</p>
+        <div class="contact-options">
+          <a class="text-link" href="mailto:hello@bevamped.studio">hello@bevamped.studio</a>
+          <a class="text-link" href="https://cal.com/godswill-beloved-gjve7v/30min">Book a 30-minute call</a>
+        </div>
+      </div>
+      <form class="contact-form" hidden>
+        <h2>Describe your project.</h2>
+        <label for="contact-name">Name</label>
+        <input id="contact-name" name="name" autocomplete="name" maxlength="120" required>
+        <label for="contact-email">Email</label>
+        <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="180" required>
+        <label for="contact-site">Current website or portfolio <span>(optional)</span></label>
+        <input id="contact-site" name="site" type="url" inputmode="url" placeholder="https://" maxlength="300">
+        <label for="contact-project">What are you building?</label>
+        <textarea id="contact-project" name="project" rows="5" maxlength="1200" required></textarea>
+        <button type="submit" aria-describedby="enquiry-help">Open email draft</button>
+        <p id="enquiry-help">This opens your email app with the brief filled in.</p>
+        <p role="status"></p>
+      </form>
+    </header>
+  </main>
+  <!-- studio-footer -->
+  <script type="module" src="/src/showroom/footer.ts"></script>
+</body>
+</html>

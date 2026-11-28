@@ -636,22 +636,26 @@ h1 em, .display em { font-weight: 400; }
 
 /* Website frames use their captured aspect ratios. Each video covers exactly its still. */
 .collection {
-  --surface: linear-gradient(149deg, var(--plum), var(--ink) 69%);
+  background: linear-gradient(173deg, var(--plum) 8%, var(--ink) 65%, #31262b);
   color: #f4eee3;
 }
 
-.exhibition-light::before {
-  background: conic-gradient(from 142deg at 74% 0%, transparent 0deg, #d8d1c934 9deg, #b0a08f17 31deg, transparent 34deg),
-    radial-gradient(ellipse 51% 24% at 20% 36%, #816e6837, transparent 90%),
-    radial-gradient(ellipse 52% 29% at 85% 75%, #afa08f38, transparent 88%);
-  transform: translateY(var(--light-drift, 0%));
+/* Only the lip bends. The long wall behind the films stays in page space. */
+.collection.transition-panel::before { content: none; }
+@supports (clip-path: polygon(0 0, 100% 0, 100% 100%)) {
+  .collection::after {
+    content: "";
+    position: absolute;
+    inset: calc(-1 * var(--edge-depth)) 0 auto;
+    height: calc(var(--edge-depth) + 1px);
+    background: var(--plum);
+    clip-path: var(--panel-outline);
+    pointer-events: none;
+  }
 }
 
-.exhibition-light::after {
-  background: linear-gradient(151deg, transparent 9%, #241c2118 28%, #1f181d9c 60%, #1f181d00 89%);
-  clip-path: polygon(73% 0, 100% 0, 100% 100%, 31% 100%);
-  transform: translateY(calc(var(--light-drift, 0%) * -.45));
-}
+.work-all { display: table; margin: clamp(42px,7vw,102px) auto 0; padding: .8em 1.3em; border: 1px solid #e2b59475; transition: background .25s, color .25s; }
+.work-all:is(:hover,:focus-visible) { background: var(--paper); color: var(--ink); }
 
 .collection .display em { color: #eac7ae; }
 .collection .chapter-head > p { color: #e0d2c8; }

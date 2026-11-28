@@ -114,7 +114,6 @@ function bendEdge(panel: HTMLElement, timeline: ReturnType<typeof gsap.timeline>
 function mountSurfaces(wide: boolean) {
   const grounds = [
     { selector: '.method-light', distance: 9 },
-    { selector: '.exhibition-light', distance: 12 },
     { selector: '.commission-light', distance: 11 },
     { selector: '.studio-light', distance: 14 },
     { selector: '.question-light', distance: 10 },
@@ -263,7 +262,7 @@ function mountExhibition(wide: boolean) {
     const mount = print.querySelector('.print-mount');
     const side = index % 2 ? 1 : -1;
     const turn = gsap.timeline({
-      scrollTrigger: { trigger: print, start: 'top bottom', end: 'bottom top', scrub: wide ? .34 : .17 },
+      scrollTrigger: { trigger: print, start: 'top bottom', end: 'bottom top', scrub: true },
       defaults: { ease: 'sine.inOut' },
     });
     turn.fromTo(mount, {

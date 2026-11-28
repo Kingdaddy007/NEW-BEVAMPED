@@ -24,42 +24,6 @@ function mountArrival() {
   window.setTimeout(finishArrival, 4200);
 }
 
-function mountMasthead() {
-  const mast = document.querySelector<HTMLElement>('.mast')!;
-  const menu = mast.querySelector<HTMLButtonElement>('.menu-toggle')!;
-  const nav = mast.querySelector<HTMLElement>('.main-nav')!;
-  const compact = matchMedia('(max-width: 800px)');
-
-  function setMenu(open: boolean) {
-    mast.classList.toggle('menu-open', open);
-    menu.setAttribute('aria-expanded', String(open));
-  }
-
-  function dock() {
-    mast.classList.toggle('docked', window.scrollY > 30);
-  }
-
-  menu.hidden = false;
-  mast.classList.add('menu-ready');
-  menu.addEventListener('click', () => setMenu(!mast.classList.contains('menu-open')));
-  nav.addEventListener('click', (event) => {
-    if ((event.target as Element).closest('a')) setMenu(false);
-  });
-  mast.querySelector('.enquire')!.addEventListener('click', () => setMenu(false));
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && mast.classList.contains('menu-open')) {
-      setMenu(false);
-      menu.focus();
-    }
-  });
-  document.addEventListener('pointerdown', (event) => {
-    if (mast.classList.contains('menu-open') && !mast.contains(event.target as Node)) setMenu(false);
-  });
-  compact.addEventListener('change', () => setMenu(false));
-  window.addEventListener('scroll', dock, { passive: true });
-  dock();
-}
-
 function mountQuestionLight() {
   const answers = document.querySelector<HTMLElement>('.answers')!;
   let selected: HTMLElement | null = null;
@@ -93,7 +57,6 @@ function mountQuestionLight() {
 }
 
 mountArrival();
-mountMasthead();
 mountQuestionLight();
 mountInstrument(document.querySelector<HTMLElement>('.instrument')!);
 mountPreviews(document.querySelector('.prints')!, reducedMotion);

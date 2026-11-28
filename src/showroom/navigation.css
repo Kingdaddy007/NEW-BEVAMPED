@@ -1,0 +1,42 @@
+/* Cross-document transitions share one direction and stay out of native link handling. */
+@view-transition { navigation: auto; }
+
+::view-transition-group(root) { animation-duration: .62s; }
+::view-transition-old(root) { z-index: 2; animation: studio-out .62s both; }
+::view-transition-new(root) { animation: studio-in .62s both; }
+::view-transition-image-pair(root) { background: #281d25; }
+
+@keyframes studio-out {
+  0% { opacity: 1; transform: translateY(0); }
+  42% { opacity: .85; }
+  68%, 100% { opacity: 0; transform: translateY(13%); }
+}
+
+@keyframes studio-in {
+  0%, 22% { clip-path: polygon(0 0, 100% 0, 100% 0, 65% 0, 32% 0, 0 0); }
+  64% { clip-path: polygon(0 0, 100% 0, 100% 57%, 65% 62%, 32% 68%, 0 63%); }
+  100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 65% 100%, 32% 100%, 0 100%); }
+}
+
+.main-nav a::before {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  left: calc(50% - 2.5px);
+  bottom: 0;
+  background: #9a6b42;
+  opacity: 0;
+  transform: translateY(6px) rotate(0deg) scale(.6);
+  transition: opacity .22s, transform .3s var(--ease);
+}
+.main-nav a:is(:hover, :focus-visible, [aria-current])::before {
+  opacity: 1;
+  transform: translateY(0) rotate(45deg);
+}
+.enquire[aria-current] { background: var(--ink); color: var(--paper); }
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}

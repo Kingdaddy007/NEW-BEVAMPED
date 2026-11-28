@@ -115,9 +115,6 @@ export function mountPreviews(gallery: HTMLElement, reducedMotion: MediaQueryLis
     observer.observe(preview.frame);
   }
 
-  window.addEventListener('scroll', () => {
-    if (previews.some((preview) => preview.visible > 0)) schedule();
-  }, { passive: true });
   document.addEventListener('visibilitychange', schedule);
   reducedMotion.addEventListener('change', () => {
     if (reducedMotion.matches) stop();
