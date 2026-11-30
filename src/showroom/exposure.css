@@ -1,0 +1,74 @@
+body:has(.exposure) .site-head { background:transparent; color:#292431; }
+body:has(.exposure) .site-head.compact { color:#faf6ec; }
+body:has(.exposure) .mast .action { border-color:currentColor; }
+body:has(.exposure) .mast::after {content:"";position:absolute;bottom:0;left:var(--gut);right:var(--gut);height:1px;background:currentColor;opacity:.2;pointer-events:none}
+.sequence-run {position:relative;isolation:isolate;margin-top:-76px;background:#eee9df;}
+.sequence-backdrop {position:sticky;top:0;height:100svh;margin-bottom:-100svh;z-index:-1;pointer-events:none;}
+.exposure {
+  --ident-time:4600ms; --arrival:cubic-bezier(.24,.75,.18,1); --departure:0;
+  position:relative; isolation:isolate; overflow:clip;
+  min-height:max(610px,100svh); background:transparent; color:#2b2334;
+}
+.exposure-print,.exposure-film {position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;}
+.exposure-print {background:#eee8dd url('/flagship/media/afterimage-print.webp') center/100% 100% no-repeat;}
+.exposure-film {opacity:0}
+.sequence-run.live .exposure-film {opacity:1}
+.exposure-layout {
+  min-height:inherit; padding:clamp(110px,14vh,170px) var(--gut) clamp(30px,6vh,80px);
+  display:grid; grid-template-rows:1fr auto auto 1fr auto; align-items:start;
+}
+.exposure-ident {display:none;}
+.exposure-discipline {
+  grid-row:2; display:flex; align-items:center; gap:12px;
+  font:500 clamp(15px,1.17vw,21px)/1.25 var(--display);color:#43394a;
+}
+.exposure-discipline::before {content:"";width:clamp(23px,3vw,54px);height:1px;background:currentColor}
+.exposure-title {
+  grid-row:3; margin:clamp(22px,3.6vh,50px) 0 0;
+  font:400 clamp(90px,min(12.3vw,19.2svh),240px)/.83 Baskerville,"Baskerville Old Face","Times New Roman",serif;
+  text-wrap:initial;letter-spacing:-.065em; transform:translateY(calc(var(--departure) * 48px));
+}
+.exposure-title span {display:block;width:fit-content;}
+.exposure-title .second-phrase {margin:.045em 0 0 .65em; white-space:nowrap}
+.exposure-title em {font-family:Baskerville,"Times New Roman",serif;font-weight:400;}
+.exposure-notes {grid-row:5;display:flex;align-items:end;justify-content:space-between;gap:24px;border-top:1px solid #44354d42;padding-top:clamp(16px,2.5vh,32px);padding-right:58px;}
+.exposure-notes p {font-size:clamp(17px,1.36vw,24px);max-width:39ch;line-height:1.4;color:#302939;}
+.exposure-notes a {display:inline-flex;align-items:center;gap:1.2em;padding-block:5px;font-size:16px;}
+.exposure-notes a span {transition:transform .3s;}
+.exposure-notes a:is(:hover,:focus-visible) span {transform:translateY(4px);}
+.light-playback {
+  position:absolute;right:var(--gut);bottom:clamp(30px,6vh,80px);width:40px;height:40px;display:grid;place-items:center;
+  color:#292432;border:1px solid #64566b70;border-radius:50%;background:#f9f4e96b;font:400 15px/1 Arial,sans-serif;
+}
+.light-playback[hidden] {display:none}
+@media(max-width:760px) {
+ .sequence-run {margin-top:-62px;}
+ .exposure {min-height:max(550px,100svh);}
+ .exposure-layout {padding:85px var(--gut) 27px;}
+ .exposure-title {font-size:clamp(63px,min(16.6vw,14vh),125px);}
+ .exposure-title .second-phrase {margin-left:.21em;}
+ .exposure-notes {display:grid;gap:13px;padding-right:0;}
+ .exposure-notes p {font-size:16px;max-width:34ch;}
+ .exposure-notes a {width:fit-content;font-size:14px;}
+ .light-playback {bottom:23px;width:36px;height:36px;}
+
+}
+@media(prefers-reduced-motion:no-preference) {
+ .play-ident .exposure:not(.entered) .exposure-ident {
+  display:block;position:absolute;z-index:1;left:0;right:0;top:48%;text-align:center;pointer-events:none;
+  transform:translateY(-50%);font:400 clamp(44px,6.5vw,110px)/1 Barlow,Arial,sans-serif;letter-spacing:-.082em;
+  animation:hold-ident var(--ident-time) both;
+ }
+ .exposure-ident span {font-weight:700;}
+ .play-ident .exposure:not(.entered) .lead-word {animation:form-letter 1.3s calc(var(--ident-time) - .48s) var(--arrival) backwards;}
+ .play-ident .exposure:not(.entered) .second-phrase {animation:form-letter 1.5s calc(var(--ident-time) - .14s) var(--arrival) backwards;}
+ .play-ident .exposure:not(.entered) .exposure-discipline {animation:ink-density 1s calc(var(--ident-time) - .72s) backwards;}
+ .play-ident .exposure:not(.entered) .exposure-notes {animation:ink-density 1.15s calc(var(--ident-time) + .45s) backwards;}
+ .play-ident .exposure:not(.entered) .light-playback {animation:ink-density .9s calc(var(--ident-time) + .45s) backwards;}
+ @keyframes hold-ident {0%{opacity:0;letter-spacing:.035em}18%,80%{opacity:1;letter-spacing:-.082em}100%{opacity:0;letter-spacing:-.082em}}
+ @keyframes form-letter {from{opacity:0;filter:blur(7px);letter-spacing:-.047em}to{opacity:1;filter:none}}
+ @keyframes ink-density {from{opacity:0}to{opacity:1}}
+ .commission.in-frame .action,.colophon.in-frame .foot-email {animation:ink-density .75s backwards;}
+ .instrument .composition.in-frame {animation:open-study .9s var(--ease) backwards;}
+ @keyframes open-study {from{clip-path:inset(8% 0)}to{clip-path:inset(0)}}
+}

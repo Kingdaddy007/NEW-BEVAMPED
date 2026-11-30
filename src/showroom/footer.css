@@ -1,0 +1,528 @@
+@font-face {
+  font-family: Jost;
+  src: url('/aperture/jost-latin.woff2') format('woff2');
+  font-weight: 500 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Barlow;
+  src: url('/flagship/fonts/Barlow-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+
+/* ==========================================================================
+   T18 — Shared Studio Footer (Study A Dual-Boundary Optical Composition)
+   Active tokens: paper #ede8de | ink #251e24 | plum #281d25 | ivory #f2e9dd
+                  bronze #e2b594 | stone #d6c3b0 | brass #c29a62 | logo #1b1619
+   ========================================================================== */
+.studio-footer {
+  --footer-paper: var(--paper, #ede8de);
+  --footer-ivory: var(--ivory, #f2e9dd);
+  --footer-ink: var(--ink, #251e24);
+  --footer-plum: var(--plum, #281d25);
+  --footer-bronze: var(--bronze, #e2b594);
+  --footer-brass: var(--logo-brass, #c29a62);
+  --footer-logo-ink: var(--logo-ink, #1b1619);
+  --footer-gutter: clamp(20px, 5.4vw, 112px);
+  --footer-ease: cubic-bezier(.19, .78, .22, 1);
+  --edge-depth: clamp(48px, 8.5vw, 124px);
+  --lower-edge-depth: clamp(42px, 6.8vw, 96px);
+  --surface-light-x: 64%;
+  --surface-light-y: 36%;
+
+  position: relative;
+  z-index: 4;
+  isolation: isolate;
+  margin: 0;
+  color: var(--footer-ink);
+  background: transparent;
+  font: 400 clamp(16px, 1.1vw, 19px)/1.46 Barlow, Arial, sans-serif;
+  scroll-margin-top: 90px;
+}
+
+.studio-footer *, .studio-footer *::before, .studio-footer *::after { box-sizing: border-box; }
+.studio-footer a { color: inherit; text-decoration: none; }
+.studio-footer :focus-visible { outline: 2px solid var(--footer-brass); outline-offset: 4px; }
+.studio-footer__anchor { position: absolute; inset: 0 auto auto 0; scroll-margin-top: 90px; }
+
+/* --------------------------------------------------------------------------
+   Upper Optical Boundary — Clipped Directly on the Live Topographic Canvas
+   Zero solid flat black strip above the canvas!
+   -------------------------------------------------------------------------- */
+.studio-footer__upper-halo,
+.studio-footer__upper-edge {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   Closing Invitation Stage (Obsidian-Plum Topographic Silk + Pointer Response)
+   Sits at z-index: 3 above the sticky curtain-reveal footer index beneath it.
+   -------------------------------------------------------------------------- */
+.studio-footer__scene {
+  position: relative;
+  z-index: 3;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: calc(-1 * var(--edge-depth));
+  padding-top: var(--edge-depth);
+  background:
+    radial-gradient(ellipse 68% 72% at 72% 40%, rgba(194, 154, 98, .18), transparent 68%),
+    linear-gradient(164deg, #160f15 0%, #1d141c 52%, #130d12 100%);
+  color: var(--footer-ivory);
+  clip-path: var(
+    --scene-cut-outline,
+    polygon(
+      0% calc(var(--edge-depth) * 0.58),
+      25% calc(var(--edge-depth) * 0.24),
+      50% calc(var(--edge-depth) * 0.14),
+      75% calc(var(--edge-depth) * 0.24),
+      100% calc(var(--edge-depth) * 0.58),
+      100% 100%,
+      75% calc(100% - var(--lower-edge-depth) * 0.44),
+      50% calc(100% - var(--lower-edge-depth) * 0.68),
+      25% calc(100% - var(--lower-edge-depth) * 0.44),
+      0% 100%
+    )
+  );
+  scroll-margin-top: 90px;
+}
+
+.studio-footer__atmosphere,
+.studio-footer__topo,
+.studio-footer__reflection {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.studio-footer__atmosphere {
+  z-index: -1;
+  overflow: hidden;
+  background: radial-gradient(ellipse 68% 72% at 72% 36%, rgba(194, 154, 98, .18), #140e13 72%);
+}
+
+.studio-footer__topo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity .55s ease;
+}
+.studio-footer__topo.ready { opacity: 1; }
+
+.studio-footer__film {
+  inset: -14% -2%;
+  transform: translate3d(0, var(--footer-offset, 0%), 0);
+  will-change: transform;
+}
+
+.studio-footer__film > * {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 55% 47%;
+  opacity: .56;
+  filter: sepia(.22) saturate(.74);
+}
+
+.studio-footer__film video { opacity: 0; transition: opacity .65s ease-out; }
+.studio-footer__scene.is-playing .studio-footer__film video { opacity: .62; }
+
+/* Autonomous translucent warm optical planes (works without pointer) */
+.studio-footer__plane {
+  position: absolute;
+  border-radius: 48% 52% 46% 54% / 40% 44% 56% 60%;
+  will-change: transform;
+  animation-play-state: paused;
+}
+
+.studio-footer__plane--far {
+  width: 58vw;
+  height: 145%;
+  top: -22%;
+  right: 6vw;
+  background: linear-gradient(112deg, transparent 22%, rgba(242, 233, 221, .09) 48%, rgba(226, 181, 148, .05) 68%, transparent 88%);
+  border-left: 1px solid rgba(226, 181, 148, .14);
+  animation: footer-plane-far 17s ease-in-out infinite alternate paused;
+}
+
+.studio-footer__plane--near {
+  width: 50vw;
+  height: 140%;
+  top: -18%;
+  right: -12vw;
+  background: linear-gradient(124deg, rgba(242, 233, 221, .03) 0%, rgba(226, 181, 148, .14) 44%, rgba(194, 154, 98, .07) 58%, transparent 78%);
+  border-left: 1px solid rgba(242, 233, 221, .18);
+  animation: footer-plane-near 13s ease-in-out infinite alternate paused;
+}
+
+.studio-footer__scene.is-moving .studio-footer__plane--far,
+.studio-footer__scene.is-moving .studio-footer__plane--near,
+.studio-footer__scene.is-moving .studio-footer__reflection::before {
+  animation-play-state: running;
+}
+
+@keyframes footer-plane-far {
+  from { transform: translate3d(-2%, -2%, 0) rotate(5deg); }
+  to { transform: translate3d(3%, 2%, 0) rotate(1deg); }
+}
+
+@keyframes footer-plane-near {
+  from { transform: translate3d(3%, 1%, 0) rotate(-7deg); }
+  to { transform: translate3d(-4%, -2%, 0) rotate(-3deg); }
+}
+
+.studio-footer__reflection {
+  mix-blend-mode: screen;
+  background: radial-gradient(ellipse 52% 58% at var(--surface-light-x, 64%) var(--surface-light-y, 36%), rgba(226, 181, 148, .26), transparent 58%);
+}
+
+.studio-footer__reflection::before {
+  content: "";
+  position: absolute;
+  inset: -18% -14%;
+  background: radial-gradient(ellipse 48% 46% at 68% 52%, rgba(194, 154, 98, .22), transparent 52%);
+  animation: footer-reflection 14s ease-in-out infinite alternate paused;
+}
+
+@keyframes footer-reflection {
+  from { transform: translate3d(-8%, -4%, 0) scale(1); }
+  to { transform: translate3d(9%, 6%, 0) scale(1.12); }
+}
+
+.studio-footer__atmosphere::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(33, 24, 31, .84) 0%, transparent 28%),
+    linear-gradient(98deg, rgba(33, 24, 31, .92) 4%, rgba(40, 29, 37, .52) 48%, rgba(33, 24, 31, .84) 100%),
+    linear-gradient(0deg, rgba(29, 21, 27, .88) 0%, transparent 45%);
+}
+
+/* Balanced wide-laptop container */
+.studio-footer__content {
+  width: 100%;
+  max-width: 1520px;
+  margin-inline: auto;
+  min-height: clamp(460px, 64svh, 690px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, .82fr);
+  align-items: center;
+  gap: clamp(28px, 6vw, 112px);
+  padding: clamp(72px, 10vh, 134px) var(--footer-gutter) calc(var(--lower-edge-depth) + clamp(62px, 8.5vh, 118px));
+}
+
+.studio-footer__eyebrow {
+  margin: 0 0 14px;
+  font-size: 12.5px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--footer-bronze);
+}
+
+.studio-footer__title {
+  width: fit-content;
+  margin: 0;
+  color: var(--footer-ivory);
+  font: 400 clamp(54px, 7.6vw, 136px)/.92 Baskerville, "Baskerville Old Face", Georgia, serif;
+  letter-spacing: -.058em;
+}
+
+.studio-footer__title em { font-weight: 400; color: var(--footer-bronze); }
+.studio-footer__stop { color: var(--footer-brass); font-style: normal; }
+.studio-footer__line { display: block; overflow: hidden; padding-block: .08em .16em; margin-block: -.08em -.16em; }
+.studio-footer__line > * { display: block; }
+
+.studio-footer__contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(18px, 2.2vh, 30px);
+  padding-top: .45em;
+}
+
+.studio-footer__contact p {
+  max-width: 31ch;
+  margin: 0;
+  color: #efe3d7;
+  font-size: clamp(19px, 1.55vw, 27px);
+  line-height: 1.35;
+}
+
+.studio-footer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 26px;
+  margin-top: .25em;
+}
+
+/* Anchored button hit bounds with contained Study A warm light sweep */
+.studio-footer a.studio-footer__cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 12px 26px;
+  background: var(--footer-ivory);
+  color: var(--footer-ink);
+  border: 1px solid rgba(242, 233, 221, .86);
+  font-weight: 600;
+  letter-spacing: .01em;
+  transition: background-color 320ms var(--footer-ease), border-color 320ms var(--footer-ease), box-shadow 320ms var(--footer-ease);
+}
+
+.studio-footer a.studio-footer__cta::before {
+  content: "";
+  position: absolute;
+  inset: -45%;
+  z-index: -1;
+  background: radial-gradient(circle at var(--surface-light-x, 50%) var(--surface-light-y, 50%), rgba(194, 154, 98, .55), transparent 56%);
+  opacity: 0;
+  transition: opacity 320ms var(--footer-ease);
+  pointer-events: none;
+}
+
+.studio-footer a.studio-footer__cta i {
+  display: inline-block;
+  font-style: normal;
+  transition: transform 280ms var(--footer-ease);
+}
+
+.studio-footer a.studio-footer__cta:is(:hover, :focus-visible) {
+  background: #f6efe4;
+  border-color: var(--footer-bronze);
+  box-shadow: 0 12px 28px -16px rgba(194, 154, 98, .65);
+}
+
+.studio-footer a.studio-footer__cta:is(:hover, :focus-visible)::before { opacity: 1; }
+.studio-footer a.studio-footer__cta:is(:hover, :focus-visible) i { transform: translateX(4px); }
+
+.studio-footer__email,
+.studio-footer__links a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  width: fit-content;
+  overflow-wrap: anywhere;
+}
+
+.studio-footer__email { color: var(--footer-ivory); }
+.studio-footer__email::before,
+.studio-footer__email::after {
+  position: absolute;
+  content: "";
+  inset: auto 0 6px;
+  height: 1.5px;
+  background: currentColor;
+  pointer-events: none;
+}
+.studio-footer__email::before {
+  opacity: .56;
+  transform: scaleX(1);
+  transform-origin: right center;
+  transition: transform .36s cubic-bezier(0.55, 0.06, 0.68, 0.19) 0s;
+}
+.studio-footer__email::after {
+  opacity: 1;
+  background: var(--footer-bronze);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .42s cubic-bezier(0.16, 1, 0.3, 1) 0s;
+}
+.studio-footer__email:is(:hover, :focus-visible)::before { transform: scaleX(0); }
+.studio-footer__email:is(:hover, :focus-visible)::after { transform: scaleX(1); transition-delay: 0.14s; }
+
+.studio-footer__links a::after {
+  position: absolute;
+  content: "";
+  inset: auto 0 6px;
+  height: 1.5px;
+  background: var(--footer-brass);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.studio-footer__links a:is(:hover, :focus-visible)::after { transform: scaleX(1); }
+
+.studio-footer__motion {
+  position: absolute;
+  right: var(--footer-gutter);
+  bottom: calc(var(--lower-edge-depth) + 18px);
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  background: rgba(33, 24, 31, .84);
+  border: 1px solid rgba(226, 181, 148, .44);
+  padding: 4px 12px;
+  color: var(--footer-ivory);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color 240ms var(--footer-ease), border-color 240ms var(--footer-ease);
+}
+
+.studio-footer__motion[hidden] { display: none; }
+.studio-footer__motion:is(:hover, :focus-visible) {
+  background: #46323c;
+  border-color: var(--footer-bronze);
+}
+
+/* --------------------------------------------------------------------------
+   Grounded Architectural Footer Index
+   Sits cleanly in normal document flow beneath the curved bottom arch of
+   .studio-footer__scene — zero sticky overlap, zero scroll peeking.
+   -------------------------------------------------------------------------- */
+.studio-footer__index {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: calc(-1 * var(--lower-edge-depth));
+  padding-top: var(--lower-edge-depth);
+  background: linear-gradient(180deg, var(--footer-paper) 0%, #e7ddd0 100%);
+  color: var(--footer-ink);
+}
+
+.studio-footer__paper-topo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .5s ease;
+}
+.studio-footer__paper-topo.ready {
+  opacity: 0.64;
+}
+
+.studio-footer__lower-halo,
+.studio-footer__lower-edge {
+  display: none;
+}
+
+.studio-footer__index-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1520px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(22px, 4.8vw, 84px);
+  padding: clamp(46px, 5.4vw, 84px) var(--footer-gutter) clamp(48px, 5.8vw, 88px);
+  font-size: 16px;
+}
+
+.studio-footer__identity {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+
+.studio-footer a.studio-footer__brand {
+  color: var(--footer-logo-ink);
+  font: 500 clamp(22px, 1.9vw, 30px)/1.1 Jost, Barlow, sans-serif;
+  letter-spacing: .11em;
+}
+
+.studio-footer__brand b { color: var(--footer-brass); font-weight: 600; }
+
+.studio-footer__tagline {
+  margin: 0;
+  max-width: 34ch;
+  font-size: 14.5px;
+  color: #54444a;
+  line-height: 1.45;
+}
+
+.studio-footer__identity small {
+  color: #614f4d;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.studio-footer__nav-label {
+  font-size: 11.5px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #6b4939;
+  margin-bottom: 4px;
+}
+
+.studio-footer__links {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 4px;
+  color: var(--footer-ink);
+}
+
+@media (max-width: 860px) {
+  .studio-footer__content {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    justify-items: start;
+    gap: 32px;
+    padding-top: clamp(54px, 8vh, 84px);
+  }
+  .studio-footer__title { font-size: clamp(46px, 11.5vw, 76px); }
+  .studio-footer__contact { padding-top: 0; gap: 18px; }
+  .studio-footer__film > * { object-position: 59% 50%; }
+  .studio-footer__index-inner {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 28px;
+  }
+  .studio-footer__identity { grid-column: 1 / -1; gap: 8px; }
+  .studio-footer__links { font-size: 15px; }
+}
+
+@media (max-width: 480px) {
+  .studio-footer {
+    --footer-gutter: 16px;
+    --edge-depth: 38px;
+    --lower-edge-depth: 34px;
+  }
+  .studio-footer__index-inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 16px;
+  }
+  .studio-footer__links:last-child { grid-column: 1 / -1; }
+  .studio-footer__motion { right: 16px; bottom: calc(var(--lower-edge-depth) + 14px); }
+}
+
+/* Reduced motion & site-wide Pause Motion equivalence */
+@media (prefers-reduced-motion: reduce) {
+  .studio-footer *, .studio-footer *::before, .studio-footer *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .studio-footer__index { position: relative; margin-top: 0; padding-top: 0; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; --footer-reveal: 1 !important; }
+  .studio-footer__index::after { display: none; }
+  .studio-footer__index-inner { transform: none !important; opacity: 1 !important; }
+  .studio-footer__film { transform: none !important; }
+  .studio-footer__motion { display: none !important; }
+}
+
+html[data-motion="paused"] .studio-footer *,
+html[data-motion="paused"] .studio-footer *::before,
+html[data-motion="paused"] .studio-footer *::after {
+  animation-play-state: paused !important;
+}
+html[data-motion="paused"] .studio-footer__index { visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; --footer-reveal: 1 !important; }
+html[data-motion="paused"] .studio-footer__index-inner { transform: none !important; opacity: 1 !important; }
+html[data-motion="paused"] .studio-footer__film { transform: none !important; }
+
+.studio-footer__upper-halo, .studio-footer__lower-halo { display: none; }

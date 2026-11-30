@@ -1,0 +1,102 @@
+/* One continuous exposure of the hero's bronze glass, from referral to enquiry. */
+.onelink-section {
+  position: relative;
+  isolation: isolate;
+  padding: 0;
+  color: #281e24;
+  background: #f2e9de;
+  --ink-live: #291f25;
+  --em-live: #51382e;
+}
+.onelink-room {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  margin-bottom: -100svh;
+  background: #eee4d7 var(--light-print) center / cover;
+  opacity: .68;
+  pointer-events: none;
+}
+.onelink-room canvas { width: 100%; height: 100%; display: block; visibility: hidden; }
+.onelink-room canvas.ready { visibility: visible; }
+.collection:has(+ .onelink-section) { padding-bottom: clamp(36px, 5svh, 64px); }
+.onelink-section + .instrument { padding-top: clamp(76px, 10svh, 112px); }
+.onelink-stage {
+  position: relative;
+  display: grid;
+  gap: 3.5rem;
+  padding: clamp(64px, 10svh, 120px) var(--gut);
+  overflow: clip;
+  perspective: 1500px;
+}
+.onelink-statement-inner { transform-style: preserve-3d; }
+.onelink-title {
+  font: 400 clamp(48px, 8.1vw, 152px)/.94 var(--serif);
+  letter-spacing: -.044em;
+  color: var(--ink-live);
+  transform-style: preserve-3d;
+}
+
+.onelink-row {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: .24em;
+  row-gap: .04em;
+  transform-style: preserve-3d;
+}
+
+.onelink-row--em {
+  font-style: italic;
+  color: var(--em-live);
+  margin-top: .04em;
+}
+
+.onelink-w {
+  display: inline-block;
+  transform-origin: 0% 60%;
+  will-change: transform, opacity, filter;
+  backface-visibility: hidden;
+}
+
+.onelink-dot {
+  display: inline-block;
+  font-style: normal;
+  color: var(--logo-brass);
+  will-change: transform, opacity;
+}
+
+
+.onelink-lead, .onelink-beat-copy {
+  max-width: 42ch;
+  margin: clamp(20px, 3svh, 32px) 0 0;
+  font-size: clamp(18px, 1.5vw, 25px);
+  line-height: 1.5;
+}
+.onelink-beats { list-style: none; padding: 0; margin: 0; display: grid; gap: 3rem; }
+.onelink-question { font: 400 clamp(48px, 7vw, 125px)/1.05 var(--serif); letter-spacing: -.04em; }
+.onelink-question > span { display: block; overflow: clip; padding: .08em .12em; margin: -.08em -.12em; }
+.onelink-question b, .onelink-question em { display: inline-block; font-weight: 400; }
+.onelink-question em { color: var(--em-live); }
+.onelink-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 18px 30px; margin-top: 24px; }
+.onelink-actions .scope-link { margin: 0; }
+.onelink-section[data-one-link-mode="directed"] { height: 275svh; }
+[data-one-link-mode="directed"] .onelink-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  align-items: center;
+  gap: 0;
+}
+[data-one-link-mode="directed"] :is(.onelink-statement-inner, .onelink-beats, .onelink-beat) { grid-area: 1 / 1; }
+[data-one-link-mode="directed"] .onelink-beats { align-items: center; pointer-events: none; }
+[data-one-link-mode="directed"] .onelink-question :is(b, em) { transform: translateY(var(--lift, 105%)); }
+[data-one-link-mode="directed"] :is(.onelink-beat-copy, .onelink-actions) { opacity: var(--read, 0); }
+[data-one-link-mode="directed"] .onelink-beat:not([inert]) a { pointer-events: auto; }
+.onelink-section:not([data-one-link-mode="directed"]) :is(.onelink-w, .onelink-dot, .onelink-lead) {
+  opacity: 1 !important; transform: none !important; filter: none !important;
+}
+.onelink-section:not([data-one-link-mode="directed"]) .onelink-beat { visibility: visible !important; }
+@media (max-width: 860px) {
+  .onelink-title { font-size: clamp(40px, 10vw, 72px); }
+  .onelink-room { opacity: .38; }
+}

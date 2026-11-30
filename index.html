@@ -1,610 +1,414 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>BEVAMPED — Cinematic Digital Showrooms</title>
-    <meta
-      name="description"
-      content="Custom-coded, motion-led digital showrooms for interior, architectural, and design-led studios."
-    />
-    <meta name="theme-color" content="#F5F6F8" />
-    <link rel="icon" type="image/svg+xml" href="/og-bevamped.svg" />
-    <link rel="canonical" href="https://www.bevamped.studio/" />
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>BEVAMPED — Bespoke flagship websites</title>
+  <meta name="description" content="BEVAMPED designs and builds flagship websites for established studios and independent principals. Explore the work and commission a website.">
+  <meta name="theme-color" content="#ede8de">
+  <link rel="canonical" href="https://www.bevamped.studio/">
+  <meta property="og:title" content="BEVAMPED — Bespoke flagship websites">
+  <meta property="og:description" content="BEVAMPED is a founder-led website design and development studio for established studios and independent principals.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.bevamped.studio/">
+  <meta property="og:image" content="https://www.bevamped.studio/og-bevamped.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.bevamped.studio/#organization",
+        "name": "BEVAMPED",
+        "alternateName": "BEVAMPED Studio",
+        "url": "https://www.bevamped.studio/",
+        "email": "hello@bevamped.studio",
+        "founder": { "@id": "https://www.bevamped.studio/about/#founder" },
+        "logo": {
+          "@type": "ImageObject",
+          "@id": "https://www.bevamped.studio/#logo",
+          "url": "https://www.bevamped.studio/og-bevamped.png"
+        },
+        "sameAs": [
+          "https://instagram.com/bevampedstudio"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.bevamped.studio/#website",
+        "url": "https://www.bevamped.studio/",
+        "name": "BEVAMPED",
+        "publisher": { "@id": "https://www.bevamped.studio/#organization" }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://www.bevamped.studio/#webpage",
+        "url": "https://www.bevamped.studio/",
+        "name": "BEVAMPED — Bespoke flagship websites",
+        "description": "BEVAMPED designs and builds flagship websites for established studios and independent principals.",
+        "isPartOf": { "@id": "https://www.bevamped.studio/#website" },
+        "about": { "@id": "https://www.bevamped.studio/#organization" },
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://www.bevamped.studio/og-bevamped.png"
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" href="/og-bevamped.svg">
+  <link rel="preload" as="image" href="/aperture/optical-bronze.webp">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/aperture/jost-latin.woff2">
+  <link rel="stylesheet" href="/src/aperture/style.css">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('bevamped-motion') === 'paused') {
+          document.documentElement.dataset.motion = 'paused';
+          return;
+        }
+      } catch (e) {}
+      if (!location.hash &&
+          matchMedia('(min-width: 801px) and (min-height: 580px) and (prefers-reduced-motion: no-preference)').matches &&
+          performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+        document.documentElement.classList.add('arrival');
+      }
+    })();
+  </script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
 
-    <!-- Social sharing -->
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="BEVAMPED" />
-    <meta property="og:title" content="BEVAMPED — Cinematic Digital Showrooms" />
-    <meta
-      property="og:description"
-      content="Custom-coded, motion-led digital showrooms for interior, architectural, and design-led studios."
-    />
-    <meta property="og:url" content="https://www.bevamped.studio/" />
-    <meta property="og:image" content="https://www.bevamped.studio/og-bevamped.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta
-      property="og:image:alt"
-      content="BEVAMPED — Cinematic digital showrooms for design-led studios"
-    />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="BEVAMPED — Cinematic Digital Showrooms" />
-    <meta
-      name="twitter:description"
-      content="Custom-coded, motion-led digital showrooms for interior, architectural, and design-led studios."
-    />
-    <meta name="twitter:image" content="https://www.bevamped.studio/og-bevamped.png" />
-    
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400;1,600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Styles -->
-    <link rel="stylesheet" href="/src/style.css" />
-    <link rel="stylesheet" href="/src/inquiry.css" />
-    
-    <!-- No-JS Loader Fallback -->
-    <noscript>
-      <style>
-        #loader-screen { display: none !important; }
-      </style>
-    </noscript>
-  </head>
-  <body class="inquiry-page">
-    
-    <!-- Full Screen Loader -->
-    <div id="loader-screen">
-      <div class="loader-door top"></div>
-      <div class="loader-door bottom"></div>
-      <div class="loader-content">
-        <div class="loader-logo-split">
-          <span class="loader-be">BE</span>
-          <span class="loader-vamped">VAMPED</span>
+  <div class="ident">
+    <div class="ident-light" aria-hidden="true"></div>
+    <div class="ident-lockup">
+      <div class="ident-name" aria-label="BEVAMPED"><b>BE</b><span>VAMPED</span></div>
+      <p class="ident-subtitle"><span>Closing the perception gap</span></p>
+    </div>
+  </div>
+
+  <!-- studio-masthead -->
+
+  <main id="main" tabindex="-1">
+    <div class="optical-run">
+      <div class="field" aria-hidden="true"><div class="negative"></div><canvas></canvas></div>
+
+      <section class="hero" aria-labelledby="headline">
+        <div class="hero-content">
+          <p class="label hero-eyebrow">Closing the perception gap</p>
+          <h1 id="headline">
+            <span class="type-line"><span class="type-ink">Let your work</span></span>
+            <span class="type-line"><em class="type-ink">make the case<span class="type-dot">.</span></em></span>
+          </h1>
+          <div class="hero-note">
+            <p>We design and build flagship websites for established studios and independent principals. What people find online should live up to what they’ve heard about you.</p>
+          </div>
+          <div class="hero-ctas">
+            <a class="hero-cta-primary" href="/work/">
+              <span class="hero-cta-primary__label"><span class="action-label">See the work</span></span>
+              <span class="hero-cta-primary__cap" aria-hidden="true">→</span>
+            </a>
+            <a class="hero-cta-secondary" href="/approach/">
+              <span>Explore our approach</span>
+            </a>
+          </div>
         </div>
-      </div>
+
+        <div class="hero-foot">
+          <p class="hero-disciplines">
+            <span>Flagship Websites</span>
+            <i aria-hidden="true">·</i>
+            <span>Editorial Motion</span>
+            <i aria-hidden="true">·</i>
+            <span>Bespoke Engineering</span>
+          </p>
+          <a class="hero-feature" href="/work/quantum-africa/">
+            <span class="hero-feature__thumb">
+              <img src="/aperture/quantum-cover.webp" width="1280" height="720" alt="" decoding="async">
+            </span>
+            <span class="hero-feature__meta">
+              <small>Featured study</small>
+              <strong>Quantum Africa <i aria-hidden="true">↗</i></strong>
+            </span>
+          </a>
+        </div>
+      </section>
+
+      <section class="point transition-panel" id="point-of-view" aria-labelledby="pov-title">
+        <div class="chapter-halo" aria-hidden="true"></div>
+        <div class="point-surface" aria-hidden="true"><canvas></canvas></div>
+        <div class="point-content">
+          <p class="label">About the studio</p>
+          <h2 class="display" id="pov-title" aria-label="Your reputation arrives first." data-chapter-title>
+            <span class="type-line"><span class="type-ink">Your reputation</span></span>
+            <span class="type-line"><em class="type-ink"><span class="arrival-word">arrives</span> <span class="arrival-word">first<span class="type-stop"><span class="type-stop__dot">.</span><span class="type-stop__echo" aria-hidden="true">.</span><span class="type-stop__echo" aria-hidden="true">.</span></span></span></em></span>
+          </h2>
+          <div class="point-copy">
+            <p class="point-lead">A recommendation opens the door.</p>
+            <p>We build the first visit around what earned it. Prospective clients can see the judgement behind your work and understand why they were sent to you before you ever speak.</p>
+          </div>
+        </div>
+      </section>
     </div>
 
-    <!-- Menu Overlay -->
-    <div class="menu-overlay">
-      <div class="menu-grid">
-        <!-- Column 1: Links -->
-        <div class="menu-col-links">
-          <div class="hover-indicator"></div>
-          <button class="menu-link" data-scroll-to="#section-scope">
-            Scope
-          </button>
-          <button class="menu-link" data-scroll-to="#section-cycle">
-            Timelines
-          </button>
-          <button class="menu-link" data-scroll-to="#section-foundation">
-            Foundation
-          </button>
-          <button class="menu-link" data-scroll-to="#section-process">
-            Cycle
-          </button>
-          <button class="menu-link" data-scroll-to="#section-faq">
-            FAQ
-          </button>
-          <button class="menu-link btn-inquire-menu" style="color: var(--vamped-gold); margin-top: 2rem;">
-            Start a Project
-          </button>
-        </div>
-
-        <!-- Column 2: Contact -->
-        <div class="menu-col-contact">
-          <div class="menu-contact-group">
-            <div class="menu-contact-label">CONTACT</div>
-            <a href="mailto:hello@bevamped.studio" class="menu-contact-link">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 8px; display: inline-block;"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-              hello@bevamped.studio
-            </a>
-            <br>
-            <a href="https://wa.me/2347038243754" target="_blank" class="menu-contact-link">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 8px; display: inline-block;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-              WhatsApp
-            </a>
-            <br>
-            <a href="https://instagram.com/bevampedstudio" target="_blank" class="menu-contact-link">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 8px; display: inline-block;"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-              @bevampedstudio
-            </a>
-          </div>
-
-          <div class="menu-status-group">
-            <div class="menu-status-label">WORKING GLOBALLY</div>
-            <ul class="status-list">
-              <li><span class="status-indicator"></span>ACCEPTING PROJECTS.<br>JOIN THE WAITLIST.</li>
-              <li><span class="status-indicator"></span>ONLY 3 SPOTS LEFT</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Column 3: Images -->
-        <div class="menu-col-images">
-          <div class="menu-img-wrapper">
-            <img src="/public/Smoke_drifting_through_void.mp4" alt="Atmosphere" onerror="this.style.display='none'" />
-            <video src="/public/Smoke_drifting_through_void.mp4" autoplay loop muted playsinline class="menu-video"></video>
-            <div class="menu-img-caption">ABOUT THE STUDIO</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Qualification Modal -->
-    <div id="qual-modal-overlay" class="qual-modal-overlay" aria-hidden="true">
-      <div class="qual-modal-container">
-        <!-- Modal Header -->
-        <div class="qual-modal-header">
-          <h3 class="qual-modal-title">Diagnostic Session</h3>
-          <button class="btn-qual-close" id="btn-qual-close" aria-label="Close">
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M1 1L13 13M1 13L13 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-        </div>
-        
-        <div class="qual-step-container">
-          <!-- Step 1: Scope -->
-          <div class="qual-step active" id="qual-step-1">
-            <h2 class="qual-title">What is the primary scope?</h2>
-            <div class="qual-options">
-              <button class="btn-qual-option" data-value="The Portfolio">The Portfolio</button>
-              <button class="btn-qual-option" data-value="The Showroom">The Showroom</button>
-              <button class="btn-qual-option" data-value="The Retainer">The Retainer</button>
+    <!-- T12: How We Work — Canonical 4-Stage Progression with Desktop & Mobile Visuals -->
+    <section class="method transition-panel" id="approach" aria-labelledby="method-title">
+      <div class="chapter-halo chapter-halo--light" aria-hidden="true"></div>
+      <div class="chapter-light method-light" aria-hidden="true"></div>
+      <header class="chapter-head">
+        <h2 class="display" id="method-title" data-chapter-title>
+          <span class="type-line"><span class="type-ink">How we <em>work<span class="type-dot">.</span></em></span></span>
+        </h2>
+        <p data-chapter-copy>Four deliberate stages take your real work from initial positioning to a finished website built for close inspection.</p>
+      </header>
+      <div class="process">
+        <div class="process-stage" aria-hidden="true" data-stage="direction">
+          <div class="stage-glass">
+            <div class="stage-pass stage-direction" data-process-art="direction">
+              <div class="direction-stage">
+                <div class="direction-notes">
+                  <span>Real work</span>
+                  <span>Ideal client</span>
+                  <span>Perception gap</span>
+                </div>
+                <div class="direction-brief">
+                  <small>01 · Direction brief</small>
+                  <strong>What should they<br><em>remember?</em></strong>
+                </div>
+              </div>
+            </div>
+            <div class="stage-pass stage-edit" data-process-art="edit">
+              <div class="edit-composition">
+                <small>02 · Page narrative</small>
+                <strong>A clear point of view.</strong>
+                <div class="edit-proof">
+                  <span>Curated projects</span>
+                  <span>Design reasoning</span>
+                </div>
+                <p>Direct enquiry path →</p>
+              </div>
+            </div>
+            <div class="stage-pass stage-design" data-process-art="design">
+              <div class="rhythm-monitor">
+                <div class="rhythm-window">
+                  <div class="rhythm-subject">
+                    <i></i>
+                    <strong>Space to<br><em>be understood.</em></strong>
+                  </div>
+                </div>
+                <div class="rhythm-track">
+                  <span>Reveal</span><span>Hold</span><span>Detail</span>
+                  <i class="rhythm-playhead"></i>
+                </div>
+              </div>
+            </div>
+            <div class="stage-pass stage-build" data-process-art="build">
+              <div class="build-monitor">
+                <div class="build-viewport">
+                  <div class="build-nav"><b></b><i></i></div>
+                  <div class="build-content"><div></div><div class="build-lines"><i></i><i></i><i></i></div></div>
+                  <div class="build-focus"></div>
+                </div>
+                <div class="build-caption"><span>Wide viewport</span><span>Narrow viewport</span></div>
+              </div>
             </div>
           </div>
-          
-          <!-- Step 2: Timeline -->
-          <div class="qual-step" id="qual-step-2">
-            <h2 class="qual-title">What is your ideal timeline?</h2>
-            <div class="qual-options">
-              <button class="btn-qual-option" data-value="Immediate (Next 2 Weeks)">Immediate (Next 2 Weeks)</button>
-              <button class="btn-qual-option" data-value="Next Quarter">Next Quarter</button>
-              <button class="btn-qual-option" data-value="Planning Phase">Planning Phase</button>
-            </div>
-          </div>
-          
-          <!-- Step 3: Challenge -->
-          <div class="qual-step" id="qual-step-3">
-            <h2 class="qual-title">What is the primary challenge right now?</h2>
-            <div class="qual-options">
-              <button class="btn-qual-option" data-value="Presence looks generic">Our digital presence looks generic or outdated.</button>
-              <button class="btn-qual-option" data-value="Attracting wrong clients">We are attracting the wrong type of clients.</button>
-              <button class="btn-qual-option" data-value="Doesn't reflect quality">Our brand doesn't reflect the quality of our work.</button>
-            </div>
-          </div>
+          <div class="stage-ticks"><i></i><i></i><i></i><i></i></div>
+        </div>
 
-          <!-- Step 4: Cal.com Embed -->
-          <div class="qual-step" id="qual-step-4">
-            <h2 class="qual-title" id="cal-loading-text" style="text-align: center;">Loading Calendar...</h2>
-            <div style="width:100%;height:100%;overflow:scroll" id="my-cal-inline"></div>
-          </div>
+        <div class="process-steps">
+          <article class="process-step" id="direction">
+            <p class="label">Discovery &amp; direction</p>
+            <h3>Align on what makes you worth choosing.</h3>
+            <p>We audit how your practice appears today, clarify who needs to trust it, and lock a shared direction brief before design begins.</p>
+          </article>
+          <article class="process-step" id="edit">
+            <p class="label">Narrative &amp; architecture</p>
+            <h3>Turn real work into a coherent first visit.</h3>
+            <p>We select the projects that prove your standard, shape the story around each piece, and structure a calm path to get in touch.</p>
+          </article>
+          <article class="process-step" id="design">
+            <p class="label">Creative direction &amp; motion</p>
+            <h3>Review a living design in the browser.</h3>
+            <p>Typography, imagery, layered light and purposeful movement come together in a working prototype you can inspect and refine with us.</p>
+          </article>
+          <article class="process-step" id="build">
+            <p class="label">Bespoke build &amp; QA</p>
+            <h3>Verify every screen before launch.</h3>
+            <p>We hand-code the site, tune media and frame pacing, and test desktop, phone, keyboard navigation and enquiry flow end to end.</p>
+          </article>
         </div>
       </div>
-    </div>
-    
-
-
-    <!-- Navigation -->
-    <nav class="inquiry-nav">
-      <div class="nav-left">
-        <a href="/" class="nav-logo flip-container">
-          <div class="flipper">
-            <div class="front">
-              <span class="brand-be" style="color: var(--vamped-gold);">BE</span><span class="brand-vamped">VAMPED</span>
-            </div>
-            <div class="back">
-              <span class="brand-be" style="color: var(--vamped-gold);">BE</span><span style="color: var(--vamped-ivory);">VAMPED</span>
-            </div>
-          </div>
+      <div class="process-footer">
+        <a class="process-more optic-btn optic-btn--on-light" href="/approach/">
+          <span>Explore the full approach</span>
+          <i aria-hidden="true">→</i>
         </a>
       </div>
-      <div class="nav-center">
-        <button class="btn-menu">MENU <span class="equals-sign">=</span></button>
-      </div>
-      <div class="nav-right">
-        <div class="cta-group cta-gold">
-          <button class="btn-cta-main">
-            <div class="cta-text-wrapper">
-              <span class="text-front">LET'S WORK TOGETHER</span>
-              <span class="text-back">LET'S WORK TOGETHER</span>
-            </div>
-          </button>
-          <button class="btn-cta-icon">
-            <span class="icon-plus">+</span>
-          </button>
-        </div>
-      </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <header id="section-scope" class="inquiry-hero">
-      <h1 class="hero-headline split-reveal-hero">How we scope a project.</h1>
-      <p class="hero-subtext">Three shapes of engagement, all custom-coded and motion-led. Pricing comes up in the first call so we can match it to what you're actually building.</p>
-      
-      <!-- Capabilities Portal Marquee -->
-      <div class="hero-capabilities">
-        <div class="marquee-track">
-          <div class="marquee-content">
-            <span>GSAP MOTION</span>
-            <span>CUSTOM WEBGL</span>
-            <span>FRAMER ARCHITECTURE</span>
-            <span>EXPERT POSITIONING</span>
-            <span>TECHNICAL SEO</span>
-            <span class="dim">+ HIGH-END CURATION</span>
-          </div>
-          <!-- Duplicated for seamless loop -->
-          <div class="marquee-content" aria-hidden="true">
-            <span>GSAP MOTION</span>
-            <span>CUSTOM WEBGL</span>
-            <span>FRAMER ARCHITECTURE</span>
-            <span>EXPERT POSITIONING</span>
-            <span>TECHNICAL SEO</span>
-            <span class="dim">+ HIGH-END CURATION</span>
-          </div>
-        </div>
-      </div>
-    </header>
-
-    <!-- Engagements Section: 3-Column with Gaps -->
-    <section class="engagements-section">
-      <div class="engagements-grid">
-        
-        <!-- Column 1 -->
-        <div class="engage-card light-col">
-          <div class="engage-content">
-            <div class="tier-label"><span class="tier-dot">■</span> THE PORTFOLIO</div>
-            <h3 class="engage-title">By project</h3>
-            <ul class="engage-features">
-              <li>Single, immersive scroll narrative</li>
-              <li>Up to 6 curated flagship projects</li>
-              <li>Cinematic GSAP motion choreography</li>
-              <li>High-fidelity asset optimization</li>
-            </ul>
-          </div>
-          <div class="engage-footer">
-            <div class="footer-desc">FOR STUDIOS READY FOR A DEFINITIVE ONLINE PRESENCE</div>
-            <div class="spots-left"><span class="tier-dot">■</span> ONLY 3 SPOTS LEFT</div>
-            <div class="cta-group cta-dark">
-              <button class="btn-cta-main">
-                <div class="cta-text-wrapper">
-                  <span class="text-front">START A PROJECT</span>
-                  <span class="text-back">START A PROJECT</span>
-                </div>
-              </button>
-              <button class="btn-cta-icon">
-                <span class="icon-plus">+</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Column 2 (Dark) -->
-        <div class="engage-card dark-col">
-          <div class="engage-content">
-            <div class="tier-label"><span class="tier-dot">■</span> THE SHOWROOM</div>
-            <h3 class="engage-title">By brand</h3>
-            <ul class="engage-features">
-              <li>Everything in The Portfolio</li>
-              <li>Multi-page digital architecture</li>
-              <li>Complete visual identity translation</li>
-              <li>Client inquiry & qualification funnels</li>
-            </ul>
-          </div>
-          <div class="engage-footer">
-            <div class="footer-desc">FOR STUDIOS REDEFINING THEIR ENTIRE MARKET POSITION</div>
-            <div class="spots-left"><span class="tier-dot">■</span> ONLY 1 SPOT LEFT</div>
-            <div class="cta-group cta-light">
-              <button class="btn-cta-main">
-                <div class="cta-text-wrapper">
-                  <span class="text-front">START A PROJECT</span>
-                  <span class="text-back">START A PROJECT</span>
-                </div>
-              </button>
-              <button class="btn-cta-icon">
-                <span class="icon-plus">+</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Column 3 -->
-        <div class="engage-card light-col">
-          <div class="engage-content">
-            <div class="tier-label"><span class="tier-dot">■</span> THE RETAINER</div>
-            <h3 class="engage-title">By partnership</h3>
-            <ul class="engage-features">
-              <li>White-glove portfolio updates</li>
-              <li>Technical SEO for high-net-worth keywords</li>
-              <li>Continuous A/B testing of inquiry flows</li>
-              <li>Dedicated engineering & motion support</li>
-            </ul>
-          </div>
-          <div class="engage-footer">
-            <div class="footer-desc">FOR TOP-TIER FIRMS NEEDING AN ONGOING DIGITAL ARM</div>
-            <div class="spots-left"><span class="tier-dot">■</span> ONLY 3 SPOTS LEFT</div>
-            <div class="cta-group cta-dark">
-              <button class="btn-cta-main">
-                <div class="cta-text-wrapper">
-                  <span class="text-front">START A PROJECT</span>
-                  <span class="text-back">START A PROJECT</span>
-                </div>
-              </button>
-              <button class="btn-cta-icon">
-                <span class="icon-plus">+</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-      </div>
     </section>
 
-    <!-- Focal Planes (Spatial Intelligence) -->
-      <section id="section-cycle" class="timeline-section">
-        <div class="timeline-container">
-          <div class="timeline-header-area">
-            <h2 class="timeline-title split-reveal-timeline" style="font-size: clamp(2rem, 3.5vw, 3rem);">How long an <br> engagement takes.</h2>
-            <p class="timeline-subtitle">Timelines vary with scope. We do not rush architecture, ensuring absolute technical and visual precision. We confirm all availability prior to kickoff.</p>
-          </div>
-          
-          <div class="timeline-table-area">
-            <div class="timeline-row timeline-header-row">
-              <div class="timeline-col">ENGAGEMENT</div>
-              <div class="timeline-col">LENGTH</div>
-            </div>
-          <div class="timeline-row">
-            <div class="timeline-col">THE PORTFOLIO</div>
-            <div class="timeline-col">Two to Three Weeks</div>
-          </div>
-          <div class="timeline-row">
-            <div class="timeline-col">THE SHOWROOM</div>
-            <div class="timeline-col">Four to Six Weeks</div>
-          </div>
-          <div class="timeline-row">
-            <div class="timeline-col">THE RETAINER</div>
-            <div class="timeline-col">Ongoing Partnership</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Build Section: What's in a build -->
-      <section id="section-foundation" class="build-section">
-        <div class="build-container focal-container">
-          <div class="build-header focal-header" style="margin-bottom: 4vh;">
-            <h2 class="build-title focal-title split-reveal-foundation" style="font-size: clamp(2.5rem, 4vw, 3.5rem); font-family: var(--vamped-display); letter-spacing: -0.02em; font-weight: 400; margin-bottom: 1rem;">What's in a build.</h2>
-            <div class="build-meta focal-meta" style="font-size: 0.85rem; letter-spacing: 0.1em; color: var(--vamped-gold);">// SERVICES</div>
-          </div>
-        <div class="build-list-wrapper focal-list-wrapper">
-          <ul class="build-list focal-list" id="build-services-list">
-            <li class="focal-item">Custom frontend build, end-to-end</li>
-            <li class="focal-item">Motion design and animation systems</li>
-            <li class="focal-item">Digital brand identity translation</li>
-            <li class="focal-item">Interactive spatial experiences</li>
-            <li class="focal-item">Editorial typography &amp; grid systems</li>
-            <li class="focal-item">White-glove maintenance retainer</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==========================================
-         THE BRUTALIST VELOCITY PROCESS
-         ========================================== -->
-      <section id="section-process" class="brutal-process-section">
-        <div class="brutal-container">
-          
-          <div class="process-header" style="padding-top: 10vh; padding-left: 5vw; margin-bottom: 6vh;">
-            <h2 class="brutal-section-title split-reveal-process" style="font-family: var(--vamped-display); font-size: clamp(2rem, 3.5vw, 3rem); line-height: 1.1; letter-spacing: -0.02em; color: var(--vamped-ivory);">The Development Cycle.</h2>
-          </div>
-
-          <div class="brutal-row" style="z-index: 21;">
-          <div class="brutal-row-border"><div class="brutal-row-glow"></div></div>
-          <div class="brutal-meta">[ PHASE 01 ]</div>
-          <h3 class="brutal-heading">DIAGNOSE <br>THE BRAND</h3>
-          <p class="brutal-desc">We start with a guided, collaborative extraction. While we lead the diagnostic process, we work intimately with you to uncover the raw truth of your brand. Together, we analyze your ideal client profile, uncover your pricing power, and identify the gaps in your current digital perception.</p>
-        </div>
-
-        <div class="brutal-row" style="z-index: 22;">
-          <div class="brutal-row-border"><div class="brutal-row-glow" style="animation-delay: 1.5s;"></div></div>
-          <div class="brutal-meta">[ PHASE 02 ]</div>
-          <h3 class="brutal-heading">STORYBOARD <br>THE SPACE</h3>
-          <p class="brutal-desc">We translate your brand into a physical architecture. We define the entry room, the threshold event, and the signature materials. We map the exact emotional journey your high-net-worth buyer must experience.</p>
-        </div>
-
-        <div class="brutal-row" style="z-index: 23;">
-          <div class="brutal-row-border"><div class="brutal-row-glow" style="animation-delay: 0.5s;"></div></div>
-          <div class="brutal-meta">[ PHASE 03 ]</div>
-          <h3 class="brutal-heading">CURATE <br>THE ASSETS</h3>
-          <p class="brutal-desc">Luxury is defined by what you choose not to show. We ruthlessly edit your existing portfolio. Where gaps exist, we art-direct and construct hyper-realistic, supplemental architectural visual assets.</p>
-        </div>
-
-        <div class="brutal-row" style="z-index: 24;">
-          <div class="brutal-row-border"><div class="brutal-row-glow" style="animation-delay: 2.5s;"></div></div>
-          <div class="brutal-meta">[ PHASE 04 ]</div>
-          <h3 class="brutal-heading">CHOREOGRAPH <br>THE MOTION</h3>
-          <p class="brutal-desc">This is where the architecture breathes. We hand-write custom GSAP logic to control how light, typography, and imagery enter the screen. We engineer the scroll physics to replicate a physical gallery.</p>
-        </div>
-
-        <div class="brutal-row" style="z-index: 25;">
-          <div class="brutal-row-border"><div class="brutal-row-glow" style="animation-delay: 1.2s;"></div></div>
-          <div class="brutal-meta">[ PHASE 05 ]</div>
-          <h3 class="brutal-heading">ENGINEER <br>THE SYSTEM</h3>
-          <p class="brutal-desc">We establish the material script. We define how light, texture, and physical elements, like polished marble or fluted glass, interact with typography to construct a tactile, dimensional environment.</p>
-        </div>
-
-        <div class="brutal-row" style="z-index: 26;">
-          <div class="brutal-row-border"><div class="brutal-row-glow" style="animation-delay: 3.1s;"></div></div>
-          <div class="brutal-meta">[ PHASE 06 ]</div>
-          <h3 class="brutal-heading">DEPLOY <br>THE SHOWROOM</h3>
-          <p class="brutal-desc">We deploy the final architecture, run intensive performance profiling, and integrate a diagnostic inquiry flow, ensuring your new showroom filters out commodity buyers and delivers pre-qualified leads.</p>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- FAQ Section -->
-    <section id="section-faq" class="faq-section">
-      <div class="faq-container">
-        <div class="faq-header">
-          <h2 class="faq-title split-reveal-faq">Common Questions.</h2>
-        </div>
-        <div class="faq-list">
-          <div class="faq-item">
-            <div class="faq-question">Why no prices on the page?</div>
-            <div class="faq-answer-wrapper">
-              <div class="faq-answer-inner">
-                <p class="faq-answer">Numbers depend on what you are building. We map out the exact scope in our first session so the pricing reflects the actual architecture required, not a generic category.</p>
-              </div>
-            </div>
-          </div>
-          <div class="faq-item">
-            <div class="faq-question">How are the tiers different?</div>
-            <div class="faq-answer-wrapper">
-              <div class="faq-answer-inner">
-                <p class="faq-answer">The Portfolio is a hyper-focused digital presence designed for rapid deployment. The Showroom is a fully immersive, multi-page spatial experience engineered with cinematic scroll physics to replicate a physical gallery.</p>
-              </div>
-            </div>
-          </div>
-          <div class="faq-item">
-            <div class="faq-question">What is included at each tier?</div>
-            <div class="faq-answer-wrapper">
-              <div class="faq-answer-inner">
-                <p class="faq-answer">A custom front-end architecture, immersive motion design, and brand identity carried flawlessly through every device breakpoint. The Showroom tier expands this baseline into a multi-page spatial experience, while Retainer engagements are scoped continuously to fit your needs.</p>
-              </div>
-            </div>
-          </div>
-          <div class="faq-item">
-            <div class="faq-question">Who do I work with on the project?</div>
-            <div class="faq-answer-wrapper">
-              <div class="faq-answer-inner">
-                <p class="faq-answer">You work directly with the lead architect. No project managers, no junior developers. The person you speak with on the strategy call is the person directing the code.</p>
-              </div>
-            </div>
-          </div>
-          <div class="faq-item">
-            <div class="faq-question">Most studios take 3 months. Why is your timeline only 4 to 6 weeks?</div>
-            <div class="faq-answer-wrapper">
-              <div class="faq-answer-inner">
-                <p class="faq-answer">We operate a proprietary, AI-accelerated engineering system. We do not write boilerplate code by hand; we direct an advanced OS to construct the foundation, allowing us to focus entirely on motion design and spatial narrative. You get a superior build in a fraction of the time.</p>
-              </div>
-            </div>
-          </div>
-          <div class="faq-item">
-            <div class="faq-question">What if my project requires more than what is listed?</div>
-            <div class="faq-answer-wrapper">
-              <div class="faq-answer-inner">
-                <p class="faq-answer">That is what the Retainer tier is for. Multi-site systems, custom interactive campaigns, and continuous design support are scoped on their own terms. Tell us what you need, and we will build the framework.</p>
-              </div>
-            </div>
-          </div>
-          <div class="faq-item">
-            <div class="faq-question">How do payments work?</div>
-            <div class="faq-answer-wrapper">
-              <div class="faq-answer-inner">
-                <p class="faq-answer">A 50% deposit secures your build slot in our calendar, with the remaining balance tied to launch milestones. We confirm the exact structure in the first call to align with your finance flow.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Pre-Footer Contact Section -->
-    <section id="section-build" class="pre-footer-contact">
-      <video autoplay loop muted playsinline class="contact-video-bg">
-        <source src="/public/Smoke_drifting_through_void.mp4" type="video/mp4">
-      </video>
-      <div class="contact-content-overlay">
-        <!-- Left Column -->
-        <div class="contact-left">
-          <h2 class="contact-title split-reveal">Initiate a Build.</h2>
-        </div>
-        
-        <!-- Right Column -->
-        <div class="contact-right">
-          <h3 class="contact-subtitle">Secure a position in our calendar. We review all architectural briefs within 24 hours.</h3>
-          
-          <div class="contact-info">
-            <a href="mailto:hello@bevamped.studio" class="contact-email">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 8px; display: inline-block;"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-              hello@bevamped.studio
-            </a><br>
-            <a href="https://instagram.com/bevampedstudio" target="_blank" class="contact-email">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 8px; display: inline-block;"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-              @bevampedstudio
-            </a><br>
-            <a href="https://wa.me/2347038243754" target="_blank" class="contact-email">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 8px; display: inline-block;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-              WhatsApp
+    <section class="collection transition-panel" id="work" aria-labelledby="work-title">
+      <div class="chapter-halo" aria-hidden="true"></div>
+      <div class="chapter-light collection-light" aria-hidden="true"></div>
+      <header class="chapter-head">
+        <h2 class="display" id="work-title" data-chapter-title>
+          <span class="type-line"><span class="type-ink">Selected <em>work<span class="type-dot">.</span></em></span></span>
+        </h2>
+        <p data-chapter-copy>Four websites. Each has a moment that shows how it was designed to be experienced.</p>
+      </header>
+      <div class="prints">
+        <figure class="print" id="quantum">
+          <div class="print-mount">
+            <a class="print-frame" href="/work/quantum-africa/" aria-label="View the website study for Quantum Africa">
+              <img src="/aperture/quantum-cover.webp" width="1280" height="720" alt="Two hands hold a VR headset in the Quantum Africa Summit website." loading="lazy" decoding="async">
+              <video muted playsinline preload="none" data-src="/aperture/quantum.mp4" aria-hidden="true"></video>
             </a>
-            <p class="contact-global">Working with teams worldwide.</p>
           </div>
-          
-          <div class="contact-cta-wrapper">
-            <div class="cta-label-wrapper">
-              <span class="cta-label">Get in touch</span>
+          <figcaption>
+            <p class="print-kind">Summit website redesign</p>
+            <div class="print-title-row">
+              <h3 class="project-title"><a href="/work/quantum-africa/">Quantum Africa</a></h3>
+              <button class="motion-preview" type="button" hidden>Preview motion</button>
             </div>
-            <div class="cta-group">
-              <button class="btn-cta-main">
-                <div class="cta-text-wrapper">
-                  <span class="text-front">REQUEST A STRATEGY CALL</span>
-                  <span class="text-back">REQUEST A STRATEGY CALL</span>
-                </div>
-              </button>
-              <button class="btn-cta-icon">
-                <span class="icon-plus">+</span>
-              </button>
+            <p class="print-description">The visitor puts on a headset and moves through a lens into a property. The website lets them try the idea behind the event.</p>
+          </figcaption>
+        </figure>
+        <figure class="print" id="bespoke">
+          <span class="route-anchor" id="studio-bespoke" aria-hidden="true"></span>
+          <div class="print-mount">
+            <a class="print-frame" href="/work/studio-bespoke/" aria-label="View the website study for Studio Bespoke">
+              <img src="/aperture/bespoke.webp" width="1200" height="568" alt="The Mira Villa drawing and the finished room overlap in the Studio Bespoke website." loading="lazy" decoding="async">
+              <video muted playsinline preload="none" data-src="/aperture/bespoke.mp4" aria-hidden="true"></video>
+            </a>
+          </div>
+          <figcaption>
+            <p class="print-kind">Independent website concept</p>
+            <div class="print-title-row">
+              <h3 class="project-title"><a href="/work/studio-bespoke/">Studio Bespoke</a></h3>
+              <button class="motion-preview" type="button" hidden>Preview motion</button>
             </div>
+            <p class="print-description">A drawing gives way to the finished Mira Villa room. The transition makes the connection between the original idea and the built space visible.</p>
+          </figcaption>
+        </figure>
+        <figure class="print" id="laterite">
+          <div class="print-mount">
+            <a class="print-frame" href="/work/laterite/" aria-label="View the website study for Laterite">
+              <img src="/aperture/laterite.webp" width="1200" height="600" alt="The Laterite wordmark opens onto a sunlit timber interior." loading="lazy" decoding="async">
+              <video muted playsinline preload="none" data-src="/aperture/laterite.mp4" aria-hidden="true"></video>
+            </a>
           </div>
-          
-          <div class="contact-footer-note">
-            LEAD ARCHITECT DIRECTED. SYSTEMATICALLY ACCELERATED.
+          <figcaption>
+            <p class="print-kind">Independent website concept</p>
+            <div class="print-title-row">
+              <h3 class="project-title"><a href="/work/laterite/">Laterite</a></h3>
+              <button class="motion-preview" type="button" hidden>Preview motion</button>
+            </div>
+            <p class="print-description">The opening letterforms reveal a narrow view of the room, then open wide enough for the timber, light and depth to register.</p>
+          </figcaption>
+        </figure>
+        <figure class="print" id="xbd">
+          <span class="route-anchor" id="xbd-collective" aria-hidden="true"></span>
+          <div class="print-mount">
+            <a class="print-frame" href="/work/xbd-collective/" aria-label="View the website study for XBD Collective">
+              <img src="/aperture/xbd.webp" width="1200" height="566" alt="Team portraits arranged around the founder in the XBD Collective website." loading="lazy" decoding="async">
+              <video muted playsinline preload="none" data-src="/aperture/xbd.mp4" aria-hidden="true"></video>
+            </a>
           </div>
+          <figcaption>
+            <p class="print-kind">Independent website concept</p>
+            <div class="print-title-row">
+              <h3 class="project-title"><a href="/work/xbd-collective/">XBD Collective</a></h3>
+              <button class="motion-preview" type="button" hidden>Preview motion</button>
+            </div>
+            <p class="print-description">The portraits assemble around the founder as the team comes into view. The arrangement introduces a practice through its people.</p>
+          </figcaption>
+        </figure>
+      </div>
+      <a class="work-all optic-btn" href="/work/">
+        <span>View all projects</span>
+        <i aria-hidden="true">→</i>
+      </a>
+    </section>
+
+    <section class="standard onelink-section" id="standard" aria-labelledby="standard-title">
+      <div class="onelink-room" aria-hidden="true"><canvas></canvas></div>
+      <div class="onelink-stage">
+        <div class="onelink-statement-inner">
+            <h2 id="standard-title" class="onelink-title">
+              <span class="onelink-row">
+                <span class="onelink-w" data-w="0">One</span>
+                <span class="onelink-w" data-w="1">link</span>
+                <span class="onelink-w" data-w="2">you</span>
+                <span class="onelink-w" data-w="3">can</span>
+              </span>
+              <span class="onelink-row onelink-row--em">
+                <span class="onelink-w" data-w="4">send</span>
+                <span class="onelink-w" data-w="5">with</span>
+                <span class="onelink-w" data-w="6">confidence<span class="onelink-dot">.</span></span>
+              </span>
+            </h2>
+          <p class="onelink-lead">Someone recommends your studio and sends a link. Before they call, three questions are already on their mind.</p>
         </div>
+        <ol class="onelink-beats" role="list">
+          <li class="onelink-beat">
+            <h3 class="onelink-question"><span><b>What do</b></span> <span><em>you do?</em></span></h3>
+            <p class="onelink-beat-copy">Your next client has a project in mind. Seeing the kind of work you take on helps them recognise whether it belongs with you.</p>
+          </li>
+          <li class="onelink-beat">
+            <h3 class="onelink-question"><span><b>How do</b></span> <span><em>you think?</em></span></h3>
+            <p class="onelink-beat-copy">Show the decision behind a finished project and why you made it. That judgment tells a prospective client how you work.</p>
+          </li>
+          <li class="onelink-beat">
+            <h3 class="onelink-question"><span><b>Where do</b></span> <span><em>we begin?</em></span></h3>
+            <p class="onelink-beat-copy">Once they can picture working with you, show them what a commission involves and how to start the conversation.</p>
+            <div class="onelink-actions">
+                  <a class="scope-link optic-btn optic-btn--on-light" href="/commission/">
+                    <span>See scope and timelines</span>
+                    <i aria-hidden="true">→</i>
+                  </a>
+                  <a class="studio-bridge-link" href="#direct-the-space">
+                    <span>Try the interactive direction studio</span>
+                    <i aria-hidden="true">↓</i>
+                  </a>
+                </div>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="negative-footer">
-      <div class="footer-grid">
-        <div class="footer-social">
-          <ul class="footer-links">
-            <li><a href="mailto:hello@bevamped.studio">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 4px; display: inline-block;"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-              Email
-            </a></li>
-            <li><a href="https://instagram.com/bevampedstudio" target="_blank">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 4px; display: inline-block;"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-              Instagram
-            </a></li>
-            <li><a href="https://wa.me/2347038243754" target="_blank">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 4px; display: inline-block;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-              WhatsApp
-            </a></li>
-          </ul>
-        </div>
-        <div class="footer-legal">
-          <ul class="footer-links">
-            <li><a href="/privacy.html" class="footer-legal-link transition-link">Privacy Policy</a></li>
-            <li><a href="/legal.html" class="footer-legal-link transition-link">Legal Notice</a></li>
-          </ul>
-        </div>
-      </div>
-      
-      <div class="footer-copyright">
-        © 2026 BEVAMPED. Lead Architect Directed.
-      </div>
-      
-      <div class="footer-watermark" aria-hidden="true">
-        BEVAMPED
-      </div>
-    </footer>
+    <!-- studio-instrument -->
 
-    <!-- Scripts -->
-    <script type="module" src="/src/inquiry.ts"></script>
-  </body>
+    <!-- T16: Reconciled Home FAQ with tactile light response -->
+    <section class="questions transition-panel" id="questions" aria-labelledby="faq-title">
+      <div class="chapter-halo" aria-hidden="true"></div>
+      <div class="chapter-light question-light" aria-hidden="true"></div>
+      <div class="question-grid">
+        <div class="question-intro">
+          <p class="label">Common questions</p>
+          <h2 class="display" id="faq-title" data-chapter-title>
+            <span class="type-line"><span class="type-ink">Before</span></span>
+            <span class="type-line"><em class="type-ink">we meet<span class="type-dot">.</span></em></span>
+          </h2>
+          <p class="question-note">Straight answers on scope, timing, working together and how payments are structured.</p>
+        </div>
+        <div class="answers">
+          <div class="answer-light" aria-hidden="true"></div>
+          <details><summary><span>Can we start with the work I already have?</span><i aria-hidden="true"></i></summary><p>Yes. Send the link or portfolio you currently share. We review the projects, photography and credentials you have, then identify what the site needs.</p></details>
+          <details><summary><span>What if my name is the business?</span><i aria-hidden="true"></i></summary><p>A personal flagship is built around your practice, perspective and track record. It gives a referral one place to understand who they would be working with.</p></details>
+          <details><summary><span>What goes into a build?</span><i aria-hidden="true"></i></summary><p>We shape how you introduce the practice, organise the work and build the responsive site. We agree the pages, interactions and other production needs in the scope.</p></details>
+          <details><summary><span>Who will I work with?</span><i aria-hidden="true"></i></summary><p>You work directly with the studio lead who sets the creative direction and oversees the build.</p></details>
+          <details><summary><span>Why do you quote per project?</span><i aria-hidden="true"></i></summary><p>We price each build around the material you have, the pages you need and the work required to bring them together. We agree the scope and fee before production.</p></details>
+          <details><summary><span>How are scope and timing decided?</span><i aria-hidden="true"></i></summary><p>We agree the pages, content and production needs after reviewing your material. Portfolio builds typically run two to three weeks and Showroom builds four to six weeks. <a href="/commission/#section-cycle">See indicative timelines</a> on the commission page.</p></details>
+          <details><summary><span>What if I need a larger scope?</span><i aria-hidden="true"></i></summary><p>Tell us what the site needs to do. We can scope additional sites, interactive campaigns or ongoing design support around the brief.</p></details>
+          <details><summary><span>How do payments work?</span><i aria-hidden="true"></i></summary><p>A 50% deposit reserves the build slot. We agree the remaining payments and launch milestones in the proposal.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- studio-footer -->
+
+  <script type="module" src="/src/aperture/main.ts"></script>
+</body>
 </html>
