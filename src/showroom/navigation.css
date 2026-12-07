@@ -1,20 +1,18 @@
-/* T03 — Study A Optical Opening route transitions own cross-document motion cleanly. */
-@view-transition { navigation: none; }
-
 /* ==========================================================================
-   T02 — Compact Shared Header & Distinctive Spatial Navigation Overlay
+   Shared Header, Architectural Dropdown Menu & Optical Horizon Route Veil
    Authoritative override loaded after style.css and pages.css via Vite.
-   Palette tokens: paper #ede8de, ink #251e24, plum #281d25, ivory #f2e9dd,
-   logo brass #c29a62, logo ink #1b1619, bronze #e2b594, stone #d6c3b0.
+   Palette: paper #ede8de, ink #251e24, plum #281d25, ivory #f2e9dd,
+            logo brass #c29a62, logo ink #1b1619, bronze #e2b594, stone #d6c3b0.
    ========================================================================== */
 
 header.mast,
 .studio-page header.mast {
-  --mast-bg: rgba(237, 232, 222, 0.88);
-  --mast-bg-docked: rgba(241, 234, 221, 0.96);
+  --mast-bg: #e9e5dc;
+  --mast-bg-docked: rgba(235, 230, 220, 0.96);
   --mast-border: rgba(37, 30, 36, 0.14);
   --mast-shadow: 0 14px 36px -22px rgba(40, 29, 37, 0.34);
   --mast-gut: var(--gut, clamp(18px, 5.2vw, 110px));
+  --menu-frame: clamp(14px, 2.2vw, 34px);
   position: fixed;
   z-index: 90;
   top: 0;
@@ -46,22 +44,20 @@ header.mast.menu-open,
 
 .mast .mast-bar {
   position: relative;
-  z-index: 4;
+  z-index: 5;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  min-height: 70px;
+  min-height: 68px;
   padding: 10px var(--mast-gut);
   background: var(--mast-bg);
   border-bottom: 1px solid var(--mast-border);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
   pointer-events: auto;
   transition:
-    margin 0.34s var(--ease, cubic-bezier(0.2, 0.72, 0.21, 1)),
-    padding 0.34s var(--ease, cubic-bezier(0.2, 0.72, 0.21, 1)),
-    min-height 0.34s var(--ease, cubic-bezier(0.2, 0.72, 0.21, 1)),
+    margin 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    padding 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    min-height 0.34s ease,
     background-color 0.34s ease,
     border-color 0.34s ease,
     box-shadow 0.34s ease,
@@ -77,24 +73,27 @@ header.mast.menu-open,
   box-shadow: var(--mast-shadow);
 }
 
+/* When menu is open, the top bar aligns seamlessly with the wide framed dropdown panel below it */
 .mast.menu-open .mast-bar {
-  margin: 0;
-  min-height: 70px;
-  padding: 10px var(--mast-gut);
-  background: rgba(40, 29, 37, 0.78);
-  border-color: rgba(242, 233, 221, 0.14);
+  margin: 12px var(--menu-frame) 0;
+  min-height: 66px;
+  padding: 10px clamp(20px, 3.2vw, 46px);
+  background: #231920;
+  border: 1px solid rgba(226, 181, 148, 0.16);
+  border-bottom-color: rgba(242, 233, 221, 0.1);
+  border-radius: 10px 10px 0 0;
   box-shadow: none;
   color: var(--ivory, #f2e9dd);
 }
 
-/* Signature wordmark: established brass BE + dark ink VAMPED (ivory on dark open overlay) */
+/* Signature wordmark */
 .mast .signature {
   flex: 0 0 auto;
   width: max-content;
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   min-height: 44px;
-  padding: 4px 0;
+  padding: 0;
   font-family: Jost, Barlow, sans-serif;
   font-size: clamp(19px, 1.65vw, 25px);
   font-weight: 500;
@@ -105,103 +104,51 @@ header.mast.menu-open,
   white-space: nowrap;
   transition: color 0.3s ease;
 }
+.mast .signature b { color: var(--logo-brass, #c29a62); font-weight: 600; }
+.mast.menu-open .signature { color: var(--ivory, #f2e9dd); }
+.mast.menu-open .signature b { color: var(--logo-brass, #c29a62); }
 
-.mast .signature b {
-  color: var(--logo-brass, #c29a62);
-  font-weight: 600;
-}
+.mast .mast-actions { display: contents; }
 
-.mast.menu-open .signature {
-  color: var(--ivory, #f2e9dd);
-}
-
-.mast.menu-open .signature b {
-  color: var(--logo-brass, #c29a62);
-}
-
-.mast .mast-actions {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: clamp(8px, 1.1vw, 14px);
-  min-width: 0;
-}
-
-/* Compact Menu trigger — immune to legacy style.css mobile `.mast.menu-ready .menu-toggle` & `span` rules */
+/* Centred Menu trigger */
 .mast .menu-toggle,
 .mast.menu-ready .menu-toggle {
-  position: relative;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
   display: none;
   align-items: center;
   justify-content: center;
   gap: 10px;
   min-height: 44px;
-  padding: 0 16px;
-  border: 1px solid rgba(37, 30, 36, 0.22);
-  background: rgba(242, 233, 221, 0.65);
+  padding: 0 14px;
+  border: 0;
+  background: none;
+  box-shadow: none;
   color: var(--ink, #251e24);
   font-family: Barlow, Arial, sans-serif;
   font-size: 14px;
   font-weight: 500;
-  letter-spacing: 0.04em;
-  overflow: hidden;
-  isolation: isolate;
+  letter-spacing: 0.05em;
   white-space: nowrap;
-  transition: border-color 0.28s ease, background-color 0.28s ease, color 0.28s ease, box-shadow 0.28s ease;
+  transition: color 0.28s ease;
 }
+.mast.menu-ready .menu-toggle { display: inline-flex; }
+.mast .menu-toggle::before { content: none; }
+.mast .menu-toggle:is(:hover, :focus-visible) { color: #694d43; }
+.mast.menu-open .menu-toggle { color: var(--ivory, #f2e9dd); }
+.mast.menu-open .menu-toggle:is(:hover, :focus-visible) { color: var(--bronze, #e2b594); }
 
-.mast.menu-ready .menu-toggle {
-  display: inline-flex;
-}
-
-.mast .menu-toggle::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: radial-gradient(circle at 50% 0%, rgba(194, 154, 98, 0.24), transparent 72%);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.mast .menu-toggle:is(:hover, :focus-visible) {
-  border-color: rgba(194, 154, 98, 0.78);
-  background: rgba(242, 233, 221, 0.96);
-  box-shadow: inset 0 -1px 0 rgba(194, 154, 98, 0.45), 0 8px 20px -14px rgba(40, 29, 37, 0.45);
-}
-
-.mast .menu-toggle:is(:hover, :focus-visible)::before {
-  opacity: 1;
-}
-
-.mast .menu-toggle:active {
-  transform: none;
-}
-
-.mast.menu-open .menu-toggle {
-  border-color: rgba(226, 181, 148, 0.42);
-  background: rgba(242, 233, 221, 0.1);
-  color: var(--ivory, #f2e9dd);
-}
-
-.mast.menu-open .menu-toggle:is(:hover, :focus-visible) {
-  border-color: var(--logo-brass, #c29a62);
-  background: rgba(242, 233, 221, 0.17);
-}
-
-/* Explicitly neutralize legacy mobile `.menu-toggle span` rules from src/aperture/style.css */
 .mast .menu-toggle span.menu-caption {
   position: static;
   width: auto;
   height: auto;
   line-height: 1;
+  transition: transform 0.38s var(--ease, cubic-bezier(0.2, 0.72, 0.21, 1));
 }
-
 .mast .menu-toggle span.menu-caption::before,
-.mast .menu-toggle span.menu-caption::after {
-  content: none;
-  display: none;
-}
+.mast .menu-toggle span.menu-caption::after { content: none; display: none; }
+.mast .menu-toggle:is(:hover, :focus-visible) .menu-caption { transform: translateY(-1px); }
 
 .mast .menu-glyph {
   position: relative;
@@ -209,8 +156,8 @@ header.mast.menu-open,
   width: 15px;
   height: 9px;
   flex-shrink: 0;
+  transition: transform 0.45s var(--ease, cubic-bezier(0.2, 0.72, 0.21, 1));
 }
-
 .mast .menu-glyph::before,
 .mast .menu-glyph::after {
   content: "";
@@ -222,22 +169,19 @@ header.mast.menu-open,
   transform-origin: center;
   transition: transform 0.32s var(--ease, cubic-bezier(0.2, 0.72, 0.21, 1)), background-color 0.28s ease;
 }
-
 .mast .menu-glyph::before { top: 1px; }
 .mast .menu-glyph::after { bottom: 1px; }
-
-.mast.menu-open .menu-glyph::before {
-  transform: translateY(3px) rotate(45deg);
-  background: var(--logo-brass, #c29a62);
+.mast .menu-toggle:focus-visible .menu-glyph { transform: rotate(90deg); }
+@media (hover: hover) and (pointer: fine) {
+  .mast .menu-toggle:hover .menu-glyph { transform: rotate(90deg); }
 }
+.mast.menu-open .menu-glyph { transform: rotate(180deg); }
+.mast.menu-open .menu-glyph::before { transform: translateY(3px) rotate(45deg); background: var(--logo-brass, #c29a62); }
+.mast.menu-open .menu-glyph::after { transform: translateY(-3px) rotate(-45deg); background: var(--logo-brass, #c29a62); }
 
-.mast.menu-open .menu-glyph::after {
-  transform: translateY(-3px) rotate(-45deg);
-  background: var(--logo-brass, #c29a62);
-}
-
-/* Primary Collaboration CTA — contained light & depth response, anchored hit area */
+/* Primary Collaboration CTA */
 .mast .enquire {
+  margin-left: auto;
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -256,59 +200,28 @@ header.mast.menu-open,
   overflow: hidden;
   isolation: isolate;
   background-image: none;
-  box-shadow: inset 0 1px 0 rgba(242, 233, 221, 0.14);
-  transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+  transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
 }
-
-.mast .enquire::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(115deg, rgba(194, 154, 98, 0.28), rgba(226, 181, 148, 0.12) 48%, transparent 78%);
-  opacity: 0;
-  transition: opacity 0.32s ease;
-}
-
+.mast .enquire::before { content: none; }
 .mast .enquire:is(:hover, :focus-visible) {
   background: #352732;
   border-color: var(--logo-brass, #c29a62);
   color: var(--ivory, #f2e9dd);
-  box-shadow: inset 0 1px 0 rgba(226, 181, 148, 0.34), 0 10px 24px -14px rgba(40, 29, 37, 0.65);
 }
-
-.mast .enquire:is(:hover, :focus-visible)::before {
-  opacity: 1;
-}
-
-.mast .enquire[aria-current="page"] {
-  background: #352732;
-  border-color: var(--logo-brass, #c29a62);
-  color: var(--ivory, #f2e9dd);
-}
-
 .mast.menu-open .enquire {
   background: var(--ivory, #f2e9dd);
   border-color: var(--ivory, #f2e9dd);
   color: var(--ink, #251e24);
 }
-
 .mast.menu-open .enquire:is(:hover, :focus-visible) {
   background: var(--bronze, #e2b594);
   border-color: var(--bronze, #e2b594);
-  color: var(--ink, #251e24);
 }
 
-/* Clear, high-contrast focus visibility inside masthead and overlay */
-.mast :focus-visible {
-  outline: 2px solid var(--logo-brass, #c29a62);
-  outline-offset: 3px;
-}
+.mast :focus-visible { outline: 2px solid var(--logo-brass, #c29a62); outline-offset: 3px; }
 
 /* ==========================================================================
-   Progressive Enhancement Fallback (when JS fails or scripting is disabled)
-   Sticky in-flow header keeps all 6 links readable, clickable, and compact
-   without ever covering the page opening or h1.
+   Progressive Enhancement Fallback (no-JS)
    ========================================================================== */
 header.mast:not(.menu-ready),
 .studio-page header.mast:not(.menu-ready) {
@@ -319,32 +232,23 @@ header.mast:not(.menu-ready),
   inset-inline: auto;
   pointer-events: auto;
 }
-
 .mast:not(.menu-ready) .main-nav {
   display: block;
   position: relative;
   inset: auto;
-  padding: 4px var(--mast-gut) 6px;
+  padding: 6px var(--mast-gut) 8px;
   background: rgba(237, 232, 222, 0.96);
   border-bottom: 1px solid var(--mast-border);
   pointer-events: auto;
 }
-
-.mast:not(.menu-ready) .nav-stage {
-  display: block;
-  max-width: none;
-  min-height: 0;
-  margin: 0;
-  padding: 0;
-}
-
-.mast:not(.menu-ready) .nav-atmosphere,
-.mast:not(.menu-ready) .menu-aside,
-.mast:not(.menu-ready) .nav-index,
-.mast:not(.menu-ready) .nav-meta {
-  display: none;
-}
-
+.mast:not(.menu-ready) .nav-film,
+.mast:not(.menu-ready) .nav-canvas,
+.mast:not(.menu-ready) .menu-needle,
+.mast:not(.menu-ready) .menu-info,
+.mast:not(.menu-ready) .menu-optics-window { display: none; }
+.mast:not(.menu-ready) .nav-sheet,
+.mast:not(.menu-ready) .nav-stage,
+.mast:not(.menu-ready) .menu-list-wrap { display: block; padding: 0; margin: 0; background: none; border: 0; box-shadow: none; }
 .mast:not(.menu-ready) .menu-destinations {
   display: flex;
   flex-wrap: wrap;
@@ -354,13 +258,7 @@ header.mast:not(.menu-ready),
   padding: 0;
   list-style: none;
 }
-
-.mast:not(.menu-ready) .menu-destinations li {
-  opacity: 1;
-  transform: none;
-  min-width: 0;
-}
-
+.mast:not(.menu-ready) .menu-destinations li { opacity: 1; transform: none; }
 .mast:not(.menu-ready) .menu-destinations a {
   display: inline-flex;
   align-items: center;
@@ -368,154 +266,131 @@ header.mast:not(.menu-ready),
   padding: 4px 2px;
   font-family: Barlow, Arial, sans-serif;
   font-size: 14px;
-  line-height: 1.2;
   color: var(--ink, #251e24);
-  background-image: none;
 }
-
-.mast:not(.menu-ready) .menu-destinations a:is(:hover, :focus-visible) {
-  color: #6b4939;
-  text-decoration: underline;
-  text-underline-offset: 0.22em;
-}
-
-.mast:not(.menu-ready) .nav-title {
-  font-family: Barlow, Arial, sans-serif;
-  font-size: inherit;
-  font-weight: 500;
-  line-height: inherit;
-  letter-spacing: 0.01em;
-}
-
-.mast:not(.menu-ready) .menu-destinations a::before,
-.mast:not(.menu-ready) .menu-destinations a::after {
-  content: none;
-}
+.mast:not(.menu-ready) .nav-title { font-family: Barlow, Arial, sans-serif; font-size: inherit; font-weight: 500; }
 
 /* ==========================================================================
-   Enhanced Spatial Navigation Overlay (.mast.menu-ready .main-nav)
-   Layered plum/brass/ivory chamber with spatial depth & moving light edge.
+   ARCHITECTURAL DROPDOWN MENU — Smoked-Glass Optics Film & Deliberate Reveal
+   Two unmistakable beats:
+     Open:  1) Wide smoked-glass panel glides steadily down (0..860ms)
+            2) Masked Baskerville typography rises cleanly from under the floor
+               one by one (380ms..1.6s), followed by contact & destination note
+     Close: 1) Words sink cleanly back below their floor masks (0..300ms)
+            2) Panel lifts smoothly back up into the header (200..740ms)
    ========================================================================== */
 .mast.menu-ready .main-nav {
-  --nav-px: 66%;
-  --nav-py: 34%;
   position: fixed;
   inset: 0;
   z-index: 2;
-  display: grid;
-  align-items: stretch;
-  padding: 0;
-  background: linear-gradient(155deg, #21181f 0%, #281d25 52%, #31232c 100%);
-  color: var(--ivory, #f2e9dd);
+  display: block;
+  padding: 78px var(--menu-frame) clamp(44px, 9svh, 96px);
+  background: rgba(16, 10, 14, 0.56);
   overflow-y: auto;
-  overflow-x: hidden;
   overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  clip-path: inset(0 0 100% 0);
   transition:
-    clip-path 0.42s cubic-bezier(0.22, 0.82, 0.24, 1),
-    opacity 0.28s ease,
-    visibility 0s linear 0.42s;
+    opacity 0.42s ease 0.24s,
+    visibility 0s linear 0.78s;
 }
 
 .mast.menu-ready.menu-open .main-nav {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  clip-path: inset(0 0 0 0);
   transition:
-    clip-path 0.46s cubic-bezier(0.22, 0.82, 0.24, 1),
-    opacity 0.28s ease,
+    opacity 0.44s ease 0s,
     visibility 0s linear 0s;
 }
 
-/* Layered optical atmosphere — strictly warm plum, brass, bronze, and ivory */
-.nav-atmosphere {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
+/* Substantial wide architectural dropdown sheet anchored cleanly beneath the top bar */
+.mast.menu-ready .nav-sheet {
+  position: relative;
+  width: 100%;
+  min-height: min(74svh, 660px);
+  display: grid;
+  align-items: stretch;
+  border-radius: 0 0 12px 12px;
   overflow: hidden;
+  isolation: isolate;
+  background: #1b1318;
+  border: 1px solid rgba(226, 181, 148, 0.18);
+  border-top: 0;
+  box-shadow: 0 42px 86px -24px rgba(6, 3, 7, 0.84);
+  color: var(--ivory, #f2e9dd);
+  transform-origin: 50% 0%;
+  /* Closing: waits 200ms while words sink below floor, then lifts cleanly up */
+  clip-path: inset(0 0 100% 0 round 0 0 12px 12px);
+  transform: translate3d(0, -24px, 0);
+  transition:
+    clip-path 0.54s cubic-bezier(0.45, 0, 0.3, 1) 0.2s,
+    transform 0.54s cubic-bezier(0.45, 0, 0.3, 1) 0.2s;
+}
+
+/* Opening: panel descends deliberately and smoothly FIRST */
+.mast.menu-ready.menu-open .nav-sheet {
+  clip-path: inset(0 0 0% 0 round 0 0 12px 12px);
+  transform: translate3d(0, 0, 0);
+  transition:
+    clip-path 0.86s cubic-bezier(0.22, 1, 0.36, 1) 0s,
+    transform 0.86s cubic-bezier(0.22, 1, 0.36, 1) 0s;
+}
+
+/* Interactive Obsidian-Plum Topographic Silk & Molten Brass Menu Canvas */
+.mast.menu-ready .nav-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
   z-index: 0;
 }
 
-.nav-plane {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(2px);
-}
-
-.nav-plane--a {
-  width: min(76vw, 960px);
-  height: min(76vw, 960px);
-  right: -18%;
-  top: -16%;
-  background: radial-gradient(
-    ellipse at 45% 45%,
-    rgba(194, 154, 98, 0.16) 0%,
-    rgba(226, 181, 148, 0.08) 42%,
-    transparent 72%
-  );
-  border: 1px solid rgba(226, 181, 148, 0.09);
-  transform: translate3d(0, 0, 0);
-  animation: nav-plane-drift 18s ease-in-out infinite alternate;
-}
-
-.nav-plane--b {
-  width: min(64vw, 820px);
-  height: min(64vw, 820px);
-  left: -14%;
-  bottom: -24%;
-  background: radial-gradient(
-    ellipse at 55% 45%,
-    rgba(242, 233, 221, 0.08) 0%,
-    rgba(194, 154, 98, 0.06) 44%,
-    transparent 74%
-  );
-  border: 1px solid rgba(242, 233, 221, 0.06);
-  animation: nav-plane-drift-b 22s ease-in-out infinite alternate;
-}
-
-.nav-glow {
+/* Calibrated left-side readability scrim over the live Menu Canvas */
+.mast.menu-ready .nav-scrim {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(
-      ellipse 44% 52% at var(--nav-px, 66%) var(--nav-py, 34%),
-      rgba(226, 181, 148, 0.13) 0%,
-      rgba(194, 154, 98, 0.05) 45%,
-      transparent 74%
-    ),
-    linear-gradient(125deg, rgba(242, 233, 221, 0.03) 0%, transparent 48%, rgba(194, 154, 98, 0.04) 100%);
-  transition: opacity 0.4s ease;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    96deg,
+    rgba(19, 13, 18, 0.72) 0%,
+    rgba(19, 13, 18, 0.42) 44%,
+    transparent 74%
+  );
 }
 
-@keyframes nav-plane-drift {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  100% { transform: translate3d(-3.5%, 4%, 0) scale(1.05); }
-}
-
-@keyframes nav-plane-drift-b {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  100% { transform: translate3d(4%, -3.5%, 0) scale(1.06); }
-}
-
-/* Spacious editorial grid inside the enhanced overlay */
+/* Three-zone architectural stage: Monumental Destinations | Editorial Contact | Open Optics Window */
 .mast.menu-ready .nav-stage {
   position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 1480px;
-  margin: 0 auto;
-  min-height: 100%;
+  z-index: 2;
   display: grid;
-  grid-template-columns: minmax(0, 1.38fr) minmax(250px, 0.72fr);
-  align-content: center;
-  align-items: start;
-  gap: clamp(32px, 5vw, 96px);
-  padding: clamp(92px, 12vh, 132px) var(--mast-gut) clamp(36px, 6vh, 72px);
+  grid-template-columns: minmax(0, 1.05fr) minmax(240px, 0.68fr) minmax(200px, 0.82fr);
+  align-items: center;
+  gap: clamp(28px, 4vw, 68px);
+  padding: clamp(32px, 5vh, 60px) clamp(24px, 3.8vw, 54px);
+}
+
+/* Left Column: Giant editorial destinations with single quiet brass needle (ZERO grey/white box!) */
+.mast.menu-ready .menu-list-wrap {
+  position: relative;
+  padding-left: 22px;
+}
+
+.mast.menu-ready .menu-needle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--logo-brass, #c29a62);
+  box-shadow: 0 0 16px rgba(226, 181, 148, 0.85);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
 }
 
 .mast.menu-ready .menu-destinations {
@@ -523,782 +398,425 @@ header.mast:not(.menu-ready),
   padding: 0;
   list-style: none;
   display: grid;
-  gap: clamp(6px, 0.9vh, 12px);
-  perspective: 1100px;
+  gap: clamp(2px, 0.6vh, 8px);
 }
 
 .mast.menu-ready .menu-destinations li {
   min-width: 0;
-  opacity: 0;
-  transform: translate3d(0, 14px, 0);
-  transition:
-    opacity 0.36s ease,
-    transform 0.46s var(--ease, cubic-bezier(0.2, 0.72, 0.21, 1));
 }
 
-.mast.menu-ready.menu-open .menu-destinations li {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-}
-
-.mast.menu-open .menu-destinations li:nth-child(1) { transition-delay: 0.05s; }
-.mast.menu-open .menu-destinations li:nth-child(2) { transition-delay: 0.08s; }
-.mast.menu-open .menu-destinations li:nth-child(3) { transition-delay: 0.11s; }
-.mast.menu-open .menu-destinations li:nth-child(4) { transition-delay: 0.14s; }
-.mast.menu-open .menu-destinations li:nth-child(5) { transition-delay: 0.17s; }
-.mast.menu-open .menu-destinations li:nth-child(6) { transition-delay: 0.20s; }
-
-/* Destination rows — clear hierarchy, depth on active/hover, softly moving light edge */
 .mast.menu-ready .menu-destinations a {
   position: relative;
-  display: grid;
-  grid-template-columns: 2.4rem minmax(0, 1fr) auto;
-  align-items: baseline;
-  gap: 8px 18px;
-  width: 100%;
-  min-height: 56px;
-  padding: clamp(12px, 1.5vh, 18px) clamp(14px, 2vw, 24px);
-  border: 1px solid rgba(242, 233, 221, 0.08);
-  background: rgba(242, 233, 221, 0.02);
-  color: rgba(242, 233, 221, 0.84);
-  overflow: hidden;
-  isolation: isolate;
-  background-image: none;
-  transition:
-    transform 0.38s var(--ease, cubic-bezier(0.2, 0.72, 0.21, 1)),
-    background-color 0.32s ease,
-    border-color 0.32s ease,
-    box-shadow 0.38s ease,
-    color 0.28s ease;
+  display: inline-flex;
+  align-items: center;
+  padding: clamp(4px, 0.6vh, 8px) 8px clamp(4px, 0.6vh, 8px) 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: rgba(242, 233, 221, 0.9);
+  transition: color 0.28s ease;
 }
+.mast.menu-ready .menu-destinations a::before,
+.mast.menu-ready .menu-destinations a::after { content: none; }
 
-/* Override legacy `.main-nav a::before` and `.main-nav a::after` from style.css/navigation.css */
-.mast.menu-ready .menu-destinations a::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  width: auto;
-  height: auto;
-  left: 0;
-  bottom: 0;
-  z-index: -1;
-  background: linear-gradient(
-    112deg,
-    rgba(242, 233, 221, 0.1) 0%,
-    rgba(194, 154, 98, 0.1) 46%,
-    rgba(40, 29, 37, 0.2) 100%
-  );
-  opacity: 0;
-  transform: none;
-  transition: opacity 0.35s ease;
-}
-
-/* Softly moving light edge along the top/leading rim of active and focused destinations */
-.mast.menu-ready .menu-destinations a::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -40%;
-  right: auto;
-  bottom: auto;
-  width: 56%;
-  height: 1.5px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(194, 154, 98, 0.7) 26%,
-    rgba(242, 233, 221, 0.96) 52%,
-    rgba(226, 181, 148, 0.75) 78%,
-    transparent 100%
-  );
-  opacity: 0;
-  transform: none;
-  transform-origin: left;
-  transition: opacity 0.35s ease;
-  pointer-events: none;
-}
-
-.mast.menu-ready .menu-destinations a:is(:hover, :focus-visible) {
-  color: var(--ivory, #f2e9dd);
-  border-color: rgba(226, 181, 148, 0.36);
-  background-color: rgba(242, 233, 221, 0.055);
-  box-shadow: 0 18px 40px -26px rgba(10, 6, 9, 0.78), inset 0 1px 0 rgba(242, 233, 221, 0.14);
-  transform: translate3d(6px, 0, 0);
-}
-
-.mast.menu-ready .menu-destinations a:is(:hover, :focus-visible)::before {
-  opacity: 0.75;
-}
-
-.mast.menu-ready .menu-destinations a:is(:hover, :focus-visible)::after {
-  opacity: 0.9;
-  animation: nav-edge-glide 4.4s ease-in-out infinite;
-}
-
-/* Active destination — elevated spatial depth + persistent softly moving light edge */
-.mast.menu-ready .menu-destinations a[aria-current] {
-  color: var(--ivory, #f2e9dd);
-  border-color: rgba(194, 154, 98, 0.56);
-  background-color: rgba(242, 233, 221, 0.09);
-  box-shadow:
-    0 24px 52px -24px rgba(10, 6, 9, 0.85),
-    inset 3px 0 0 var(--logo-brass, #c29a62),
-    inset 0 1px 0 rgba(242, 233, 221, 0.22);
-  transform: translate3d(10px, 0, 0);
-}
-
-.mast.menu-ready .menu-destinations a[aria-current]::before {
-  opacity: 1;
-}
-
-.mast.menu-ready .menu-destinations a[aria-current]::after {
-  opacity: 1;
-  animation: nav-edge-glide 5.2s ease-in-out infinite;
-}
-
-@keyframes nav-edge-glide {
-  0% { transform: translate3d(0%, 0, 0); }
-  50% { transform: translate3d(165%, 0, 0); }
-  100% { transform: translate3d(0%, 0, 0); }
-}
-
-.mast.menu-ready .nav-index {
-  font-family: Jost, Barlow, sans-serif;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  color: var(--logo-brass, #c29a62);
+/* Masked floor container — lets typography rise visibly out from under the floor AFTER panel lowers */
+.mast.menu-ready .nav-mask {
+  display: inline-block;
+  overflow: clip;
+  padding-block: 0.14em;
+  margin-block: -0.14em;
 }
 
 .mast.menu-ready .nav-title {
+  display: inline-flex;
   font-family: var(--serif, Baskerville, "Baskerville Old Face", Georgia, serif);
-  font-size: clamp(28px, 3.8vw, 56px);
+  font-size: clamp(36px, 4.3vw, 66px);
   font-weight: 400;
-  line-height: 1.04;
-  letter-spacing: -0.03em;
-  min-width: 0;
-  overflow-wrap: break-word;
+  line-height: 1.12;
+  letter-spacing: -0.032em;
+  color: inherit;
+  /* Parked cleanly below floor mask on close (sinks FIRST in 0..300ms) */
+  opacity: 0;
+  transform: translate3d(0, 128%, 0);
+  transition:
+    transform 0.3s cubic-bezier(0.55, 0.06, 0.68, 0.19) 0s,
+    opacity 0.22s ease 0s,
+    color 0.28s ease;
 }
 
-.mast.menu-ready .nav-meta {
-  font-family: Barlow, Arial, sans-serif;
-  font-size: 13px;
-  letter-spacing: 0.03em;
-  color: rgba(214, 195, 176, 0.76);
-  white-space: nowrap;
+/* Rising deliberately out of the floor one by one AFTER the panel falls open */
+.mast.menu-ready.menu-open .nav-title {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform 0.84s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.52s ease,
+    color 0.28s ease;
 }
+.mast.menu-open .menu-destinations li:nth-child(1) .nav-title { transition-delay: 0.38s; }
+.mast.menu-open .menu-destinations li:nth-child(2) .nav-title { transition-delay: 0.46s; }
+.mast.menu-open .menu-destinations li:nth-child(3) .nav-title { transition-delay: 0.54s; }
+.mast.menu-open .menu-destinations li:nth-child(4) .nav-title { transition-delay: 0.62s; }
+.mast.menu-open .menu-destinations li:nth-child(5) .nav-title { transition-delay: 0.70s; }
+.mast.menu-open .menu-destinations li:nth-child(6) .nav-title { transition-delay: 0.78s; }
 
-.mast.menu-ready .menu-destinations a[aria-current] .nav-meta {
+.mast.menu-ready .menu-destinations a[aria-current] {
+  color: var(--bronze, #e2b594);
+}
+.mast.menu-ready .menu-destinations a:is(:hover, :focus-visible) {
   color: var(--bronze, #e2b594);
 }
 
-.mast.menu-ready .menu-destinations a[aria-current="page"] .nav-meta::after {
-  content: " · Current";
-  color: var(--logo-brass, #c29a62);
+/* Per-character kinetic wave roll on hover — crisp, fluid, ZERO stray 'p' descenders */
+.wave-turn {
+  display: inline-flex;
+  align-items: baseline;
 }
-
-.mast.menu-ready .menu-destinations a[aria-current="location"] .nav-meta::after {
-  content: " · Active";
-  color: var(--logo-brass, #c29a62);
+.wave-slot {
+  position: relative;
+  display: inline-block;
+  overflow: clip;
+  padding-block: 0.16em;
+  margin-block: -0.16em;
+  line-height: 1.14;
 }
-
-/* Secondary studio & preference column */
-.menu-aside {
-  display: grid;
-  gap: clamp(22px, 3.2vh, 36px);
-  padding: clamp(20px, 2.6vw, 32px);
-  border: 1px solid rgba(242, 233, 221, 0.12);
-  background: linear-gradient(160deg, rgba(242, 233, 221, 0.06), rgba(40, 29, 37, 0.42));
-  box-shadow: 0 24px 56px -34px rgba(10, 6, 9, 0.72), inset 0 1px 0 rgba(242, 233, 221, 0.1);
-  opacity: 0;
-  transform: translate3d(0, 16px, 0);
+.wave-cur,
+.wave-echo {
+  display: block;
+  will-change: transform, opacity;
   transition:
-    opacity 0.42s ease 0.14s,
-    transform 0.5s var(--ease, cubic-bezier(0.2, 0.72, 0.21, 1)) 0.14s;
+    transform 0.46s cubic-bezier(0.19, 0.78, 0.22, 1) calc(var(--ci, 0) * 20ms),
+    opacity 0.26s ease calc(var(--ci, 0) * 20ms);
+}
+.wave-cur {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+.wave-echo {
+  position: absolute;
+  inset: 0.16em 0 auto;
+  transform: translate3d(0, 140%, 0);
+  opacity: 0;
+  color: var(--bronze, #e2b594);
+}
+a:is(:hover, :focus-visible) .wave-cur {
+  transform: translate3d(0, -140%, 0);
+  opacity: 0;
+}
+a:is(:hover, :focus-visible) .wave-echo {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
 }
 
-.mast.menu-open .menu-aside {
+/* Middle Column: Open editorial contact & studio posture (zero boxes!) */
+.mast.menu-ready .menu-info {
+  display: grid;
+  align-content: center;
+  gap: clamp(22px, 3vh, 34px);
+  padding-left: clamp(14px, 2vw, 28px);
+  border-left: 1px solid rgba(242, 233, 221, 0.12);
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition: opacity 0.24s ease 0s, transform 0.26s ease 0s;
+}
+.mast.menu-ready.menu-open .menu-info {
   opacity: 1;
   transform: translate3d(0, 0, 0);
+  transition: opacity 0.68s ease 0.64s, transform 0.82s cubic-bezier(0.16, 1, 0.3, 1) 0.64s;
 }
 
+.menu-info-block { display: grid; gap: 6px; justify-items: start; }
 .menu-eyebrow {
-  margin: 0 0 8px;
+  margin: 0 0 4px;
   font-family: Jost, Barlow, sans-serif;
   font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--logo-brass, #c29a62);
 }
-
+.mast.menu-ready .menu-info-link {
+  font-size: 15px;
+  line-height: 1.45;
+  color: rgba(242, 233, 221, 0.86);
+  transition: color 0.24s ease, transform 0.28s ease;
+}
+.mast.menu-ready .menu-info-link:is(:hover, :focus-visible) {
+  color: var(--bronze, #e2b594);
+  transform: translateX(4px);
+}
 .menu-tagline {
   margin: 0;
-  font-size: clamp(16px, 1.35vw, 19px);
-  line-height: 1.5;
-  color: rgba(242, 233, 221, 0.88);
-  max-width: 30ch;
+  font-size: 14.5px;
+  line-height: 1.56;
+  color: rgba(242, 233, 221, 0.68);
+  max-width: 28ch;
 }
 
-.menu-contact {
-  display: grid;
-  gap: 8px;
-  justify-items: start;
-}
-
-.mast.menu-ready .menu-email,
-.mast.menu-ready .menu-cta {
+.menu-media-play {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 44px;
-  color: var(--ivory, #f2e9dd);
-  background-image: none;
-  overflow-wrap: anywhere;
-}
-
-.mast.menu-ready .menu-email {
-  font-size: clamp(16px, 1.35vw, 19px);
-  border-bottom: 1px solid rgba(226, 181, 148, 0.35);
-  transition: border-color 0.28s ease, color 0.28s ease;
-}
-
-.mast.menu-ready .menu-email:is(:hover, :focus-visible) {
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(226, 181, 148, 0.42);
   color: var(--bronze, #e2b594);
-  border-color: var(--logo-brass, #c29a62);
+  font-size: 13px;
+  transition: background-color 0.24s ease, color 0.24s ease;
 }
-
-.mast.menu-ready .menu-cta {
-  margin-top: 4px;
-  padding: 0 16px;
-  border: 1px solid rgba(226, 181, 148, 0.4);
-  background: rgba(242, 233, 221, 0.08);
-  font-size: 14px;
-  font-weight: 500;
-  transition: background-color 0.28s ease, border-color 0.28s ease, color 0.28s ease;
-}
-
-.mast.menu-ready .menu-cta:is(:hover, :focus-visible) {
+.menu-media-play:is(:hover, :focus-visible) {
   background: var(--ivory, #f2e9dd);
-  border-color: var(--ivory, #f2e9dd);
   color: var(--ink, #251e24);
 }
 
-.menu-pref-controls {
-  display: grid;
-  gap: 10px;
-}
-
-.menu-pref-btn {
+/* Right Zone: Open smoked-glass optics window + subtle live route caption */
+.mast.menu-ready .menu-optics-window {
+  height: 100%;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  width: 100%;
-  min-height: 46px;
-  padding: 10px 14px;
-  border: 1px solid rgba(242, 233, 221, 0.2);
-  background: rgba(242, 233, 221, 0.06);
-  color: var(--ivory, #f2e9dd);
-  font-size: 14px;
-  text-align: left;
-  transition: background-color 0.28s ease, border-color 0.28s ease, color 0.28s ease;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  text-align: right;
+  padding-bottom: 8px;
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition: opacity 0.22s ease 0s, transform 0.24s ease 0s;
+}
+.mast.menu-ready.menu-open .menu-optics-window {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 0.68s ease 0.82s, transform 0.82s cubic-bezier(0.16, 1, 0.3, 1) 0.82s;
 }
 
-.menu-pref-btn:is(:hover, :focus-visible) {
-  border-color: var(--logo-brass, #c29a62);
-  background: rgba(242, 233, 221, 0.13);
+.menu-dest-readout {
+  display: grid;
+  gap: 5px;
+  padding: 12px 16px;
+  border-right: 2px solid var(--logo-brass, #c29a62);
+  background: linear-gradient(270deg, rgba(22, 15, 20, 0.62), rgba(22, 15, 20, 0.14));
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: opacity 0.2s ease, transform 0.24s ease;
 }
-
-.menu-pref-btn[aria-pressed="true"] {
-  border-color: var(--logo-brass, #c29a62);
-  background: rgba(194, 154, 98, 0.18);
+.menu-dest-readout.is-swapping {
+  opacity: 0;
+  transform: translate3d(0, 6px, 0);
 }
-
-.menu-pref-btn--media.is-emphasized {
-  border-color: var(--bronze, #e2b594);
-  background: rgba(226, 181, 148, 0.18);
-}
-
-.pref-label {
-  min-width: 0;
-  overflow-wrap: break-word;
-}
-
-.pref-state {
-  flex: 0 0 auto;
-  padding: 3px 8px;
-  border: 1px solid rgba(226, 181, 148, 0.32);
+.menu-dest-readout__kicker {
   font-family: Jost, Barlow, sans-serif;
   font-size: 11px;
-  letter-spacing: 0.1em;
+  font-weight: 500;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--bronze, #e2b594);
 }
-
-/* ==========================================================================
-   Responsive Tuning — Tablet, Mobile (390x844), and Narrow Mobile (320x740)
-   ========================================================================== */
-@media (max-width: 920px) {
-  .mast.menu-ready .nav-stage {
-    grid-template-columns: minmax(0, 1fr);
-    align-content: start;
-    gap: 24px;
-  }
-
-  .mast.menu-ready .menu-destinations a[aria-current],
-  .mast.menu-ready .menu-destinations a:is(:hover, :focus-visible) {
-    transform: none;
-  }
-}
-
-@media (max-width: 640px) {
-  header.mast,
-  .studio-page header.mast {
-    --mast-gut: 16px;
-  }
-
-  .mast .mast-bar {
-    min-height: 62px;
-    padding: 8px var(--mast-gut);
-    gap: 8px;
-  }
-
-  .mast.docked:not(.menu-open) .mast-bar {
-    margin: 8px 10px 0;
-    min-height: 54px;
-    padding: 6px 12px;
-  }
-
-  .mast.menu-open .mast-bar {
-    min-height: 62px;
-    padding: 8px var(--mast-gut);
-  }
-
-  .mast .signature {
-    font-size: 18px;
-    letter-spacing: 0.09em;
-  }
-
-  .mast .mast-actions {
-    gap: 7px;
-  }
-
-  .mast .menu-toggle,
-  .mast.menu-ready .menu-toggle {
-    min-height: 44px;
-    padding: 0 12px;
-    gap: 8px;
-    font-size: 13px;
-  }
-
-  .mast .enquire {
-    min-height: 44px;
-    padding: 0 12px;
-    font-size: 13px;
-  }
-
-  .mast.menu-ready .nav-stage {
-    padding: 82px var(--mast-gut) 32px;
-    gap: 20px;
-  }
-
-  .mast.menu-ready .menu-destinations a {
-    grid-template-columns: 1.8rem minmax(0, 1fr);
-    gap: 2px 10px;
-    min-height: 52px;
-    padding: 11px 14px;
-  }
-
-  .mast.menu-ready .nav-title {
-    font-size: clamp(24px, 7.2vw, 34px);
-  }
-
-  .mast.menu-ready .nav-meta {
-    grid-column: 2;
-    font-size: 12px;
-    white-space: normal;
-  }
-
-  .mast.menu-ready .menu-aside {
-    padding: 18px 16px;
-    gap: 18px;
-  }
-}
-
-/* Narrow mobile 320px fit guarantee — zero horizontal overflow, full 44px touch height */
-@media (max-width: 375px) {
-  header.mast,
-  .studio-page header.mast {
-    --mast-gut: 10px;
-  }
-
-  .mast .mast-bar {
-    gap: 6px;
-    padding: 6px 10px;
-  }
-
-  .mast.docked:not(.menu-open) .mast-bar {
-    margin: 6px 8px 0;
-    padding: 5px 10px;
-  }
-
-  .mast.menu-open .mast-bar {
-    padding: 6px 10px;
-  }
-
-  .mast .signature {
-    font-size: 15px;
-    letter-spacing: 0.08em;
-  }
-
-  .mast .mast-actions {
-    gap: 5px;
-  }
-
-  .mast .menu-toggle,
-  .mast.menu-ready .menu-toggle {
-    padding: 0 9px;
-    gap: 6px;
-    font-size: 12px;
-  }
-
-  .mast .menu-glyph {
-    width: 12px;
-  }
-
-  .mast .enquire {
-    padding: 0 9px;
-    font-size: 12px;
-    letter-spacing: 0;
-  }
-
-  .mast.menu-ready .nav-stage {
-    padding: 74px 12px 28px;
-  }
-
-  .mast.menu-ready .menu-destinations a {
-    padding: 10px 12px;
-  }
-
-  .mast.menu-ready .nav-title {
-    font-size: 24px;
-  }
-
-  .menu-pref-btn {
-    padding: 10px 12px;
-    font-size: 13px;
-  }
+.menu-dest-readout__text {
+  font-family: var(--serif, Baskerville, Georgia, serif);
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--ivory, #f2e9dd);
 }
 
 /* ==========================================================================
-   Motion Suppression — Honors both OS prefers-reduced-motion AND site-wide
-   `data-motion="paused"` contract cleanly.
+   CLEAN WHOLE-LABEL ROLL (.action-turn) FOR BUTTONS & CTAs
    ========================================================================== */
-@media (prefers-reduced-motion: reduce) {
-  @view-transition { navigation: none; }
-  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
-  [data-studio-curtain] .studio-curtain { display: none; }
-
-  .mast .mast-bar,
-  .mast.menu-ready .main-nav,
-  .menu-destinations li,
-  .menu-aside,
-  .mast.menu-ready .menu-destinations a,
-  .mast .menu-glyph::before,
-  .mast .menu-glyph::after {
-    transition: none !important;
-  }
-
-  .nav-plane--a,
-  .nav-plane--b,
-  .mast.menu-ready .menu-destinations a::after {
-    animation: none !important;
-  }
-
-  .mast.menu-ready .menu-destinations a[aria-current]::after {
-    left: 0;
-    width: 100%;
-    opacity: 0.85;
-  }
+.action-turn {
+  position: relative;
+  display: inline-block;
+  overflow: clip;
+  vertical-align: middle;
+  padding-block: 0.16em;
+  margin-block: -0.16em;
+  line-height: 1.16;
 }
-
-:root[data-motion="paused"][data-studio-curtain] .studio-curtain {
-  display: none;
+.action-current,
+.action-echo {
+  display: block;
+  will-change: transform, opacity;
+  transition: transform 0.48s cubic-bezier(0.19, 0.78, 0.22, 1), opacity 0.28s ease;
 }
-
-:root[data-motion="paused"] .mast .mast-bar,
-:root[data-motion="paused"] .mast.menu-ready .main-nav,
-:root[data-motion="paused"] .menu-destinations li,
-:root[data-motion="paused"] .menu-aside,
-:root[data-motion="paused"] .mast.menu-ready .menu-destinations a {
-  transition: none !important;
-}
-
-:root[data-motion="paused"] .nav-plane--a,
-:root[data-motion="paused"] .nav-plane--b,
-:root[data-motion="paused"] .mast.menu-ready .menu-destinations a::after {
-  animation: none !important;
-}
-
-:root[data-motion="paused"] .mast.menu-ready .menu-destinations a[aria-current]::after {
-  left: 0;
-  width: 100%;
-  opacity: 0.85;
-}
+.action-current { transform: translate3d(0, 0, 0); opacity: 1; }
+.action-echo { position: absolute; inset: 0.16em 0 auto; transform: translate3d(0, 145%, 0); opacity: 0; color: var(--bronze, #e2b594); }
+a:is(:hover, :focus-visible) .action-current { transform: translate3d(0, -145%, 0); opacity: 0; }
+a:is(:hover, :focus-visible) .action-echo { transform: translate3d(0, 0, 0); opacity: 1; }
+.mast .enquire .action-echo { color: inherit; }
 
 /* ==========================================================================
-   T03 — Study A Optical Opening Route Transitions
-   Replaces the rejected plum-and-bronze curtain with:
-     - `aperture`: curved warm light opening from clicked item into route tone
-     - `project`: selected project frame expanding into destination case tone
-     - `handoff`: aligned case-to-case progression for T10 continuous scroll
+   BEVAMPED WORDLESS DIAGONAL APERTURE SHUTTER — ROUTE TRANSITION
+   Matches the exact 0% 62% -> 100% 36% diagonal angle of the Home opening:
+   two obsidian-plum blades glide shut onto the diagonal seam (360ms), hold
+   cleanly across load, then part smoothly open to reveal the destination.
    ========================================================================== */
-.studio-curtain {
+.studio-veil {
   position: fixed;
-  z-index: 1000;
   inset: 0;
-  visibility: hidden;
+  z-index: 9999;
   pointer-events: none;
   overflow: hidden;
-  isolation: isolate;
 }
 
-.studio-curtain > span {
+.studio-veil__blade {
   position: absolute;
-  inset: -1px;
-  display: block;
-  will-change: clip-path, opacity, transform;
-}
-
-.studio-curtain > span:first-child {
-  z-index: 1;
-  background: var(--route-ground, #ede8de);
-}
-
-.studio-curtain > span:last-child {
-  z-index: 3;
+  inset: 0;
   background:
-    radial-gradient(
-      ellipse 64% 58% at var(--route-ox, 50%) var(--route-oy, 22%),
-      transparent 22%,
-      var(--route-veil, rgba(194, 154, 98, 0.36)) 58%,
-      rgba(194, 154, 98, 0.24) 74%,
-      rgba(242, 233, 221, 0.32) 86%,
-      transparent 100%
-    );
+    radial-gradient(ellipse 64% 58% at 62% 48%, rgba(194, 154, 98, 0.12), transparent 72%),
+    #140d13;
+  will-change: clip-path;
+}
+
+.studio-veil__blade--top {
+  clip-path: polygon(0 0, 100% 0, 100% 0%, 0 0%);
+}
+
+.studio-veil__blade--bottom {
+  clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
+}
+
+.studio-veil__seam {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(194, 154, 98, 0.25), rgba(242, 233, 221, 0.9) 50%, rgba(194, 154, 98, 0.25));
+  clip-path: polygon(0 61.9%, 100% 35.9%, 100% 36.15%, 0 62.15%);
   opacity: 0;
 }
 
-.studio-curtain__frame {
-  position: fixed;
-  z-index: 2;
-  overflow: hidden;
-  background: var(--route-ground, #251e24);
-  box-shadow:
-    0 28px 72px -24px rgba(10, 6, 9, 0.72),
-    0 0 0 1px rgba(194, 154, 98, 0.45);
-  transform-origin: center center;
-  will-change: transform, opacity;
+html[data-veil="depart"] .studio-veil__blade--top {
+  animation: bevamped-aperture-close-top 140ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
 }
 
-.studio-curtain__frame img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+html[data-veil="depart"] .studio-veil__blade--bottom {
+  animation: bevamped-aperture-close-bottom 140ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
 }
 
-[data-studio-curtain] .studio-curtain {
-  visibility: visible;
+html[data-veil="depart"] .studio-veil__seam {
+  animation: bevamped-aperture-seam 140ms ease-out forwards;
 }
 
-/* Mode 1: Text / Menu / CTA Curved Optical Opening (~820 ms combined) */
-[data-studio-curtain="departure"][data-transition-kind="aperture"] .studio-curtain > span:first-child {
-  animation: optical-depart 0.38s cubic-bezier(0.22, 0.82, 0.24, 1) both;
+@keyframes bevamped-aperture-close-top {
+  0% { clip-path: polygon(0 0, 100% 0, 100% 0%, 0 0%); }
+  100% { clip-path: polygon(0 0, 100% 0, 100% 36.3%, 0 62.3%); }
 }
 
-[data-studio-curtain="departure"][data-transition-kind="aperture"] .studio-curtain > span:last-child {
-  animation: optical-veil-depart 0.38s cubic-bezier(0.22, 0.82, 0.24, 1) both;
+@keyframes bevamped-aperture-close-bottom {
+  0% { clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%); }
+  100% { clip-path: polygon(0 61.7%, 100% 35.7%, 100% 100%, 0 100%); }
 }
 
-[data-studio-curtain="arrival"][data-transition-kind="aperture"] .studio-curtain > span:first-child {
-  animation: optical-arrive 0.44s cubic-bezier(0.19, 0.78, 0.22, 1) both;
+@keyframes bevamped-aperture-seam {
+  0%, 72% { opacity: 0; }
+  90% { opacity: 0.78; }
+  100% { opacity: 0.22; }
 }
 
-[data-studio-curtain="arrival"][data-transition-kind="aperture"] .studio-curtain > span:last-child {
-  animation: optical-veil-arrive 0.44s ease-out both;
-}
-
-/* Mode 2: Project Frame Expansion (~830 ms combined) */
-[data-studio-curtain="departure"][data-transition-kind="project"] .studio-curtain > span:first-child {
-  animation: project-ground-depart 0.41s cubic-bezier(0.22, 0.82, 0.24, 1) both;
-}
-
-[data-studio-curtain="departure"][data-transition-kind="project"] .studio-curtain > span:last-child {
-  animation: optical-veil-depart 0.41s ease-out both;
-}
-
-[data-studio-curtain="departure"][data-transition-kind="project"] .studio-curtain__frame {
-  animation: project-frame-expand 0.41s cubic-bezier(0.19, 0.78, 0.22, 1) both;
-}
-
-[data-studio-curtain="arrival"][data-transition-kind="project"] .studio-curtain > span:first-child {
-  animation: project-arrive 0.42s cubic-bezier(0.19, 0.78, 0.22, 1) both;
-}
-
-[data-studio-curtain="arrival"][data-transition-kind="project"] .studio-curtain > span:last-child {
-  animation: optical-veil-arrive 0.42s ease-out both;
-}
-
-/* Mode 3: T10 Aligned Case-to-Case Scroll Handoff (~600 ms combined) */
-[data-studio-curtain="departure"][data-transition-kind="handoff"] .studio-curtain > span:first-child {
-  animation: handoff-depart 0.24s ease-out both;
-}
-
-[data-studio-curtain="departure"][data-transition-kind="handoff"] .studio-curtain__frame {
-  animation: handoff-frame-settle 0.24s cubic-bezier(0.19, 0.78, 0.22, 1) both;
-}
-
-[data-studio-curtain="arrival"][data-transition-kind="handoff"] .studio-curtain > span:first-child {
-  animation: handoff-arrive 0.36s cubic-bezier(0.19, 0.78, 0.22, 1) both;
-}
-
-/* Destination heading enters cleanly ONLY after the reading surface is established */
-[data-studio-curtain="arrival"]:not([data-transition-kind="handoff"]) main h1 {
-  animation: route-title-enter 0.56s cubic-bezier(0.19, 0.78, 0.22, 1) both;
-}
-
-@keyframes optical-depart {
-  0% {
-    clip-path: ellipse(0% 0% at var(--route-ox, 50%) var(--route-oy, 22%));
-    opacity: 0.78;
+/* ==========================================================================
+   Responsive Tuning — Tablet, Mobile (390x844), Narrow (320x740)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .mast.menu-ready .nav-stage {
+    grid-template-columns: minmax(0, 1.2fr) minmax(220px, 0.8fr);
   }
-  100% {
-    clip-path: ellipse(150% 145% at var(--route-ox, 50%) var(--route-oy, 22%));
-    opacity: 1;
+  .mast.menu-ready .menu-optics-window { display: none; }
+}
+
+@media (max-width: 720px) {
+  .mast.menu-ready .nav-sheet { min-height: 0; }
+  .mast.menu-ready .nav-stage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 24px 20px 28px;
+  }
+  .mast.menu-ready .menu-info {
+    padding: 20px 0 0;
+    border-left: 0;
+    border-top: 1px solid rgba(242, 233, 221, 0.09);
+    gap: 16px;
   }
 }
 
-@keyframes optical-veil-depart {
-  0% {
-    opacity: 0;
-    transform: scale(0.72);
+@media (max-width: 680px) {
+  header.mast,
+  .studio-page header.mast {
+    --mast-gut: 18px;
+    --menu-frame: 10px;
   }
-  55% {
-    opacity: 0.95;
+  .mast .mast-bar {
+    min-height: 58px;
+    padding: 8px var(--mast-gut);
+    gap: 12px;
+    background: #ede8de;
+    border-bottom: 1px solid rgba(37, 30, 36, 0.12);
   }
-  100% {
-    opacity: 0.4;
-    transform: scale(1.16);
+  .mast.docked:not(.menu-open) .mast-bar {
+    margin: 0;
+    min-height: 56px;
+    padding: 8px var(--mast-gut);
+    background: #ede8de;
+    border: 0;
+    border-bottom: 1px solid rgba(37, 30, 36, 0.14);
+    box-shadow: 0 8px 24px -18px rgba(40, 29, 37, 0.28);
   }
-}
-
-@keyframes optical-arrive {
-  0%, 14% {
-    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 74% 100%, 50% 100%, 26% 100%, 0% 100%);
-    opacity: 1;
+  .mast.menu-open .mast-bar {
+    margin: 8px var(--menu-frame) 0;
+    min-height: 58px;
+    padding: 8px 16px;
   }
-  58% {
-    clip-path: polygon(0% 0%, 100% 0%, 100% 42%, 74% 30%, 50% 24%, 26% 30%, 0% 42%);
-    opacity: 0.92;
+  .mast .signature {
+    font-size: 18px;
+    letter-spacing: 0.1em;
   }
-  100% {
-    clip-path: polygon(0% 0%, 100% 0%, 100% 0%, 74% 0%, 50% 0%, 26% 0%, 0% 0%);
-    opacity: 0;
+  .mast .enquire {
+    display: none;
   }
-}
-
-@keyframes optical-veil-arrive {
-  0% {
-    opacity: 0.68;
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    opacity: 0;
-    transform: translate3d(0, -14%, 0);
-  }
-}
-
-@keyframes project-ground-depart {
-  0% {
-    clip-path: ellipse(12% 10% at var(--route-ox, 50%) var(--route-oy, 50%));
-    opacity: 0.82;
-  }
-  100% {
-    clip-path: ellipse(155% 150% at var(--route-ox, 50%) var(--route-oy, 50%));
-    opacity: 1;
-  }
-}
-
-@keyframes project-frame-expand {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-    opacity: 1;
-  }
-  82% {
-    transform: translate3d(var(--frame-dx, 0px), var(--frame-dy, 0px), 0) scale(var(--frame-scale, 1.06));
-    opacity: 1;
-  }
-  100% {
-    transform: translate3d(var(--frame-dx, 0px), var(--frame-dy, 0px), 0) scale(var(--frame-scale, 1.08));
-    opacity: 0.94;
-  }
-}
-
-@keyframes project-arrive {
-  0%, 18% {
-    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 72% 100%, 50% 100%, 28% 100%, 0% 100%);
-    opacity: 1;
-  }
-  64% {
-    clip-path: polygon(0% 0%, 100% 0%, 100% 34%, 72% 22%, 50% 18%, 28% 22%, 0% 34%);
-    opacity: 0.72;
-  }
-  100% {
-    clip-path: polygon(0% 0%, 100% 0%, 100% 0%, 72% 0%, 50% 0%, 28% 0%, 0% 0%);
-    opacity: 0;
-  }
-}
-
-@keyframes handoff-depart {
-  0% { opacity: 0; }
-  100% { opacity: 0.92; }
-}
-
-@keyframes handoff-frame-settle {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-    opacity: 1;
-  }
-  100% {
-    transform: translate3d(var(--frame-dx, 0px), var(--frame-dy, 0px), 0) scale(var(--frame-scale, 1.02));
-    opacity: 1;
-  }
-}
-
-@keyframes handoff-arrive {
-  0%, 12% { opacity: 0.88; }
-  100% { opacity: 0; }
-}
-
-@keyframes route-title-enter {
-  0%, 34% {
-    opacity: 0.01;
-    transform: translate3d(0, 14px, 0);
-  }
-  100% {
-    opacity: 1;
+  .mast.menu-ready .menu-toggle {
+    position: static;
+    left: auto;
     transform: none;
+    margin-left: auto;
+    padding: 0 2px;
+    gap: 8px;
+    font-size: 13px;
+    min-width: 0;
+  }
+  .mast.menu-ready .main-nav {
+    padding: 66px var(--menu-frame) 44px;
+  }
+  .mast.menu-ready .nav-title {
+    font-size: clamp(30px, 8.6vw, 42px);
   }
 }
 
+@media (max-width: 375px) {
+  .mast .signature { font-size: 16.5px; }
+}
+
+/* ==========================================================================
+   Reduced Motion (Honors OS prefers-reduced-motion cleanly)
+   ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
-  [data-studio-curtain="arrival"] main h1 {
+  .mast .mast-bar,
+  .mast.menu-ready .main-nav,
+  .mast.menu-ready .nav-sheet,
+  .mast.menu-ready .nav-title,
+  .mast.menu-ready .menu-info,
+  .mast.menu-ready .menu-optics-window,
+  .mast.menu-ready .nav-film__video,
+  .mast .menu-caption,
+  .mast .menu-glyph,
+  .wave-cur,
+  .wave-echo,
+  .action-current,
+  .action-echo {
+    transition: none !important;
     animation: none !important;
   }
+  .wave-cur, .action-current { transform: none !important; opacity: 1 !important; }
+  .wave-echo, .action-echo { display: none !important; }
+  .studio-veil { display: none !important; }
 }
 
-:root[data-motion="paused"] [data-studio-curtain="arrival"] main h1 {
-  animation: none !important;
-}
+:root[data-motion="paused"] .wave-cur,
+:root[data-motion="paused"] .action-current { transform: none !important; opacity: 1 !important; transition: none !important; }
+:root[data-motion="paused"] .wave-echo,
+:root[data-motion="paused"] .action-echo { display: none !important; }

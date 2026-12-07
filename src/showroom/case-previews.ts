@@ -8,7 +8,7 @@ export function mountCasePreviews(previews: NodeListOf<HTMLVideoElement>) {
   if (!previews.length) return;
 
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const mobileMedia = matchMedia('(max-width: 760px)');
+  const mobileMedia = matchMedia('(max-width: 1024px), (pointer: coarse)');
   const connection = (navigator as NavigatorWithConnection).connection;
 
   const visible = new Map<HTMLVideoElement, number>();

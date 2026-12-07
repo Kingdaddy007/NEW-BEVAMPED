@@ -5,20 +5,12 @@
 
   <div class="studio-footer__scene" id="section-build">
     <div class="studio-footer__atmosphere" aria-hidden="true">
-      <div class="studio-footer__film">
-        <img src="/aperture/footer-drift.webp" width="960" height="540" loading="lazy" decoding="async" alt="">
-        <video muted loop playsinline preload="none" data-src="/aperture/footer-drift.mp4" tabindex="-1"></video>
-      </div>
-      <div class="studio-footer__planes">
-        <span class="studio-footer__plane studio-footer__plane--far"></span>
-        <span class="studio-footer__plane studio-footer__plane--near"></span>
-      </div>
+      <canvas class="studio-footer__topo"></canvas>
       <div class="studio-footer__reflection"></div>
     </div>
 
     <div class="studio-footer__content">
       <div class="studio-footer__lead">
-        <p class="studio-footer__eyebrow">Begin a conversation</p>
         <h2 class="studio-footer__title">
           <span class="studio-footer__line"><span>Start a</span></span>
           <span class="studio-footer__line"><em>conversation<span class="studio-footer__stop">.</span></em></span>
@@ -35,11 +27,10 @@
         </div>
       </div>
     </div>
-
-    <button class="studio-footer__motion" type="button" hidden>Pause light</button>
   </div>
 
   <div class="studio-footer__index">
+    <canvas class="studio-footer__paper-topo" aria-hidden="true"></canvas>
     <div class="studio-footer__lower-halo" aria-hidden="true"></div>
     <div class="studio-footer__lower-edge" aria-hidden="true"></div>
 

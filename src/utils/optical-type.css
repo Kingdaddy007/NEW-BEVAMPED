@@ -1,0 +1,237 @@
+/* ==========================================================================
+   BEVAMPED Optical Typesetting — 4-Tier Site-Wide Typographic Motion Sheet
+   Tier 1 (.ot-title): Optical Focus-Pull + Italic Brass Specular Sweep + Dot Ignite
+   Tier 2 (.ot-head):  Diagonal Aperture Blade Wipe + Architectural Hairline Draw
+   Tier 3 (.ot-mini):  Optical Typesetter Glyph Resolve (burnished brass cursor)
+   Tier 4 (.ot-sub):   Chiaroscuro Line Wash (staggered soft optical clearing)
+   Progressive enhancement: hidden armed states apply ONLY under html.ot-ready.
+   ========================================================================== */
+
+/* Prevent subpixel horizontal overflow during focus-pull letter-spacing & blade reveals */
+html.ot-ready {
+  overflow-x: clip;
+}
+
+/* Prevent harsh blur/focus-pull clipping on wrapped display lines */
+html.ot-ready .ot-title .type-line,
+html.ot-ready .ot-title .studio-footer__line {
+  overflow: visible;
+}
+
+.ot-word {
+  display: inline-block;
+  will-change: transform, opacity, filter;
+}
+
+/* Tier 1 — Title Text: Optical Focus-Pull */
+html.ot-ready .ot-title[data-ot-state="armed"] .ot-word {
+  opacity: 0;
+  transform: translate3d(0, 0.42em, 0);
+  filter: blur(7px);
+  letter-spacing: 0.03em;
+}
+
+html.ot-ready .ot-title[data-ot-state="revealed"] .ot-word {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  filter: blur(0px);
+  letter-spacing: inherit;
+  transition:
+    opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--wi, 0) * 58ms),
+    transform 0.95s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--wi, 0) * 58ms),
+    filter 0.95s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--wi, 0) * 58ms),
+    letter-spacing 0.95s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--wi, 0) * 58ms);
+}
+
+/* Brass Specular Sweep directly on italic leaf words (never breaks inline-block text-clip) */
+html.ot-ready .ot-title[data-ot-state="revealed"] em .ot-word {
+  animation: ot-brass-glint 1.15s cubic-bezier(0.22, 1, 0.36, 1) calc(0.32s + var(--wi, 0) * 58ms) none;
+}
+
+@keyframes ot-brass-glint {
+  0% {
+    background-image: linear-gradient(
+      110deg,
+      currentColor 0%,
+      currentColor 38%,
+      #d7b074 49%,
+      #fff4df 52%,
+      #c29a62 56%,
+      currentColor 68%,
+      currentColor 100%
+    );
+    background-size: 260% 100%;
+    background-position: 115% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  92% {
+    background-image: linear-gradient(
+      110deg,
+      currentColor 0%,
+      currentColor 38%,
+      #d7b074 49%,
+      #fff4df 52%,
+      #c29a62 56%,
+      currentColor 68%,
+      currentColor 100%
+    );
+    background-size: 260% 100%;
+    background-position: -20% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  100% {
+    background-image: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+/* Brass Period Ignite */
+html.ot-ready .ot-title[data-ot-state="armed"] :is(.type-dot, .studio-footer__stop, .type-stop__dot) {
+  display: inline-block;
+  opacity: 0;
+  transform: scale(0.35);
+}
+
+html.ot-ready .ot-title[data-ot-state="revealed"] :is(.type-dot, .studio-footer__stop, .type-stop__dot) {
+  display: inline-block;
+  animation: ot-dot-ignite 0.62s cubic-bezier(0.22, 1.4, 0.36, 1) 0.54s both;
+}
+
+@keyframes ot-dot-ignite {
+  0% {
+    opacity: 0;
+    transform: scale(0.35);
+    text-shadow: 0 0 0 rgba(194, 154, 98, 0);
+  }
+  58% {
+    opacity: 1;
+    transform: scale(1.22);
+    text-shadow: 0 0 14px rgba(194, 154, 98, 0.68);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    text-shadow: none;
+  }
+}
+
+/* Tier 2 — Head Text: Diagonal Aperture Blade Wipe (non-zero 1% sliver keeps IO active) */
+html.ot-ready .ot-head[data-ot-state="armed"] {
+  clip-path: polygon(0 0, 1% 0, 0 100%, 0 100%);
+  transform: translate3d(-10px, 0, 0);
+  opacity: 0.001;
+  will-change: clip-path, transform, opacity;
+}
+
+html.ot-ready .ot-head[data-ot-state="revealed"] {
+  clip-path: polygon(0 0, 114% 0, 100% 100%, 0 100%);
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+  transition:
+    clip-path 0.88s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.88s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.5s ease;
+}
+
+/* Architectural Hairline Draw (applied only to blocks without existing ::before) */
+.ot-rule {
+  position: relative;
+}
+
+html.ot-ready .ot-rule::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.24;
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.ot-ready .ot-rule[data-ot-state="revealed"]::before {
+  transform: scaleX(1);
+}
+
+/* Tier 3 — Mini Text: Optical Typesetter Resolve */
+html.ot-ready .ot-mini[data-ot-state="armed"] {
+  opacity: 0.001;
+}
+
+html.ot-ready .ot-mini[data-ot-state="revealed"] {
+  opacity: 1;
+  transition: opacity 0.24s ease;
+}
+
+.ot-glyph-lead {
+  color: var(--logo-brass, #c29a62);
+}
+
+.ot-glyph-trail {
+  opacity: 0.45;
+}
+
+/* Tier 4 — Subtext & Staggered Rows: Chiaroscuro Line Wash */
+html.ot-ready .ot-sub[data-ot-state="armed"],
+html.ot-ready .ot-row[data-ot-state="armed"] {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  filter: blur(2.5px);
+  will-change: transform, opacity, filter;
+}
+
+html.ot-ready .ot-sub[data-ot-state="revealed"],
+html.ot-ready .ot-row[data-ot-state="revealed"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  filter: blur(0px);
+  transition:
+    opacity 0.78s cubic-bezier(0.16, 1, 0.3, 1) calc(0.14s + var(--ri, 0) * 55ms),
+    transform 0.78s cubic-bezier(0.16, 1, 0.3, 1) calc(0.14s + var(--ri, 0) * 55ms),
+    filter 0.78s cubic-bezier(0.16, 1, 0.3, 1) calc(0.14s + var(--ri, 0) * 55ms);
+}
+
+/* Hard Reduced-Motion & Studio Motion-Pause Guarantee */
+@media (prefers-reduced-motion: reduce) {
+  html.ot-ready .ot-title .ot-word,
+  html.ot-ready .ot-title em,
+  html.ot-ready .ot-title :is(.type-dot, .studio-footer__stop, .type-stop__dot),
+  html.ot-ready .ot-head,
+  html.ot-ready .ot-rule::before,
+  html.ot-ready .ot-mini,
+  html.ot-ready .ot-sub,
+  html.ot-ready .ot-row {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+html[data-motion="paused"].ot-ready .ot-title .ot-word,
+html[data-motion="paused"].ot-ready .ot-title em,
+html[data-motion="paused"].ot-ready .ot-title :is(.type-dot, .studio-footer__stop, .type-stop__dot),
+html[data-motion="paused"].ot-ready .ot-head,
+html[data-motion="paused"].ot-ready .ot-rule::before,
+html[data-motion="paused"].ot-ready .ot-mini,
+html[data-motion="paused"].ot-ready .ot-sub,
+html[data-motion="paused"].ot-ready .ot-row {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+  clip-path: none !important;
+  animation: none !important;
+  transition: none !important;
+}

@@ -6,10 +6,66 @@
   <title>Commission — BEVAMPED</title>
   <meta name="description" content="Compare BEVAMPED’s flagship website engagements — The Portfolio, The Showroom and The Retainer — alongside timelines, scope and answers before you begin.">
   <meta name="theme-color" content="#251e24">
-  <link rel="icon" href="/og-bevamped.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="/bevamped-icon.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="canonical" href="https://www.bevamped.studio/commission/">
+  <meta property="og:title" content="Commission — BEVAMPED">
+  <meta property="og:description" content="Compare BEVAMPED’s flagship website engagements — The Portfolio, The Showroom and The Retainer — alongside timelines, scope and answers before you begin.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.bevamped.studio/commission/">
+  <meta property="og:image" content="https://www.bevamped.studio/og-bevamped.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://www.bevamped.studio/commission/#webpage",
+        "url": "https://www.bevamped.studio/commission/",
+        "name": "Commission — BEVAMPED",
+        "isPartOf": { "@id": "https://www.bevamped.studio/#website" },
+        "mainEntity": { "@id": "https://www.bevamped.studio/commission/#showroom" },
+        "breadcrumb": { "@id": "https://www.bevamped.studio/commission/#breadcrumb" }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://www.bevamped.studio/commission/#portfolio",
+        "name": "The Portfolio",
+        "description": "A focused single-page website presenting selected projects, studio positioning, and a direct path to enquire.",
+        "provider": { "@id": "https://www.bevamped.studio/#organization" },
+        "url": "https://www.bevamped.studio/commission/#section-cycle"
+      },
+      {
+        "@type": "Service",
+        "@id": "https://www.bevamped.studio/commission/#showroom",
+        "name": "The Showroom",
+        "description": "A multi-page flagship website giving projects, approach, and services their own dedicated pages.",
+        "provider": { "@id": "https://www.bevamped.studio/#organization" },
+        "url": "https://www.bevamped.studio/commission/#section-cycle"
+      },
+      {
+        "@type": "Service",
+        "@id": "https://www.bevamped.studio/commission/#retainer",
+        "name": "The Retainer",
+        "description": "Continuing design, engineering, and launch support for practices shipping new work throughout the year.",
+        "provider": { "@id": "https://www.bevamped.studio/#organization" },
+        "url": "https://www.bevamped.studio/commission/#section-cycle"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.bevamped.studio/commission/#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.bevamped.studio/" },
+          { "@type": "ListItem", "position": 2, "name": "Commission", "item": "https://www.bevamped.studio/commission/" }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="stylesheet" href="/src/aperture/style.css">
   <link rel="stylesheet" href="/src/showroom/pages.css">
+  <link rel="stylesheet" href="/src/showroom/editorial-pages.css">
   <script type="module" src="/src/showroom/pages.ts"></script>
   <script type="module" src="/src/showroom/editorial-pages.ts"></script>
 </head>
@@ -19,100 +75,137 @@
   <main id="main">
     <header class="commission-opening ink" id="section-scope">
       <canvas class="page-optics" data-optics="commission" aria-hidden="true" hidden></canvas>
-      <div class="commission-opening__title">
+      <div class="commission-opening__inner">
         <p class="label">Commission</p>
-        <h1 data-reveal><span class="type-line"><span class="type-ink">How we scope</span></span><span class="type-line"><em class="type-ink">a project.</em></span></h1>
-      </div>
-      <div class="commission-opening__copy">
-        <p>A focused portfolio, a multi-page flagship website or continuing partnership. We agree on the scope, schedule and fee before production starts.</p>
-        <a class="text-link" href="#section-cycle">Compare engagements</a>
+        <h1 data-reveal><span class="type-line"><span class="type-ink">How we scope <em class="nowrap">a project<span class="type-dot">.</span></em></span></span></h1>
+        <div class="commission-opening__foot">
+          <p>A focused portfolio, a multi-page flagship website, or a continuing partnership. We agree on the scope, schedule, and fee in writing before production starts.</p>
+          <a class="commission-sweep-link commission-sweep-link--on-dark" href="#section-cycle">
+            <span>Compare engagements</span>
+            <i aria-hidden="true">↓</i>
+          </a>
+        </div>
       </div>
     </header>
 
     <section class="scope-sheet page-fold ed-scope light-surface" id="section-cycle" aria-labelledby="scope-title">
-      <div class="ed-scope-header">
-        <h2 id="scope-title" data-reveal><span class="type-line"><span class="type-ink">Ways to <em>work together.</em></span></span></h2>
-        <p>Three clear starting shapes. Every engagement is scoped directly on the first call and confirmed in writing before we begin.</p>
-      </div>
+      <canvas class="commission-scope-canvas" aria-hidden="true"></canvas>
+      <div class="ed-scope-inner">
+        <div class="ed-scope-header">
+          <div>
+            <p class="label">Engagements</p>
+            <h2 id="scope-title" data-reveal><span class="type-line"><span class="type-ink">Ways to <em>work together<span class="type-dot">.</span></em></span></span></h2>
+          </div>
+          <p>One considered page. A complete destination. Or a website that keeps evolving. Choose the scale your work needs; we confirm every detail before production starts.</p>
+        </div>
 
-      <div class="scope-collection">
-        <article class="scope-panel" data-scene>
-          <div class="scope-panel__head">
-            <p class="scope-panel__kicker">01 · By project</p>
-            <h3>The Portfolio</h3>
-            <p class="scope-panel__fit">Best suited for studios or independent principals presenting a focused body of work on one cohesive page.</p>
-          </div>
-          <div class="scope-panel__body">
-            <div>
-              <p class="scope-panel__meta-label">Included scope</p>
-              <ul>
-                <li>Single focused page and structured scroll narrative</li>
-                <li>Up to six curated projects</li>
-                <li>Custom responsive build and purposeful motion direction</li>
-                <li>Image and video optimisation for desktop and mobile</li>
-              </ul>
-            </div>
-            <div class="scope-panel__foot">
-              <p class="scope-timing"><span>Indicative timeline</span>Two to three weeks</p>
-              <a class="ed-cta" href="/contact/?engagement=portfolio">Discuss a portfolio <i class="ed-cta-arrow" aria-hidden="true">↗</i></a>
-            </div>
-          </div>
-        </article>
+        <nav class="scope-index" aria-label="Choose an engagement">
+          <a href="#portfolio">The Portfolio <small>Single flagship page · 2–3 weeks</small></a>
+          <a href="#showroom">The Showroom <small>Multi-page flagship · 4–6 weeks</small></a>
+          <a href="#retainer">The Retainer <small>Ongoing partnership</small></a>
+        </nav>
 
-        <article class="scope-panel scope-panel--featured ink" data-scene>
-          <div class="scope-panel__head">
-            <p class="scope-panel__kicker">02 · By brand</p>
-            <h3>The Showroom</h3>
-            <p class="scope-panel__fit">Best suited for established practices or personal brands needing a multi-page flagship presence and tailored enquiry flow.</p>
-          </div>
-          <div class="scope-panel__body">
-            <div>
-              <p class="scope-panel__meta-label">Included scope</p>
-              <ul>
-                <li>Everything included in The Portfolio</li>
-                <li>Multi-page editorial and dedicated project architecture</li>
-                <li>Visual identity translation across surfaces and typography</li>
-                <li>Tailored enquiry flow aligned with how you take on clients</li>
-              </ul>
+        <div class="scope-collection">
+          <article class="scope-panel" id="portfolio" data-scene>
+            <div class="scope-panel__head">
+              <p class="scope-panel__kicker">A focused introduction</p>
+              <h3>The Portfolio</h3>
+              <dl class="scope-spec">
+                <div><dt>Format</dt><dd>Single page</dd></div>
+                <div><dt>Indicative timeline</dt><dd>Two to three weeks</dd></div>
+              </dl>
+              <p class="scope-panel__fit">Best suited for studios or independent principals presenting a focused body of work on one cohesive page.</p>
             </div>
-            <div class="scope-panel__foot">
-              <p class="scope-timing"><span>Indicative timeline</span>Four to six weeks</p>
-              <a class="ed-cta" href="/contact/?engagement=showroom">Discuss a showroom <i class="ed-cta-arrow" aria-hidden="true">↗</i></a>
+            <div class="scope-panel__body">
+              <div>
+                <p class="scope-panel__meta-label">Included scope</p>
+                <ul>
+                  <li>Single focused page and structured scroll narrative</li>
+                  <li>Up to six curated projects</li>
+                  <li>Custom responsive build and purposeful motion direction</li>
+                  <li>Image and video optimisation for desktop and mobile</li>
+                </ul>
+              </div>
+              <div class="scope-panel__foot">
+                <a class="commission-sweep-link" href="/contact/?engagement=portfolio">
+                  <span>Discuss a portfolio</span>
+                  <i aria-hidden="true">→</i>
+                </a>
+              </div>
             </div>
-          </div>
-        </article>
+          </article>
 
-        <article class="scope-panel scope-panel--retainer" data-scene>
-          <div class="scope-panel__head">
-            <p class="scope-panel__kicker">03 · By partnership</p>
-            <h3>The Retainer</h3>
-            <p class="scope-panel__fit">Best suited for launched websites that continue evolving with new projects, technical care and ongoing refinement.</p>
-          </div>
-          <div class="scope-panel__body">
-            <div>
-              <p class="scope-panel__meta-label">Included scope</p>
-              <ul>
-                <li>New project additions and editorial content updates</li>
-                <li>Technical SEO and ongoing enquiry-flow testing</li>
-                <li>Continuing engineering and purposeful motion support</li>
-              </ul>
+          <article class="scope-panel scope-panel--featured ink" id="showroom" data-scene>
+            <div class="scope-panel__head">
+              <p class="scope-panel__kicker">A complete digital presence</p>
+              <h3>The Showroom</h3>
+              <dl class="scope-spec">
+                <div><dt>Format</dt><dd>Multi-page flagship</dd></div>
+                <div><dt>Indicative timeline</dt><dd>Four to six weeks</dd></div>
+              </dl>
+              <p class="scope-panel__fit">Best suited for established practices or personal brands needing a multi-page flagship presence and tailored enquiry flow.</p>
             </div>
-            <div class="scope-panel__foot">
-              <p class="scope-timing"><span>Cadence</span>Ongoing partnership</p>
-              <a class="ed-cta" href="/contact/?engagement=retainer">Discuss ongoing support <i class="ed-cta-arrow" aria-hidden="true">↗</i></a>
+            <div class="scope-panel__body">
+              <div>
+                <p class="scope-panel__meta-label">Included scope</p>
+                <ul>
+                  <li>Everything included in The Portfolio</li>
+                  <li>Multi-page editorial and dedicated project architecture</li>
+                  <li>Visual identity translation across surfaces and typography</li>
+                  <li>Tailored enquiry flow aligned with how you take on clients</li>
+                </ul>
+              </div>
+              <div class="scope-panel__foot">
+                <a class="commission-sweep-link commission-sweep-link--on-dark" href="/contact/?engagement=showroom">
+                  <span>Discuss a showroom</span>
+                  <i aria-hidden="true">→</i>
+                </a>
+              </div>
             </div>
-          </div>
-        </article>
-      </div>
+          </article>
 
-      <div class="scope-terms-strip">
-        <p>Timings are indicative and confirmed before kickoff. Fees are discussed during the first call and fixed in a written proposal. A 50% deposit reserves your build slot, with the remaining balance tied to launch milestones.</p>
-        <a class="text-link" href="/contact/">Start a project conversation</a>
+          <article class="scope-panel scope-panel--retainer" id="retainer" data-scene>
+            <div class="scope-panel__head">
+              <p class="scope-panel__kicker">An ongoing partnership</p>
+              <h3>The Retainer</h3>
+              <dl class="scope-spec">
+                <div><dt>Format</dt><dd>Post-launch partner</dd></div>
+                <div><dt>Cadence</dt><dd>Ongoing support</dd></div>
+              </dl>
+              <p class="scope-panel__fit">Best suited for launched websites that continue evolving with new projects, technical care, and ongoing refinement.</p>
+            </div>
+            <div class="scope-panel__body">
+              <div>
+                <p class="scope-panel__meta-label">Included scope</p>
+                <ul>
+                  <li>New project additions and editorial content updates</li>
+                  <li>Technical SEO and ongoing enquiry-flow testing</li>
+                  <li>Continuing engineering and purposeful motion support</li>
+                </ul>
+              </div>
+              <div class="scope-panel__foot">
+                <a class="commission-sweep-link" href="/contact/?engagement=retainer">
+                  <span>Discuss ongoing support</span>
+                  <i aria-hidden="true">→</i>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="scope-terms-strip">
+          <p>Timings are indicative and confirmed before kickoff. Fees are discussed during the first call and fixed in a written proposal. A 50% deposit reserves your build slot, with the remaining balance tied to launch milestones.</p>
+          <a class="commission-sweep-link" href="/contact/">
+            <span>Start a project conversation</span>
+            <i aria-hidden="true">→</i>
+          </a>
+        </div>
       </div>
     </section>
 
     <section class="editorial-pair ink commission-build page-fold fold-reverse" id="section-foundation">
-      <h2>What’s in a build.</h2>
+      <canvas class="commission-dark-canvas" aria-hidden="true"></canvas>
+      <h2>What’s in a <em>build<span class="type-dot">.</span></em></h2>
       <div class="copy">
         <p>Every build begins by clarifying what visitors need to understand, curating your real work and directing typography, proportion and motion around it. We engineer the site by hand for desktop and mobile and test the full journey through to enquiry.</p>
         <p>Additional pages, bespoke interactive studies and continuing post-launch support are scoped transparently before work starts.</p>
@@ -122,9 +215,8 @@
     <section class="editorial-pair commission-process page-fold" id="section-process">
       <p class="label">How the work unfolds</p>
       <div>
-        <h2>Four clear stages,<br>from brief to launch.</h2>
-        <p class="case-lead">Discovery &amp; direction, narrative &amp; architecture, creative direction &amp; purposeful motion, then bespoke build &amp; quality assurance — reviewed together at every milestone.</p>
-        <p><a href="/approach/" class="text-link">See the full approach</a></p>
+        <h2>Reviewed live at every <em>milestone<span class="type-dot">.</span></em></h2>
+        <p><a href="/approach/" class="commission-sweep-link"><span>See the four-stage approach</span><i aria-hidden="true">→</i></a></p>
       </div>
     </section>
 
@@ -144,20 +236,6 @@
           <div class="faq-panel" id="faq-a-pricing" role="region" aria-labelledby="faq-q-pricing">
             <div class="faq-panel__inner">
               <p>Fees depend on the pages, existing material and level of bespoke interaction the site needs. We use the first conversation to understand the scope and confirm the fee in a written proposal before production begins.</p>
-            </div>
-          </div>
-        </article>
-
-        <article class="faq-item">
-          <h3>
-            <button type="button" class="faq-trigger" id="faq-q-tiers" aria-expanded="false" aria-controls="faq-a-tiers">
-              <span>How do the engagements differ?</span>
-              <span class="faq-marker" aria-hidden="true"></span>
-            </button>
-          </h3>
-          <div class="faq-panel" id="faq-a-tiers" role="region" aria-labelledby="faq-q-tiers">
-            <div class="faq-panel__inner">
-              <p>The Portfolio is a focused single-page site for up to six curated projects (two to three weeks). The Showroom expands into a multi-page flagship experience with identity translation and a tailored enquiry flow (four to six weeks). The Retainer covers continuing updates, SEO, testing and motion support after launch.</p>
             </div>
           </div>
         </article>

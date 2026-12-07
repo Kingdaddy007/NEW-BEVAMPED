@@ -226,6 +226,8 @@ a:focus-visible {
   font-size: 1.08em;
   font-style: italic;
   letter-spacing: -0.045em;
+  padding-bottom: 0.24em;
+  margin-bottom: -0.14em;
 }
 
 .is-ready .hero-line__inner,
@@ -954,7 +956,7 @@ a:focus-visible {
   position: relative;
   overflow: hidden;
   clip-path: inset(100% 0 0);
-  background-image: url('/more-than-a-gallery/principles/sequence.png');
+  background-image: url('/more-than-a-gallery/principles/sequence.webp');
   background-repeat: no-repeat;
   background-size: cover;
 }
@@ -1062,7 +1064,7 @@ a:focus-visible {
   inset: 0;
   z-index: -2;
   background:
-    url('/more-than-a-gallery/footer-background.png')
+    url('/more-than-a-gallery/footer-background.webp')
     center center / cover no-repeat;
 }
 
@@ -1509,7 +1511,7 @@ a:focus-visible {
   }
 
   .sequence-aperture {
-    background-image: url('/more-than-a-gallery/principles/sequence.png');
+    background-image: url('/more-than-a-gallery/principles/sequence.webp');
   }
 
   .restraint-metadata {

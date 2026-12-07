@@ -1,18 +1,22 @@
+import Lenis from 'lenis';
+import { mountMaterialFields } from '../utils/material-field';
 import { mountChapterEdges } from '../utils/chapter-edge';
 import {
+  getMotionState,
   mountPointerLight,
   plateauPhase,
   subscribeMotionState,
 } from '../utils/motion-contract';
-import { mountPageOptics } from './page-optics';
+import { mountSurfaceShades } from '../utils/surface-shade';
 import { mountCasePreviews } from './case-previews';
 import { commitCaseHandoff } from './page-curtain';
+import { mountWorkStage } from './work-stage';
 
 const folds = document.querySelectorAll<HTMLElement>('.page-fold');
 if (folds.length) mountChapterEdges(folds);
-for (const canvas of document.querySelectorAll<HTMLCanvasElement>('[data-optics]')) {
-  mountPageOptics(canvas);
-}
+mountSurfaceShades(document.querySelectorAll<HTMLElement>(
+  '.case-opening, .case-film, .ed-approach, .process-scene, .ed-about, .ed-contact',
+));
 
 mountCasePreviews(document.querySelectorAll<HTMLVideoElement>('[data-case-preview]'));
 
@@ -25,31 +29,6 @@ mountPointerLight(
   document.querySelectorAll<HTMLElement>('[data-pointer-light]'),
   () => motionReduced,
 );
-
-// Staggered heading entrance honoring both OS reduced-motion and menu pause.
-const entrance = new IntersectionObserver(
-  (entries, observer) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      observer.unobserve(entry.target);
-      if (motionReduced) continue;
-
-      entry.target.querySelectorAll('.type-ink').forEach((line, index) => {
-        line.animate(
-          [{ transform: 'translateY(102%) skewY(2deg)' }, { transform: 'none' }],
-          {
-            duration: entry.target.closest('.work-cover') ? 960 : 760,
-            delay: 95 * index,
-            easing: 'cubic-bezier(.19,.78,.22,1)',
-            fill: 'backwards',
-          },
-        );
-      });
-    }
-  },
-  { rootMargin: '0px 0px -8% 0px' },
-);
-document.querySelectorAll('[data-reveal]').forEach(heading => entrance.observe(heading));
 
 // T04 — Sequential turn/depth reveal, reading hold, and controlled exit on Work entries.
 function mountWorkEntries() {
@@ -141,6 +120,7 @@ function mountWorkEntries() {
   window.addEventListener('resize', schedule, { passive: true });
 }
 mountWorkEntries();
+mountWorkStage();
 
 // T10 — Deliberate continued downward scroll into the next project.
 function mountNextCaseHandoff() {
@@ -386,3 +366,57 @@ if (form) {
       encodeURIComponent(message);
   });
 }
+
+mountMaterialFields();
+
+/**
+ * Unify smooth desktop wheel momentum across inner pages to match Home's
+ * gallery scroll feel while keeping native phone touch scrolling untouched
+ * and yielding cleanly whenever the Cal.com modal or Menu locks scroll.
+ */
+function mountInnerPageScroll() {
+  if (!matchMedia('(pointer: fine)').matches) return;
+
+  let lenis: Lenis | null = null;
+  let reduced = getMotionState().reduced;
+
+  const isScrollLocked = () =>
+    document.documentElement.classList.contains('cal-modal-open') ||
+    document.documentElement.classList.contains('menu-open') ||
+    document.body.classList.contains('menu-open');
+
+  const syncLenis = () => {
+    if (reduced) {
+      if (lenis) {
+        lenis.destroy();
+        lenis = null;
+      }
+      return;
+    }
+
+    if (!lenis) {
+      lenis = new Lenis({
+        lerp: 0.09,
+        autoRaf: true,
+        smoothWheel: true,
+        syncTouch: false,
+      });
+    }
+
+    if (isScrollLocked()) lenis.stop();
+    else lenis.start();
+  };
+
+  subscribeMotionState(state => {
+    reduced = state.reduced;
+    syncLenis();
+  });
+
+  const lockObserver = new MutationObserver(syncLenis);
+  lockObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  lockObserver.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+
+  syncLenis();
+}
+
+mountInnerPageScroll();

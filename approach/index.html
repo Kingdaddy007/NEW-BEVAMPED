@@ -6,10 +6,42 @@
   <title>Approach — BEVAMPED</title>
   <meta name="description" content="How BEVAMPED diagnoses the perception gap, structures the narrative, directs purposeful motion and builds flagship websites across four clear stages.">
   <meta name="theme-color" content="#ede8de">
-  <link rel="icon" href="/og-bevamped.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="/bevamped-icon.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="canonical" href="https://www.bevamped.studio/approach/">
+  <meta property="og:title" content="Approach — BEVAMPED">
+  <meta property="og:description" content="How BEVAMPED diagnoses the perception gap, structures the narrative, directs purposeful motion and builds flagship websites across four clear stages.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.bevamped.studio/approach/">
+  <meta property="og:image" content="https://www.bevamped.studio/og-bevamped.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://www.bevamped.studio/approach/#webpage",
+        "url": "https://www.bevamped.studio/approach/",
+        "name": "Approach — BEVAMPED",
+        "isPartOf": { "@id": "https://www.bevamped.studio/#website" },
+        "about": { "@id": "https://www.bevamped.studio/#organization" },
+        "breadcrumb": { "@id": "https://www.bevamped.studio/approach/#breadcrumb" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.bevamped.studio/approach/#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.bevamped.studio/" },
+          { "@type": "ListItem", "position": 2, "name": "Approach", "item": "https://www.bevamped.studio/approach/" }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="stylesheet" href="/src/aperture/style.css">
   <link rel="stylesheet" href="/src/showroom/pages.css">
+  <link rel="stylesheet" href="/src/showroom/editorial-pages.css">
   <script type="module" src="/src/showroom/pages.ts"></script>
   <script type="module" src="/src/showroom/editorial-pages.ts"></script>
 </head>
@@ -17,141 +49,95 @@
   <a class="skip" href="#main">Skip to content</a>
   <!-- studio-masthead -->
   <main id="main">
-    <header class="ed-opening ed-approach light-surface">
-      <p class="label">The approach</p>
-      <h1 data-reveal><span class="type-line"><span class="type-ink">Your work.</span></span><span class="type-line"><em class="type-ink">Brought into focus.</em></span></h1>
-      <div class="ed-opening-bottom">
-        <p>We diagnose what feels unclear online, structure your strongest evidence and build a website where people recognise your standard immediately.</p>
-        <a class="text-link" href="#stage-discovery">Follow the four stages</a>
+    <header class="approach-intro">
+      <div class="approach-intro-stage" aria-hidden="true">
+        <canvas data-approach-light="intro"></canvas>
       </div>
-      <nav class="approach-jump" aria-label="Jump to a process stage">
-        <ol>
-          <li><a href="#stage-discovery"><span>01</span> Discovery &amp; direction</a></li>
-          <li><a href="#stage-narrative"><span>02</span> Narrative &amp; architecture</a></li>
-          <li><a href="#stage-direction"><span>03</span> Creative direction &amp; motion</a></li>
-          <li><a href="#stage-build"><span>04</span> Bespoke build &amp; QA</a></li>
-        </ol>
-      </nav>
-      <div class="focus-glass" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="approach-intro-inner">
+        <p class="label">The approach</p>
+        <h1 data-reveal><span class="type-line"><span class="type-ink">Clear direction.</span></span><span class="type-line"><em class="type-ink">Considered delivery.</em></span></h1>
+        <div class="approach-intro-note">
+          <p>First, understand what makes your work valuable. Then give it the website it deserves.</p>
+          <div class="approach-intro-nav">
+            <ol class="approach-quick-index" aria-label="Process stages">
+              <li><a href="#stage-discovery"><span>01</span> Discovery</a></li>
+              <li><a href="#stage-narrative"><span>02</span> Narrative</a></li>
+              <li><a href="#stage-direction"><span>03</span> Design</a></li>
+              <li><a href="#stage-build"><span>04</span> Build</a></li>
+            </ol>
+            <a class="approach-scroll-link" href="#stage-discovery">Explore the process <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+      </div>
     </header>
 
-    <section class="ed-process page-fold" aria-label="BEVAMPED four-stage working sequence">
-      <article class="process-scene" id="stage-discovery" data-scene>
-        <div class="process-copy">
-          <p class="process-stage-tag"><b>01</b> Stage one · BE</p>
-          <h2>Discovery &amp;<br>direction.</h2>
-          <p>We start with a candid look at your current presence, the standard of the work you actually deliver and the people you want to reach. Together, we diagnose the perception gap and lock a direction brief before any page is drawn.</p>
-          <dl>
-            <dt>You bring</dt>
-            <dd>Your body of work, ambitions and an honest conversation about what feels misaligned today.</dd>
-            <dt>We shape</dt>
-            <dd>A clear direction brief covering audience, positioning, tone and communication priorities.</dd>
-            <dt>We review together</dt>
-            <dd>The shared point of view that anchors every structural and visual choice that follows.</dd>
-          </dl>
-        </div>
-        <div class="process-visual brief-visual" role="img" aria-label="Direction notes on work, audience and perception gap gathering into a clear point of view">
-          <div class="brief-leaf leaf-one">The work<small>What makes your standard unmistakable?</small></div>
-          <div class="brief-leaf leaf-two">The audience<small>Who needs to trust it on first arrival?</small></div>
-          <div class="brief-leaf leaf-three">The perception gap<small>What is missing from how it looks today?</small></div>
-          <div class="brief-focus"><span>Direction brief locked</span>A clear <em>point of view.</em></div>
-        </div>
-      </article>
+    <section class="approach-sequence page-fold ink" aria-label="Our four stages">
+      <div class="approach-bg" aria-hidden="true">
+        <canvas data-approach-light="stages"></canvas>
+      </div>
 
-      <article class="process-scene" id="stage-narrative" data-scene>
-        <div class="process-copy">
-          <p class="process-stage-tag"><b>02</b> Stage two</p>
-          <h2>Narrative &amp;<br>architecture.</h2>
-          <p>We edit ruthlessly — curating your strongest real projects, photography and credentials into a deliberate page sequence. Every project story, caption and enquiry path answers the questions a prospective client brings to the visit.</p>
-          <dl>
-            <dt>You bring</dt>
-            <dd>Selected projects, real photography or footage, credentials and the thinking behind them.</dd>
-            <dt>We shape</dt>
-            <dd>Site architecture, curated project narratives and a calm, structured enquiry path.</dd>
-            <dt>We review together</dt>
-            <dd>What belongs on the site, what gets left out and how the visitor journey unfolds.</dd>
-          </dl>
+      <aside class="approach-rail" aria-label="Stage navigation">
+        <div class="approach-rail-inner">
+          <p class="approach-rail-kicker">Four stages · One continuous thread</p>
+          <div class="approach-stage-numeral" aria-hidden="true" data-stage-num>01</div>
+          <div class="approach-spine">
+            <span class="approach-spine-dot" aria-hidden="true" data-stage-dot></span>
+            <ol class="approach-spine-list">
+              <li><a class="is-active" href="#stage-discovery" aria-current="step"><span>01</span> Discovery &amp; direction</a></li>
+              <li><a href="#stage-narrative"><span>02</span> Narrative &amp; structure</a></li>
+              <li><a href="#stage-direction"><span>03</span> Design &amp; movement</a></li>
+              <li><a href="#stage-build"><span>04</span> Build &amp; handover</a></li>
+            </ol>
+          </div>
+          <p class="approach-rail-caption" data-stage-caption>Finding what makes your work unmistakable</p>
         </div>
-        <div class="process-visual narrative-visual" aria-label="Real project evidence organized into an editorial page storyboard">
-          <div class="narrative-rail" aria-hidden="true">
-            <span>01 Context</span>
-            <span>02 Curated evidence</span>
-            <span>03 Enquiry path</span>
-          </div>
-          <div class="narrative-frame">
-            <img src="/flagship/media/studio-bespoke-screen.webp" alt="Curated architectural interior frame sequenced inside an editorial layout" loading="lazy">
-          </div>
-          <div class="narrative-caption">
-            <span>Storyboarded visit</span>
-            <strong>The work behind the reputation.</strong>
-            <small>Real project evidence · Clear context · Direct conversation</small>
-          </div>
-        </div>
-      </article>
+      </aside>
 
-      <article class="process-scene" id="stage-direction" data-scene>
-        <div class="process-copy">
-          <p class="process-stage-tag"><b>03</b> Stage three · VAMPED</p>
-          <h2>Creative direction &amp;<br>purposeful motion.</h2>
-          <p>We translate your practice’s standard into typography, proportion, atmospheric light and measured motion. Rather than handing over flat mockups, we compose directly in the browser so you can feel the pacing, transitions and reading hold firsthand.</p>
-          <dl>
-            <dt>You bring</dt>
-            <dd>Your judgment as the visual language, rhythm and live pages take shape.</dd>
-            <dt>We shape</dt>
-            <dd>A bespoke visual system, purposeful motion choreography and a working browser prototype.</dd>
-            <dt>We review together</dt>
-            <dd>The live experience on desktop and phone before full production engineering.</dd>
-          </dl>
-        </div>
-        <div class="process-visual composition-visual" aria-label="Live browser composition aligning architectural imagery with editorial typography">
-          <div class="composition-chrome" aria-hidden="true">
-            <span>Live browser composition</span>
-            <span>Settled hold</span>
-          </div>
-          <div class="composition-image">
-            <img src="/aperture/xbd-architecture.webp" alt="Architectural elevation framed inside a live browser composition" loading="lazy">
-            <div class="composition-veil" aria-hidden="true"></div>
-          </div>
-          <span class="composition-type" aria-hidden="true">Made<br><em>to matter.</em></span>
-        </div>
-      </article>
-
-      <article class="process-scene" id="stage-build" data-scene>
-        <div class="process-copy">
-          <p class="process-stage-tag"><b>04</b> Stage four</p>
-          <h2>Bespoke build &amp;<br>quality assurance.</h2>
-          <p>We engineer the approved direction cleanly by hand, optimise imagery and video delivery, and test the entire visit from arrival through enquiry. Desktop, phone, touch, keyboard and reduced-motion states are each verified before handover.</p>
-          <dl>
-            <dt>You bring</dt>
-            <dd>Final approved copy, assets and your walkthrough of the finished build.</dd>
-            <dt>We shape</dt>
-            <dd>A fast, responsive, hand-coded website tested across viewports and interaction paths.</dd>
-            <dt>We review together</dt>
-            <dd>The complete live visit, enquiry check and clean launch handover.</dd>
-          </dl>
-        </div>
-        <div class="process-visual delivery-visual" aria-label="Desktop and mobile compositions verified together for quality assurance">
-          <div class="delivery-checks" aria-hidden="true">
-            <span>Desktop 1440px</span>
-            <span>Mobile 390px</span>
-            <span>Keyboard</span>
-            <span>Enquiry flow</span>
-          </div>
-          <div class="delivery-wide">
-            <img src="/flagship/media/studio-bespoke-screen.webp" alt="Desktop browser composition checked during quality assurance" loading="lazy">
-          </div>
-          <div class="delivery-phone">
-            <img src="/flagship/media/studio-bespoke-0.webp" alt="Mobile screen composition checked beside desktop" loading="lazy">
-          </div>
-          <span class="delivery-caption">One coherent presence.<br>Checked on every screen.</span>
-        </div>
-      </article>
+      <div class="approach-chapters">
+        <article class="approach-chapter is-active" id="stage-discovery">
+          <p class="label">Discovery &amp; direction</p>
+          <h2>First, we review<br>your current site.</h2>
+          <p>We start with your work, your ambitions and the people you want to reach. We look at what your current website says — and what it leaves unsaid.</p>
+          <p>Together, we agree what the new site needs to communicate. That becomes the basis for every decision that follows.</p>
+          <dl><dt>What you leave this stage with</dt><dd>A direction brief: audience, positioning, tone and priorities.</dd></dl>
+        </article>
+        <article class="approach-chapter" id="stage-narrative">
+          <p class="label">Narrative &amp; structure</p>
+          <h2>Select what proves<br>your standard.</h2>
+          <p>We work through your projects, images and ideas to find what deserves attention. We decide what to show, what to explain and what to leave out.</p>
+          <p>Then we map the pages and the route between them, so a visitor can understand your work and know how to get in touch.</p>
+          <dl><dt>What you leave this stage with</dt><dd>A site structure and a clear plan for the content on each page.</dd></dl>
+        </article>
+        <article class="approach-chapter" id="stage-direction">
+          <p class="label">Design &amp; movement</p>
+          <h2>Review it live<br>in your browser.</h2>
+          <p>The direction takes shape in a working browser prototype. Typography, composition and movement are considered together, with room for the work itself to lead.</p>
+          <p>You can use it, respond to it and see how it feels on a phone. We refine the experience together before completing the build.</p>
+          <dl><dt>What you leave this stage with</dt><dd>An agreed visual direction and a working prototype.</dd></dl>
+        </article>
+        <article class="approach-chapter" id="stage-build">
+          <p class="label">Build &amp; handover</p>
+          <h2>Hand-coded and tested<br>before launch.</h2>
+          <p>We build the complete site, prepare the media and check how the pages work together. We test navigation, forms, keyboard access and layouts across screen sizes.</p>
+          <p>You review the finished experience before launch. We walk you through what has been built and what you need to keep it useful.</p>
+          <dl><dt>What you leave this stage with</dt><dd>The finished website, a final walkthrough and a practical handover.</dd></dl>
+        </article>
+      </div>
     </section>
 
-    <section class="ed-invitation ink page-fold fold-reverse light-surface">
-      <p class="label">From a first conversation</p>
-      <h2>A direction we<br><em>build together.</em></h2>
-      <a class="ed-cta" href="/commission/">Explore the engagements <i class="ed-cta-arrow" aria-hidden="true">↗</i></a>
+    <section class="approach-invitation page-fold">
+      <div class="approach-outro-stage" aria-hidden="true">
+        <canvas data-approach-light="outro"></canvas>
+      </div>
+      <div class="approach-invitation-inner">
+        <p class="label">Next step</p>
+        <h2>See how we scope<br><em>your project.</em></h2>
+        <p>Compare our three engagement paths — Portfolio, Showroom and Retainer — with clear timelines and deliverables.</p>
+        <div class="approach-invitation-links">
+          <a class="approach-editorial-link" href="/commission/"><span>Explore engagements</span></a>
+          <a class="approach-editorial-link approach-editorial-link--quiet" href="/contact/"><span>Start a conversation</span></a>
+        </div>
+      </div>
     </section>
   </main>
   <!-- studio-footer -->

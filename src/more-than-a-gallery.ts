@@ -91,7 +91,7 @@ const principleSections = document.querySelectorAll<HTMLElement>('[data-principl
 const contactThreshold = document.querySelector<HTMLElement>('.contact-threshold');
 
 const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-const narrowViewportQuery = window.matchMedia('(max-width: 767px)');
+const narrowViewportQuery = window.matchMedia('(max-width: 1024px), (pointer: coarse)');
 const networkInformation = (
   navigator as Navigator & {
     connection?: NetworkInformation;

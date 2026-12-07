@@ -26,7 +26,7 @@ export function mountScenes() {
       context => {
         const { motion, wide, wheel, processStage } = context.conditions!;
         const allowMotion = Boolean(motion) && !paused;
-        const restoreArt = processStage && allowMotion ? undefined : placeProcessArt();
+        const restoreArt = (processStage && allowMotion) || !wide ? undefined : placeProcessArt();
 
         if (!allowMotion) {
           // Ensure static readable state for reduced/paused motion across all beats
@@ -36,7 +36,6 @@ export function mountScenes() {
 
         const cleanCuts = mountHandoffs(wide);
         mountSurfaces(wide);
-        mountType(wide);
         const restoreVisit = mountVisit(wide);
         const cleanProcess = processStage ? mountProcessStage() : undefined;
         mountExhibition(wide);
@@ -79,13 +78,10 @@ function setStaticVisitState() {
     li.style.clipPath = '';
     li.classList.add('is-active');
   });
-  passage.querySelectorAll<HTMLElement>('.visit-window__view').forEach((view, idx) => {
-    view.classList.toggle('is-active', idx === 1); // Show real project work frame cleanly in static state
-  });
 }
 
 function mountWheel() {
-  const lenis = new Lenis({ lerp: 0.17, autoRaf: false, smoothWheel: true, syncTouch: false });
+  const lenis = new Lenis({ lerp: 0.09, autoRaf: false, smoothWheel: true, syncTouch: false });
   const off = lenis.on('scroll', () => ScrollTrigger.update());
   const tick = (time: number) => lenis.raf(time * 1000);
   gsap.ticker.add(tick);
@@ -112,7 +108,7 @@ function handoff(panel: HTMLElement, wide: boolean) {
 
 function mountHandoffs(wide: boolean) {
   const chapters = Array.from(
-    document.querySelectorAll<HTMLElement>('.method, .collection, .standard, .instrument'),
+    document.querySelectorAll<HTMLElement>('.method, .collection, .instrument'),
   );
   chapters.forEach((panel, index) => {
     const reverse = index % 2 === 1;
@@ -120,13 +116,26 @@ function mountHandoffs(wide: boolean) {
   });
 
   const about = document.querySelector<HTMLElement>('.point');
+  const hero = document.querySelector<HTMLElement>('.hero');
   const questions = document.querySelector<HTMLElement>('.questions');
   if (about) {
     const fromHero = handoff(about, wide);
     bendEdge(about, fromHero, 0.78, 0.28, 0.55, 0.96);
-    fromHero.to('.hero-content', { y: () => -Math.min(innerHeight * 0.14, wide ? 120 : 50) }, 0);
-    fromHero.to('.hero-actions', { y: wide ? -38 : -14 }, 0);
-    fromHero.to('.field', { '--poster-lift': '-6%' }, 0);
+  }
+  if (hero) {
+    const heroExit = gsap.timeline({
+      defaults: { duration: 1, ease: 'none' },
+      scrollTrigger: {
+        trigger: hero,
+        start: 'top top',
+        end: 'bottom top',
+        scrub: wide ? 0.3 : 0.2,
+        invalidateOnRefresh: true,
+      },
+    });
+    heroExit.to('.hero-content', { y: () => -Math.min(innerHeight * 0.14, wide ? 120 : 44) }, 0);
+    heroExit.to('.hero-foot', { y: wide ? -34 : -12 }, 0);
+    heroExit.to('.field', { '--poster-lift': '-6%' }, 0);
   }
 
   if (questions) {
@@ -194,99 +203,6 @@ function mountSurfaces(wide: boolean) {
       },
     );
   }
-}
-
-function mountType(wide: boolean) {
-  for (const heading of document.querySelectorAll<HTMLElement>('[data-chapter-title]')) {
-    if (heading.id === 'pov-title') continue;
-
-    const reveal = gsap.timeline({
-      scrollTrigger: { trigger: heading, start: 'top 88%', toggleActions: 'play none none reverse' },
-    });
-    reveal.from(heading.querySelectorAll('.type-ink'), {
-      yPercent: 104,
-      skewY: wide ? 2.6 : 1.4,
-      duration: 0.96,
-      stagger: 0.16,
-      ease: 'power3.out',
-    });
-    const dot = heading.querySelector('.type-dot');
-    if (dot) {
-      reveal.from(dot, { opacity: 0, scale: 0.65, duration: 0.42, ease: 'back.out(1.6)' }, 0.46);
-    }
-    const copy = heading.parentElement?.querySelector(':scope > [data-chapter-copy], .instrument-intro-copy [data-chapter-copy]');
-    if (copy) reveal.from(copy, { y: 16, opacity: 0.35, duration: 0.78, ease: 'power2.out' }, 0.36);
-  }
-
-  for (const step of document.querySelectorAll<HTMLElement>('.process-step')) {
-    const title = step.querySelector('h3');
-    const description = step.querySelector('p:not(.label)');
-    if (title) {
-      gsap.from(title, {
-        y: 16,
-        opacity: 0.45,
-        duration: 0.72,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: step, start: 'top 90%', toggleActions: 'play none none reverse' },
-      });
-    }
-    if (description) {
-      gsap.from(description, {
-        y: 12,
-        opacity: 0.42,
-        duration: 0.78,
-        delay: 0.08,
-        ease: 'power2.out',
-        scrollTrigger: { trigger: step, start: 'top 90%', toggleActions: 'play none none reverse' },
-      });
-    }
-  }
-
-  mountAboutType(wide);
-}
-
-function mountAboutType(wide: boolean) {
-  const title = document.querySelector<HTMLElement>('#pov-title');
-  if (!title) return;
-  const [firstLine, secondLine] = Array.from(title.querySelectorAll('.type-ink'));
-  const words = title.querySelectorAll('.arrival-word');
-  const copy = document.querySelector('.point-copy');
-  const punctuation = title.querySelector('.type-stop');
-  if (!firstLine || !secondLine || !copy || !punctuation) return;
-
-  const dot = punctuation.querySelector('.type-stop__dot');
-  const echoes = punctuation.querySelectorAll('.type-stop__echo');
-
-  const reveal = gsap.timeline({
-    scrollTrigger: { trigger: title, start: 'top 82%', toggleActions: 'play none none reverse' },
-  });
-
-  reveal
-    .from(firstLine, { yPercent: 106, skewY: wide ? 3.2 : 1.6, duration: 0.98, ease: 'power3.out' }, 0)
-    .from(secondLine, { yPercent: 108, duration: 1.08, ease: 'power3.out' }, 0.22)
-    .from(words, { x: wide ? -20 : -8, y: 10, opacity: 0.48, stagger: 0.15, duration: 0.78, ease: 'power3.out' }, 0.42)
-    .from(copy.children, { y: 18, opacity: 0.3, stagger: 0.16, duration: 0.82, ease: 'power2.out' }, 0.7);
-
-  const punctuationReveal = gsap.timeline({
-    scrollTrigger: { trigger: secondLine.parentElement, start: 'bottom 94%', toggleActions: 'play none none reverse' },
-  });
-  punctuationReveal
-    .from(dot, { y: '.22em', scale: 0.7, opacity: 0, duration: 0.5, ease: 'back.out(1.6)' }, 0.7)
-    .fromTo(
-      echoes,
-      { x: 0, y: 0, opacity: 0, scale: 0.72 },
-      {
-        x: (index: number) => (index ? '.47em' : '.24em'),
-        y: (index: number) => (index ? '-.16em' : '-.075em'),
-        opacity: 0.81,
-        scale: 0.84,
-        duration: 0.4,
-        stagger: 0.12,
-        ease: 'power2.out',
-      },
-      0.92,
-    )
-    .to(echoes, { x: 0, y: 0, opacity: 0, scale: 0.54, duration: 0.48, stagger: 0.06, ease: 'power2.inOut' }, 1.62);
 }
 
 // Compact & reduced-motion layouts put every stage's real visual directly beside its explanation.
@@ -391,7 +307,7 @@ function mountExhibition(wide: boolean) {
 }
 
 /**
- * T13 — Rotating aperture synchronized with the 3 visitor takeaways:
+ * T13 — Readable sequence synchronized with the 3 visitor takeaways:
  *   0: Positioning ("Know what you do.")
  *   1: Real project evidence ("See how you think.")
  *   2: Clear contact invitation ("Know how to begin.")
@@ -401,18 +317,16 @@ function mountVisit(wide: boolean) {
   const passage = document.querySelector<HTMLElement>('.visit-passage');
   if (!passage) return () => {};
   const spreads = Array.from(passage.querySelectorAll<HTMLElement>('.visit-sequence li'));
-  const views = Array.from(passage.querySelectorAll<HTMLElement>('.visit-window__view'));
   const stage = passage.querySelector<HTMLElement>('.visit-stage');
   if (!stage || spreads.length < 3) return () => {};
 
   function setStep(activeIndex: number) {
     passage!.dataset.visitStep = String(activeIndex);
-    views.forEach((view, idx) => view.classList.toggle('is-active', idx === activeIndex));
     spreads.forEach((li, idx) => li.classList.toggle('is-active', idx === activeIndex));
   }
 
   // Only pin/direct on tall desktop viewports where sticky hold is comfortable;
-  // mobile shows all 3 thoughts sequentially with synced iris reveal and zero clipping.
+  // mobile shows all 3 thoughts sequentially without clipping.
   if (!wide || innerHeight < 620) {
     setStaticVisitState();
     const st = ScrollTrigger.create({
@@ -422,9 +336,6 @@ function mountVisit(wide: boolean) {
       onUpdate: self => {
         const idx = self.progress < 0.34 ? 0 : self.progress < 0.68 ? 1 : 2;
         passage.dataset.visitStep = String(idx);
-        views.forEach((view, i) => view.classList.toggle('is-active', i === idx));
-        stage.style.setProperty('--iris-turn', `${(-20 + self.progress * 110).toFixed(1)}deg`);
-        stage.style.setProperty('--blade-spread', `${(14 + self.progress * 24).toFixed(1)}%`);
       },
     });
     return () => {
@@ -454,19 +365,19 @@ function mountVisit(wide: boolean) {
   for (let index = 1; index < spreads.length; index++) {
     const at = index - 0.52;
     turns
-      .to(spreads[index - 1], { yPercent: -18, opacity: 0, duration: 0.32, ease: 'power2.in' }, at)
+      .to(spreads[index - 1], { yPercent: -10, opacity: 0, duration: 0.16, ease: 'power2.in' }, at)
       .fromTo(
         spreads[index],
         { clipPath: 'inset(100% 0 0 0)', yPercent: 14, opacity: 0 },
-        { clipPath: 'inset(0% 0 0 0)', yPercent: 0, opacity: 1, duration: 0.38, ease: 'power2.out' },
-        at + 0.14,
+        { clipPath: 'inset(0% 0 0 0)', yPercent: 0, opacity: 1, duration: 0.24, ease: 'power2.out' },
+        at + 0.20,
       );
   }
 
   turns.fromTo(
     stage,
-    { '--iris-turn': '-28deg', '--blade-spread': '18%' },
-    { '--iris-turn': '108deg', '--blade-spread': '44%', ease: 'none', duration: 2.4 },
+    { '--material-progress': 0 },
+    { '--material-progress': 1, ease: 'none', duration: 2.4 },
     0,
   );
 

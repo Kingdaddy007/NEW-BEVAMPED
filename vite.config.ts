@@ -42,8 +42,6 @@ export default defineConfig({
         bespoke: resolve(__dirname, 'work/studio-bespoke/index.html'),
         laterite: resolve(__dirname, 'work/laterite/index.html'),
         xbd: resolve(__dirname, 'work/xbd-collective/index.html'),
-        flagship: resolve(__dirname, 'flagship/index.html'),
-        flagshipWork: resolve(__dirname, 'flagship/work.html'),
         privacy: resolve(__dirname, 'privacy.html'),
         legal: resolve(__dirname, 'legal.html'),
         moreThanAGallery: resolve(__dirname, 'more-than-a-gallery/index.html'),

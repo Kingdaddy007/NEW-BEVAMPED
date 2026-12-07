@@ -1,28 +1,13 @@
-import './editorial-pages.css';
+import { initApproachExperience } from './approach-stage';
+import { initAboutExperience } from './about-stage';
+import { initCommissionExperience } from './commission-stage';
+import { initContactExperience } from './contact-stage';
 import {
   getMotionState,
   plateauPhase,
   subscribeMotionState,
   type MotionState,
 } from '../utils/motion-contract';
-
-const ENGAGEMENT_MAP: Record<string, { value: string; label: string; starter: string }> = {
-  portfolio: {
-    value: 'portfolio',
-    label: 'The Portfolio (Single page, 2-3 weeks)',
-    starter: 'I would like to discuss The Portfolio for a focused body of work.',
-  },
-  showroom: {
-    value: 'showroom',
-    label: 'The Showroom (Multi-page flagship, 4-6 weeks)',
-    starter: 'I would like to discuss The Showroom for a multi-page flagship website.',
-  },
-  retainer: {
-    value: 'retainer',
-    label: 'The Retainer (Ongoing partnership)',
-    starter: 'I would like to discuss The Retainer for ongoing design and development support.',
-  },
-};
 
 function isMotionReduced(state?: MotionState): boolean {
   return (state ?? getMotionState()).reduced;
@@ -246,258 +231,20 @@ function initAtmosphericLight(getState: () => MotionState) {
     }
   }
 
-  let rafId = 0;
-  let lastNow = 0;
-  let phase = 0;
-
-  const resetStatic = () => {
+  // Autonomous light belongs to the visibility-gated Canvas renderer. Keep
+  // this layer event-driven; repainting every CSS gradient on every page at
+  // 24 Hz caused unnecessary work even when those sections were offscreen.
+  return () => {
+    if (!getState().reduced) return;
     for (const surface of surfaces) {
-      surface.style.setProperty('--light-x', '66%');
-      surface.style.setProperty('--light-y', '30%');
+      surface.style.removeProperty('--light-x');
+      surface.style.removeProperty('--light-y');
     }
     for (const layer of driftLayers) {
-      layer.style.setProperty('--drift-x', '0px');
-      layer.style.setProperty('--drift-y', '0px');
+      layer.style.removeProperty('--drift-x');
+      layer.style.removeProperty('--drift-y');
     }
   };
-
-  const tick = (now: number) => {
-    if (getState().reduced || document.hidden) {
-      rafId = 0;
-      return;
-    }
-    rafId = requestAnimationFrame(tick);
-    if (now - lastNow < 42) return;
-    const dt = lastNow ? Math.min(80, now - lastNow) : 16;
-    lastNow = now;
-    phase += dt * 0.00042;
-
-    const driftX = Math.sin(phase) * 10;
-    const driftY = Math.cos(phase * 0.78) * 8;
-    for (const layer of driftLayers) {
-      layer.style.setProperty('--drift-x', `${driftX.toFixed(1)}px`);
-      layer.style.setProperty('--drift-y', `${driftY.toFixed(1)}px`);
-    }
-
-    const lx = 64 + Math.sin(phase * 0.85) * 11;
-    const ly = 30 + Math.cos(phase * 0.65) * 9;
-    for (const surface of surfaces) {
-      if (pointerOwned.has(surface)) continue;
-      surface.style.setProperty('--light-x', `${lx.toFixed(1)}%`);
-      surface.style.setProperty('--light-y', `${ly.toFixed(1)}%`);
-    }
-  };
-
-  const sync = () => {
-    if (getState().reduced || document.hidden) {
-      if (rafId) {
-        cancelAnimationFrame(rafId);
-        rafId = 0;
-      }
-      if (getState().reduced) resetStatic();
-      return;
-    }
-    if (!rafId) {
-      lastNow = 0;
-      rafId = requestAnimationFrame(tick);
-    }
-  };
-
-  document.addEventListener('visibilitychange', sync);
-  return sync;
-}
-
-/**
- * Contact Page illuminated writing surface + real validation + honest mailto draft (T17).
- */
-function initContactForm(getState: () => MotionState) {
-  const form = document.querySelector<HTMLFormElement>('.ed-contact-form');
-  if (!form) return;
-
-  const nameInput = form.querySelector<HTMLInputElement>('#contact-name');
-  const emailInput = form.querySelector<HTMLInputElement>('#contact-email');
-  const engagementSelect = form.querySelector<HTMLSelectElement>('#contact-engagement');
-  const siteInput = form.querySelector<HTMLInputElement>('#contact-site');
-  const projectInput = form.querySelector<HTMLTextAreaElement>('#contact-project');
-  const statusEl = form.querySelector<HTMLElement>('[role="status"]');
-
-  const setFormLight = (target: HTMLElement) => {
-    if (getState().reduced) return;
-    const formRect = form.getBoundingClientRect();
-    const targetRect = target.getBoundingClientRect();
-    if (formRect.height <= 0) return;
-    const relY = ((targetRect.top - formRect.top + targetRect.height / 2) / formRect.height) * 100;
-    const clamped = Math.max(12, Math.min(88, relY));
-    form.style.setProperty('--form-light-y', `${clamped.toFixed(1)}%`);
-    form.style.setProperty('--form-light-opacity', '1');
-  };
-
-  form.addEventListener('focusin', (event) => {
-    const field = event.target as HTMLElement | null;
-    if (field && field.matches('input, select, textarea, button')) {
-      setFormLight(field);
-    }
-  });
-
-  form.addEventListener('focusout', () => {
-    if (!form.matches(':focus-within')) {
-      form.style.setProperty('--form-light-opacity', '0.65');
-    }
-  });
-
-  // Clean ?engagement= query prefill
-  const queryEngagement = new URLSearchParams(window.location.search).get('engagement')?.toLowerCase() ?? '';
-  const matched = ENGAGEMENT_MAP[queryEngagement];
-  if (matched) {
-    if (engagementSelect) engagementSelect.value = matched.value;
-    if (projectInput && !projectInput.value.trim()) {
-      projectInput.value = `${matched.starter} `;
-    }
-  }
-
-  const setFieldError = (input: HTMLElement | null, errorId: string, message: string) => {
-    const errEl = document.getElementById(errorId);
-    if (errEl) errEl.textContent = message;
-    if (input) {
-      if (message) input.setAttribute('aria-invalid', 'true');
-      else input.removeAttribute('aria-invalid');
-    }
-  };
-
-  const clearFieldOnInput = (input: HTMLElement | null, errorId: string) => {
-    input?.addEventListener('input', () => {
-      if (input.getAttribute('aria-invalid') === 'true') {
-        setFieldError(input, errorId, '');
-      }
-    });
-  };
-
-  clearFieldOnInput(nameInput, 'error-contact-name');
-  clearFieldOnInput(emailInput, 'error-contact-email');
-  clearFieldOnInput(siteInput, 'error-contact-site');
-  clearFieldOnInput(projectInput, 'error-contact-project');
-
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-
-    const name = (nameInput?.value ?? '').trim();
-    const email = (emailInput?.value ?? '').trim();
-    const rawSite = (siteInput?.value ?? '').trim();
-    const project = (projectInput?.value ?? '').trim();
-    const engagementKey = engagementSelect?.value ?? '';
-    const engagementLabel = ENGAGEMENT_MAP[engagementKey]?.label ?? '';
-
-    let firstInvalid: HTMLElement | null = null;
-    const errors: string[] = [];
-
-    if (!name) {
-      const msg = 'Please enter your name so we know who we are replying to.';
-      setFieldError(nameInput, 'error-contact-name', msg);
-      errors.push('name');
-      firstInvalid ??= nameInput;
-    } else {
-      setFieldError(nameInput, 'error-contact-name', '');
-    }
-
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-    if (!email) {
-      const msg = 'Please enter your email address.';
-      setFieldError(emailInput, 'error-contact-email', msg);
-      errors.push('email');
-      firstInvalid ??= emailInput;
-    } else if (!emailPattern.test(email)) {
-      const msg = 'Please enter a valid email address (for example, name@studio.com).';
-      setFieldError(emailInput, 'error-contact-email', msg);
-      errors.push('email');
-      firstInvalid ??= emailInput;
-    } else {
-      setFieldError(emailInput, 'error-contact-email', '');
-    }
-
-    let normalizedSite = '';
-    if (rawSite) {
-      const candidate = /^https?:\/\//i.test(rawSite) ? rawSite : `https://${rawSite}`;
-      try {
-        const parsed = new URL(candidate);
-        if (!parsed.hostname.includes('.')) throw new Error('Invalid host');
-        normalizedSite = parsed.toString();
-        setFieldError(siteInput, 'error-contact-site', '');
-      } catch {
-        const msg = 'Please enter a valid website URL (or leave this field blank).';
-        setFieldError(siteInput, 'error-contact-site', msg);
-        errors.push('website');
-        firstInvalid ??= siteInput;
-      }
-    } else {
-      setFieldError(siteInput, 'error-contact-site', '');
-    }
-
-    if (project.length < 10) {
-      const msg = 'Please share a short note about what you are building (at least a few words).';
-      setFieldError(projectInput, 'error-contact-project', msg);
-      errors.push('project note');
-      firstInvalid ??= projectInput;
-    } else {
-      setFieldError(projectInput, 'error-contact-project', '');
-    }
-
-    if (errors.length > 0) {
-      if (statusEl) {
-        statusEl.dataset.tone = 'error';
-        statusEl.textContent = `Please check the highlighted ${errors.join(', ')} before opening your email draft. Your entries have been kept.`;
-      }
-      firstInvalid?.focus();
-      if (firstInvalid) setFormLight(firstInvalid);
-      return;
-    }
-
-    const subject = engagementLabel
-      ? `BEVAMPED enquiry (${engagementLabel.split(' (')[0]}) — ${name}`
-      : `BEVAMPED project enquiry — ${name}`;
-
-    const lines = [
-      'Hello BEVAMPED,',
-      '',
-      project,
-      '',
-      `Name: ${name}`,
-      `Email: ${email}`,
-    ];
-    if (engagementLabel) lines.push(`Engagement: ${engagementLabel}`);
-    if (normalizedSite) lines.push(`Current website: ${normalizedSite}`);
-
-    const mailtoUrl =
-      'mailto:hello@bevamped.studio?subject=' +
-      encodeURIComponent(subject) +
-      '&body=' +
-      encodeURIComponent(lines.join('\n'));
-
-    form.dataset.lastMailto = mailtoUrl;
-
-    if (statusEl) {
-      statusEl.dataset.tone = 'ready';
-      statusEl.textContent = '';
-
-      const summary = document.createElement('p');
-      summary.textContent =
-        'Your pre-filled email draft is ready to open in your email app. Nothing was sent automatically — review and send it from your mail app, or use the direct draft link below.';
-      statusEl.appendChild(summary);
-
-      const directLink = document.createElement('a');
-      directLink.className = 'draft-direct-link';
-      directLink.href = mailtoUrl;
-      directLink.textContent = 'Open email draft to hello@bevamped.studio';
-      statusEl.appendChild(directLink);
-    }
-
-    // Trigger the email client cleanly via synthetic anchor click
-    const launcher = document.createElement('a');
-    launcher.href = mailtoUrl;
-    launcher.style.display = 'none';
-    document.body.appendChild(launcher);
-    launcher.click();
-    launcher.remove();
-  });
 }
 
 // Boot all editorial page behaviors under the shared motion contract
@@ -507,13 +254,17 @@ function mountEditorialPages() {
 
   const syncScenes = initScrollScenes(getState);
   const syncLight = initAtmosphericLight(getState);
+  initApproachExperience(getState);
+  initAboutExperience(getState);
+  const syncCommission = initCommissionExperience(getState);
   initTactileFaq(document);
-  initContactForm(getState);
+  initContactExperience(getState);
 
   subscribeMotionState((state) => {
     currentMotion = state;
     syncScenes(state);
     syncLight();
+    syncCommission();
   });
 }
 

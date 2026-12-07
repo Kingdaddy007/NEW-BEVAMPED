@@ -1,56 +1,153 @@
-  <script>
-    (() => {
-      try {
-        const root = document.documentElement;
-        const motionPaused = localStorage.getItem('bevamped-motion') === 'paused';
-        if (motionPaused) root.dataset.motion = 'paused';
-        const stored = sessionStorage.getItem('bevamped-transition');
-        if (!stored) return;
-        sessionStorage.removeItem('bevamped-transition');
-        const navEntry = performance.getEntriesByType('navigation')[0];
-        if (navEntry && navEntry.type === 'back_forward') return;
-        if (motionPaused || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+<style>
+  html[data-menu-boot] .mast:not(.menu-ready) .main-nav { display: none !important; }
+  html[data-veil="enter-hold"]::before,
+  html[data-veil="enter-hold"]::after,
+  html[data-veil="enter-reveal"]::before,
+  html[data-veil="enter-reveal"]::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 64% 58% at 62% 48%, rgba(194, 154, 98, 0.12), transparent 72%),
+      #140d13;
+    will-change: clip-path;
+  }
+  html[data-veil="enter-hold"]::before {
+    clip-path: polygon(0 0, 100% 0, 100% 36.3%, 0 62.3%);
+  }
+  html[data-veil="enter-hold"]::after {
+    clip-path: polygon(0 61.7%, 100% 35.7%, 100% 100%, 0 100%);
+  }
+  html[data-veil="enter-reveal"]::before {
+    animation: bevamped-aperture-open-top 260ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
+  }
+  html[data-veil="enter-reveal"]::after {
+    animation: bevamped-aperture-open-bottom 260ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
+  }
+  @keyframes bevamped-aperture-open-top {
+    0% { clip-path: polygon(0 0, 100% 0, 100% 36.3%, 0 62.3%); }
+    100% { clip-path: polygon(0 0, 100% 0, 100% 0%, 0 0%); }
+  }
+  @keyframes bevamped-aperture-open-bottom {
+    0% { clip-path: polygon(0 61.7%, 100% 35.7%, 100% 100%, 0 100%); }
+    100% { clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%); }
+  }
+</style>
+<script>
+(() => {
+  const root = document.documentElement;
+  root.dataset.menuBoot = 'pending';
+  document.addEventListener('DOMContentLoaded', () => { delete root.dataset.menuBoot; }, { once: true });
 
-        const ticket = JSON.parse(stored);
-        const normalize = (u) => {
-          const parsed = new URL(u, location.origin);
-          return parsed.origin + parsed.pathname.replace(/\/index\.html$/i, '/').replace(/\/?$/, '/');
-        };
-        if (!ticket || !ticket.url || Date.now() - Number(ticket.time || 0) > 8000) return;
-        if (normalize(ticket.url) !== normalize(location.href)) return;
+  const suppressed = () =>
+    root.dataset.motion === 'paused' ||
+    matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        const kind = ticket.kind === 'project' || ticket.kind === 'handoff' ? ticket.kind : 'aperture';
-        if (typeof ticket.tone === 'string' && /^#[0-9a-f]{3,8}$/i.test(ticket.tone)) {
-          root.style.setProperty('--route-ground', ticket.tone);
-        }
-        if (typeof ticket.veil === 'string' && ticket.veil.length < 64) {
-          root.style.setProperty('--route-veil', ticket.veil);
-        }
-        if (typeof ticket.ox === 'string' && /^\d+(\.\d+)?%$/.test(ticket.ox)) {
-          root.style.setProperty('--route-ox', ticket.ox);
-        }
-        if (typeof ticket.oy === 'string' && /^\d+(\.\d+)?%$/.test(ticket.oy)) {
-          root.style.setProperty('--route-oy', ticket.oy);
-        }
+  let veilTicket = null;
+  let handoffTicket = null;
+  let aligned = false;
 
-        root.dataset.transitionKind = kind;
-        root.dataset.studioCurtain = 'arrival';
-        root.classList.remove('arrival');
+  try {
+    if (localStorage.getItem('bevamped-motion') === 'paused') root.dataset.motion = 'paused';
+    const nav = performance.getEntriesByType('navigation')[0];
+    const isBackForward = nav && nav.type === 'back_forward';
 
-        window.addEventListener('pagereveal', (event) => {
-          if (!event.viewTransition) return;
-          void event.viewTransition.ready.catch(() => {});
-          event.viewTransition.skipTransition();
-        }, { once: true });
+    veilTicket = JSON.parse(sessionStorage.getItem('bevamped-route-veil') || 'null');
+    sessionStorage.removeItem('bevamped-route-veil');
+    if (
+      !veilTicket ||
+      isBackForward ||
+      suppressed() ||
+      Date.now() - veilTicket.time > 6000
+    ) {
+      veilTicket = null;
+    }
 
+    handoffTicket = JSON.parse(sessionStorage.getItem('bevamped-case-handoff') || 'null');
+    sessionStorage.removeItem('bevamped-case-handoff');
+    if (
+      !handoffTicket ||
+      handoffTicket.url !== location.href ||
+      Date.now() - handoffTicket.time > 8000 ||
+      isBackForward ||
+      !Number.isFinite(handoffTicket.top)
+    ) {
+      handoffTicket = null;
+    }
+  } catch {
+    veilTicket = null;
+    handoffTicket = null;
+  }
+
+  if (veilTicket) {
+    root.classList.remove('arrival');
+    root.dataset.veil = 'enter-hold';
+
+    const release = () => {
+      if (root.dataset.veil !== 'enter-hold') return;
+      requestAnimationFrame(() => {
+        root.dataset.veil = 'enter-reveal';
         window.setTimeout(() => {
-          if (root.dataset.studioCurtain === 'arrival') {
-            delete root.dataset.studioCurtain;
-            delete root.dataset.transitionKind;
+          if (root.dataset.veil === 'enter-reveal') {
+            delete root.dataset.veil;
           }
-        }, 980);
-      } catch {
-        // Direct navigation still works when storage or URL parsing is restricted.
+        }, 280);
+      });
+    };
+
+    if (document.readyState !== 'loading') {
+      release();
+    } else {
+      document.addEventListener('DOMContentLoaded', release, { once: true });
+      window.setTimeout(release, 110);
+    }
+    window.setTimeout(() => {
+      if (root.dataset.veil === 'enter-hold' || root.dataset.veil === 'enter-reveal') {
+        delete root.dataset.veil;
       }
-    })();
-  </script>
+    }, 650);
+  }
+
+  const align = () => {
+    const header = document.querySelector('.case-header');
+    if (!handoffTicket || !header || aligned) return;
+    aligned = true;
+    root.style.setProperty('--case-scroll-start', '0px');
+    root.style.setProperty('--case-scroll-end', (innerHeight * 0.69) + 'px');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  };
+
+  if (handoffTicket) {
+    if ('scrollRestoration' in history) {
+      try { history.scrollRestoration = 'manual'; } catch {}
+    }
+    const lockUntil = performance.now() + 750;
+    const absorbMomentum = (e) => {
+      if (performance.now() < lockUntil) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+    };
+    window.addEventListener('wheel', absorbMomentum, { passive: false, capture: true });
+    window.addEventListener('touchmove', absorbMomentum, { passive: false, capture: true });
+    window.setTimeout(() => {
+      window.removeEventListener('wheel', absorbMomentum, true);
+      window.removeEventListener('touchmove', absorbMomentum, true);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }, 780);
+    window.addEventListener('load', () => {
+      if (performance.now() < lockUntil) window.scrollTo({ top: 0, behavior: 'instant' });
+    }, { once: true });
+  }
+
+  document.addEventListener('DOMContentLoaded', align, { once: true });
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) {
+      delete root.dataset.veil;
+    }
+  });
+})();
+</script>

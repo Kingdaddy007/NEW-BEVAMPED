@@ -7,7 +7,8 @@
 
 @font-face {
   font-family: Barlow;
-  src: url('/flagship/fonts/Barlow-Regular.ttf') format('truetype');
+  src: url('/flagship/fonts/barlow-regular-latin.woff') format('woff'),
+       url('/flagship/fonts/Barlow-Regular.ttf') format('truetype');
   font-display: swap;
 }
 
@@ -32,10 +33,11 @@
   --surface-light-y: 36%;
 
   position: relative;
+  z-index: 4;
   isolation: isolate;
   margin: 0;
   color: var(--footer-ink);
-  background: var(--footer-paper);
+  background: transparent;
   font: 400 clamp(16px, 1.1vw, 19px)/1.46 Barlow, Arial, sans-serif;
   scroll-margin-top: 90px;
 }
@@ -46,47 +48,49 @@
 .studio-footer__anchor { position: absolute; inset: 0 auto auto 0; scroll-margin-top: 90px; }
 
 /* --------------------------------------------------------------------------
-   Upper Study A Dual-Layer Optical Boundary (no straight horizontal cut)
+   Upper Optical Boundary — Clipped Directly on the Live Topographic Canvas
+   Zero solid flat black strip above the canvas!
    -------------------------------------------------------------------------- */
 .studio-footer__upper-halo,
 .studio-footer__upper-edge {
-  position: absolute;
-  left: 0;
-  right: 0;
-  pointer-events: none;
-}
-
-.studio-footer__upper-halo {
-  top: calc(-1 * var(--edge-depth) - clamp(14px, 2.2vw, 30px));
-  height: calc(var(--edge-depth) + clamp(18px, 2.6vw, 34px));
-  z-index: 0;
-  background: linear-gradient(180deg, rgba(194, 154, 98, .36) 0%, rgba(40, 29, 37, .42) 56%, transparent 100%);
-  clip-path: var(--upper-cut-halo, polygon(0% 52%, 25% 18%, 50% 6%, 75% 18%, 100% 52%, 100% 100%, 0% 100%));
-}
-
-.studio-footer__upper-edge {
-  top: calc(-1 * var(--edge-depth));
-  height: calc(var(--edge-depth) + 2px);
-  z-index: 1;
-  background: #21181f;
-  clip-path: var(--upper-cut-outline, polygon(0% 60%, 25% 26%, 50% 14%, 75% 26%, 100% 60%, 100% 100%, 0% 100%));
+  display: none;
 }
 
 /* --------------------------------------------------------------------------
-   Closing Invitation Stage (Autonomous Warm Layered Light + Pointer Response)
+   Closing Invitation Stage (Obsidian-Plum Topographic Silk + Pointer Response)
+   Sits at z-index: 3 above the sticky curtain-reveal footer index beneath it.
    -------------------------------------------------------------------------- */
 .studio-footer__scene {
   position: relative;
+  z-index: 3;
   isolation: isolate;
   overflow: hidden;
-  background: linear-gradient(164deg, #21181f 0%, var(--footer-plum) 52%, #1d151b 100%);
+  margin-top: calc(-1 * var(--edge-depth));
+  padding-top: var(--edge-depth);
+  background:
+    radial-gradient(ellipse 68% 72% at 72% 40%, rgba(194, 154, 98, .18), transparent 68%),
+    linear-gradient(164deg, #160f15 0%, #1d141c 52%, #130d12 100%);
   color: var(--footer-ivory);
+  clip-path: var(
+    --scene-cut-outline,
+    polygon(
+      0% calc(var(--edge-depth) * 0.58),
+      25% calc(var(--edge-depth) * 0.24),
+      50% calc(var(--edge-depth) * 0.14),
+      75% calc(var(--edge-depth) * 0.24),
+      100% calc(var(--edge-depth) * 0.58),
+      100% 100%,
+      75% calc(100% - var(--lower-edge-depth) * 0.44),
+      50% calc(100% - var(--lower-edge-depth) * 0.68),
+      25% calc(100% - var(--lower-edge-depth) * 0.44),
+      0% 100%
+    )
+  );
   scroll-margin-top: 90px;
 }
 
 .studio-footer__atmosphere,
-.studio-footer__film,
-.studio-footer__planes,
+.studio-footer__topo,
 .studio-footer__reflection {
   position: absolute;
   inset: 0;
@@ -96,8 +100,17 @@
 .studio-footer__atmosphere {
   z-index: -1;
   overflow: hidden;
-  background: radial-gradient(ellipse 68% 72% at 72% 36%, rgba(194, 154, 98, .22), rgba(40, 29, 37, .96) 72%);
+  background: radial-gradient(ellipse 68% 72% at 72% 36%, rgba(194, 154, 98, .18), #140e13 72%);
 }
+
+.studio-footer__topo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity .55s ease;
+}
+.studio-footer__topo.ready { opacity: 1; }
 
 .studio-footer__film {
   inset: -14% -2%;
@@ -201,7 +214,7 @@
   grid-template-columns: minmax(0, 1.35fr) minmax(260px, .82fr);
   align-items: center;
   gap: clamp(28px, 6vw, 112px);
-  padding: clamp(72px, 10vh, 134px) var(--footer-gutter) calc(var(--lower-edge-depth) + clamp(68px, 10vh, 136px));
+  padding: clamp(72px, 10vh, 134px) var(--footer-gutter) calc(var(--lower-edge-depth) + clamp(62px, 8.5vh, 118px));
 }
 
 .studio-footer__eyebrow {
@@ -304,19 +317,41 @@
 }
 
 .studio-footer__email { color: var(--footer-ivory); }
-.studio-footer__email::after,
+.studio-footer__email::before,
+.studio-footer__email::after {
+  position: absolute;
+  content: "";
+  inset: auto 0 6px;
+  height: 1.5px;
+  background: currentColor;
+  pointer-events: none;
+}
+.studio-footer__email::before {
+  opacity: .56;
+  transform: scaleX(1);
+  transform-origin: right center;
+  transition: transform .36s cubic-bezier(0.55, 0.06, 0.68, 0.19) 0s;
+}
+.studio-footer__email::after {
+  opacity: 1;
+  background: var(--footer-bronze);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .42s cubic-bezier(0.16, 1, 0.3, 1) 0s;
+}
+.studio-footer__email:is(:hover, :focus-visible)::before { transform: scaleX(0); }
+.studio-footer__email:is(:hover, :focus-visible)::after { transform: scaleX(1); transition-delay: 0.14s; }
+
 .studio-footer__links a::after {
   position: absolute;
   content: "";
   inset: auto 0 6px;
-  height: 1px;
-  background: currentColor;
+  height: 1.5px;
+  background: var(--footer-brass);
   transform: scaleX(0);
-  transform-origin: left;
-  transition: transform .34s var(--footer-ease);
+  transform-origin: left center;
+  transition: transform .4s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.studio-footer__email::after { transform: scaleX(1); opacity: .52; }
-.studio-footer__email:is(:hover, :focus-visible)::after { opacity: 1; }
 .studio-footer__links a:is(:hover, :focus-visible)::after { transform: scaleX(1); }
 
 .studio-footer__motion {
@@ -344,39 +379,38 @@
 }
 
 /* --------------------------------------------------------------------------
-   Lower Study A Dual-Layer Optical Boundary into Navigation & Legal Surface
-   Zero straight dividing rule!
+   Grounded Architectural Footer Index
+   Sits cleanly in normal document flow beneath the curved bottom arch of
+   .studio-footer__scene — zero sticky overlap, zero scroll peeking.
    -------------------------------------------------------------------------- */
 .studio-footer__index {
-  --edge-depth: var(--lower-edge-depth);
   position: relative;
+  z-index: 1;
   isolation: isolate;
-  background: linear-gradient(180deg, var(--footer-ivory) 0%, var(--footer-paper) 54%, #e5dbcd 100%);
+  overflow: hidden;
+  margin-top: calc(-1 * var(--lower-edge-depth));
+  padding-top: var(--lower-edge-depth);
+  background: linear-gradient(180deg, var(--footer-paper) 0%, #e7ddd0 100%);
   color: var(--footer-ink);
+}
+
+.studio-footer__paper-topo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .5s ease;
+}
+.studio-footer__paper-topo.ready {
+  opacity: 0.64;
 }
 
 .studio-footer__lower-halo,
 .studio-footer__lower-edge {
-  position: absolute;
-  left: 0;
-  right: 0;
-  pointer-events: none;
-}
-
-.studio-footer__lower-halo {
-  top: calc(-1 * var(--lower-edge-depth) - clamp(12px, 1.8vw, 26px));
-  height: calc(var(--lower-edge-depth) + clamp(16px, 2.2vw, 30px));
-  z-index: 0;
-  background: linear-gradient(180deg, rgba(226, 181, 148, .38) 0%, rgba(242, 233, 221, .20) 58%, transparent 100%);
-  clip-path: var(--lower-cut-halo, polygon(0% 54%, 25% 18%, 50% 6%, 75% 18%, 100% 54%, 100% 100%, 0% 100%));
-}
-
-.studio-footer__lower-edge {
-  top: calc(-1 * var(--lower-edge-depth));
-  height: calc(var(--lower-edge-depth) + 2px);
-  z-index: 1;
-  background: var(--footer-ivory);
-  clip-path: var(--lower-cut-outline, polygon(0% 62%, 25% 28%, 50% 14%, 75% 28%, 100% 62%, 100% 100%, 0% 100%));
+  display: none;
 }
 
 .studio-footer__index-inner {
@@ -389,7 +423,7 @@
   grid-template-columns: minmax(0, 1.65fr) repeat(3, minmax(0, 1fr));
   align-items: start;
   gap: clamp(22px, 4.8vw, 84px);
-  padding: clamp(32px, 4.4vw, 68px) var(--footer-gutter) clamp(44px, 5.5vw, 82px);
+  padding: clamp(46px, 5.4vw, 84px) var(--footer-gutter) clamp(48px, 5.8vw, 88px);
   font-size: 16px;
 }
 
@@ -470,12 +504,15 @@
   .studio-footer__motion { right: 16px; bottom: calc(var(--lower-edge-depth) + 14px); }
 }
 
-/* Reduced motion & site-wide Pause Motion equivalence (retains curved arches statically) */
+/* Reduced motion & site-wide Pause Motion equivalence */
 @media (prefers-reduced-motion: reduce) {
   .studio-footer *, .studio-footer *::before, .studio-footer *::after {
     animation: none !important;
     transition: none !important;
   }
+  .studio-footer__index { position: relative; margin-top: 0; padding-top: 0; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; --footer-reveal: 1 !important; }
+  .studio-footer__index::after { display: none; }
+  .studio-footer__index-inner { transform: none !important; opacity: 1 !important; }
   .studio-footer__film { transform: none !important; }
   .studio-footer__motion { display: none !important; }
 }
@@ -485,4 +522,8 @@ html[data-motion="paused"] .studio-footer *::before,
 html[data-motion="paused"] .studio-footer *::after {
   animation-play-state: paused !important;
 }
+html[data-motion="paused"] .studio-footer__index { visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; --footer-reveal: 1 !important; }
+html[data-motion="paused"] .studio-footer__index-inner { transform: none !important; opacity: 1 !important; }
 html[data-motion="paused"] .studio-footer__film { transform: none !important; }
+
+.studio-footer__upper-halo, .studio-footer__lower-halo { display: none; }

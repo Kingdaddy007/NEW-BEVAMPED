@@ -111,16 +111,31 @@
 }
 .page-intro-copy, .contact-intro > p:last-of-type { font-size: clamp(19px, 1.75vw, 26px); max-width: 42ch; margin-top: 1.55rem; }
 
-/* The gallery starts below an unbroken typographic opening. */
-.work-page main { position: relative; isolation: isolate; background: linear-gradient(170deg, #f3ece1 9%, #e6dbd0 49%, #f4ebdf); }
-.work-page .page-optics { position: fixed; }
+/* The gallery starts below an unbroken typographic opening on an obsidian-plum room. */
+.work-page main {
+  position: relative;
+  isolation: isolate;
+  background: #130d12;
+  color: var(--ivory);
+}
+.work-page .page-optics {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity .55s ease;
+}
+.work-page .page-optics.ready { opacity: 1; }
 .work-cover {
-  padding: clamp(148px, 22svh, 235px) var(--gut) clamp(48px, 7vw, 112px);
+  padding: clamp(148px, 22svh, 235px) var(--gut) clamp(64px, 8vw, 128px);
   text-align: center;
 }
-.work-cover h1 { font-size: clamp(76px, 13vw, 219px); }
-.work-cover h1 em { color: #693b2d; }
-.work-cover p { max-width: 36ch; margin: 1.35rem auto 0; font-size: clamp(18px, 1.65vw, 26px); }
+.work-cover .label { color: var(--bronze); }
+.work-cover h1 { font-size: clamp(76px, 13vw, 219px); color: var(--ivory); }
+.work-cover h1 em { color: var(--bronze); }
+.work-cover p { max-width: 38ch; margin: 1.35rem auto 0; font-size: clamp(18px, 1.65vw, 26px); color: rgba(242, 233, 221, 0.82); }
 .work-index {
   display: grid;
   align-items: start;
@@ -297,7 +312,7 @@
   color: #f2e6d9;
   font-size: clamp(17px, 1.5vw, 24px);
 }
-.case-visit { margin-top: .4rem; }
+.case-visit { margin-top: .4rem; gap: .55em; font-weight: 600; }
 .case-cover {
   position: relative;
   overflow: hidden;

@@ -3,16 +3,66 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>BEVAMPED — Bespoke flagship websites</title>
+  <title>BEVAMPED Studio</title>
   <meta name="description" content="BEVAMPED designs and builds flagship websites for established studios and independent principals. Explore the work and commission a website.">
   <meta name="theme-color" content="#ede8de">
   <link rel="canonical" href="https://www.bevamped.studio/">
-  <meta property="og:title" content="BEVAMPED — Bespoke flagship websites">
-  <meta property="og:description" content="A digital presence studio for established practices and independent principals.">
+  <meta property="og:title" content="BEVAMPED Studio">
+  <meta property="og:description" content="BEVAMPED is a founder-led website design and development studio for established studios and independent principals.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BEVAMPED Studio">
+  <meta property="og:url" content="https://www.bevamped.studio/">
   <meta property="og:image" content="https://www.bevamped.studio/og-bevamped.png">
-  <link rel="icon" href="/og-bevamped.svg">
-  <link rel="preload" as="image" href="/aperture/optical-bronze.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.bevamped.studio/#organization",
+        "name": "BEVAMPED",
+        "alternateName": "BEVAMPED Studio",
+        "url": "https://www.bevamped.studio/",
+        "email": "hello@bevamped.studio",
+        "founder": { "@id": "https://www.bevamped.studio/about/#founder" },
+        "logo": {
+          "@type": "ImageObject",
+          "@id": "https://www.bevamped.studio/#logo",
+          "url": "https://www.bevamped.studio/og-bevamped.png"
+        },
+        "sameAs": [
+          "https://instagram.com/bevampedstudio"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.bevamped.studio/#website",
+        "url": "https://www.bevamped.studio/",
+        "name": "BEVAMPED Studio",
+        "alternateName": "BEVAMPED",
+        "publisher": { "@id": "https://www.bevamped.studio/#organization" }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://www.bevamped.studio/#webpage",
+        "url": "https://www.bevamped.studio/",
+        "name": "BEVAMPED Studio",
+        "description": "BEVAMPED designs and builds flagship websites for established studios and independent principals.",
+        "isPartOf": { "@id": "https://www.bevamped.studio/#website" },
+        "about": { "@id": "https://www.bevamped.studio/#organization" },
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://www.bevamped.studio/og-bevamped.png"
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" type="image/png" sizes="192x192" href="/bevamped-icon.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/aperture/jost-latin.woff2">
+  <link rel="preload" as="font" type="font/woff" crossorigin href="/flagship/fonts/barlow-regular-latin.woff">
   <link rel="stylesheet" href="/src/aperture/style.css">
   <script>
     (function () {
@@ -23,7 +73,7 @@
         }
       } catch (e) {}
       if (!location.hash &&
-          matchMedia('(min-width: 801px) and (min-height: 580px) and (prefers-reduced-motion: no-preference)').matches &&
+          matchMedia('(min-height: 500px) and (prefers-reduced-motion: no-preference)').matches &&
           performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
         document.documentElement.classList.add('arrival');
       }
@@ -49,19 +99,43 @@
 
       <section class="hero" aria-labelledby="headline">
         <div class="hero-content">
-          <p class="label hero-eyebrow">Closing the perception gap</p>
           <h1 id="headline">
             <span class="type-line"><span class="type-ink">Let your work</span></span>
             <span class="type-line"><em class="type-ink">make the case<span class="type-dot">.</span></em></span>
           </h1>
           <div class="hero-note">
-            <p>We design and build flagship websites for established studios and independent principals. What people find online should live up to what they’ve heard about you.</p>
+            <p>We design and build flagship websites for established studios and independent principals.</p>
+          </div>
+          <div class="hero-ctas">
+            <a class="hero-cta-primary" href="/work/">
+              <span class="hero-cta-primary__label"><span class="action-label">See the work</span></span>
+              <span class="hero-cta-primary__cap" aria-hidden="true">→</span>
+            </a>
+            <a class="hero-cta-secondary" href="/approach/">
+              <span>Our approach</span>
+            </a>
           </div>
         </div>
-        <div class="hero-actions">
-          <button class="motion-switch" type="button" aria-label="Pause ambient light" hidden>Ⅱ</button>
-          <a class="round-link" href="#point-of-view" aria-label="Continue to About the studio">↓</a>
+
+        <div class="hero-foot">
+          <p class="hero-disciplines">
+            <span>Flagship Websites</span>
+            <i aria-hidden="true">·</i>
+            <span>Editorial Motion</span>
+            <i aria-hidden="true">·</i>
+            <span>Bespoke Engineering</span>
+          </p>
+          <a class="hero-feature" href="/work/quantum-africa/">
+            <span class="hero-feature__thumb">
+              <img src="/aperture/quantum-cover.webp" width="1280" height="720" alt="" decoding="async">
+            </span>
+            <span class="hero-feature__meta">
+              <small>Featured study</small>
+              <strong>Quantum Africa <i aria-hidden="true">↗</i></strong>
+            </span>
+          </a>
         </div>
+        <div class="hero-scroll-cue" aria-hidden="true"><span>Scroll</span><i></i></div>
       </section>
 
       <section class="point transition-panel" id="point-of-view" aria-labelledby="pov-title">
@@ -148,24 +222,24 @@
 
         <div class="process-steps">
           <article class="process-step" id="direction">
-            <p class="label">01 · Discovery &amp; direction</p>
+            <p class="label">01</p>
             <h3>Align on what makes you worth choosing.</h3>
-            <p>We audit how your practice appears today, clarify who needs to trust it, and lock a shared direction brief before design begins.</p>
+            <p>We audit your current presence and lock a clear direction brief before design begins.</p>
           </article>
           <article class="process-step" id="edit">
-            <p class="label">02 · Narrative &amp; architecture</p>
+            <p class="label">02</p>
             <h3>Turn real work into a coherent first visit.</h3>
-            <p>We select the projects that prove your standard, shape the story around each piece, and structure a calm path to get in touch.</p>
+            <p>We select the projects that prove your standard and structure a calm path to enquire.</p>
           </article>
           <article class="process-step" id="design">
-            <p class="label">03 · Creative direction &amp; motion</p>
+            <p class="label">03</p>
             <h3>Review a living design in the browser.</h3>
-            <p>Typography, imagery, layered light and purposeful movement come together in a working prototype you can inspect and refine with us.</p>
+            <p>Typography, light, and purposeful motion come together in a live prototype you refine with us.</p>
           </article>
           <article class="process-step" id="build">
-            <p class="label">04 · Bespoke build &amp; QA</p>
+            <p class="label">04</p>
             <h3>Verify every screen before launch.</h3>
-            <p>We hand-code the site, tune media and frame pacing, and test desktop, phone, keyboard navigation and enquiry flow end to end.</p>
+            <p>We hand-code the site and test desktop, phone, keyboard navigation, and enquiry flow end to end.</p>
           </article>
         </div>
       </div>
@@ -179,6 +253,7 @@
 
     <section class="collection transition-panel" id="work" aria-labelledby="work-title">
       <div class="chapter-halo" aria-hidden="true"></div>
+      <div class="chapter-light collection-light" aria-hidden="true"></div>
       <header class="chapter-head">
         <h2 class="display" id="work-title" data-chapter-title>
           <span class="type-line"><span class="type-ink">Selected <em>work<span class="type-dot">.</span></em></span></span>
@@ -222,7 +297,7 @@
         <figure class="print" id="laterite">
           <div class="print-mount">
             <a class="print-frame" href="/work/laterite/" aria-label="View the website study for Laterite">
-              <img src="/aperture/laterite.webp" width="1200" height="600" alt="The Laterite wordmark opens onto a sunlit timber interior." loading="lazy" decoding="async">
+              <img src="/flagship/media/laterite-screen.webp" width="1600" height="666" alt="The Laterite wordmark opens onto a sunlit timber interior." loading="lazy" decoding="async">
               <video muted playsinline preload="none" data-src="/aperture/laterite.mp4" aria-hidden="true"></video>
             </a>
           </div>
@@ -259,67 +334,49 @@
       </a>
     </section>
 
-    <!-- T13: Rotating Aperture Composition connected to Positioning, Work & Contact -->
-    <section class="standard transition-panel" id="standard" aria-labelledby="standard-title">
-      <div class="chapter-halo chapter-halo--light" aria-hidden="true"></div>
-      <div class="chapter-light commission-light" aria-hidden="true"></div>
-      <header class="standard-header">
-        <p class="label">What one destination does</p>
-        <h2 id="standard-title" class="display" data-chapter-title>
-          <span class="type-line"><span class="type-ink">One link you can</span></span>
-          <span class="type-line"><em class="type-ink">send with confidence<span class="type-dot">.</span></em></span>
-        </h2>
-        <p data-chapter-copy>When someone clicks the link you shared, one clear website should answer three questions before you ever get on a call.</p>
-      </header>
-      <div class="visit-passage" data-visit-step="0">
-        <div class="visit-stage">
-          <div class="visit-optic" aria-hidden="true">
-            <div class="visit-window">
-              <div class="visit-window__view is-active" data-view-index="0">
-                <small>01 · Positioning</small>
-                <strong>Who you are &amp;<br><em>who you serve.</em></strong>
-                <span class="visit-window__rule"></span>
-              </div>
-              <div class="visit-window__view" data-view-index="1">
-                <img src="/aperture/bespoke.webp" width="1200" height="568" alt="" loading="lazy" decoding="async">
-                <small>02 · Proof in real work</small>
-              </div>
-              <div class="visit-window__view" data-view-index="2">
-                <small>03 · Clear next step</small>
-                <strong>Ready to<br><em>begin.</em></strong>
-                <span class="visit-window__pill">Discuss a project →</span>
-              </div>
-            </div>
-            <i></i><i></i><i></i><i></i><i></i><i></i>
-          </div>
-          <ol class="visit-sequence" role="list">
-            <li data-step-index="0" class="is-active">
-              <span class="label">01 · Positioning</span>
-              <h3>Know what <em>you do.</em></h3>
-              <p>Your focus, experience and point of view are clear immediately, so the right client knows they are in the right place.</p>
-            </li>
-            <li data-step-index="1">
-              <span class="label">02 · Real evidence</span>
-              <h3>See how <em>you think.</em></h3>
-              <p>Selected work is presented with context and craft, giving people real proof of your judgement rather than a flat gallery.</p>
-            </li>
-            <li data-step-index="2">
-              <span class="label">03 · Clear invitation</span>
-              <h3>Know how <em>to begin.</em></h3>
-              <p>A direct, welcoming path makes it simple to move from reviewing your work to starting a real project conversation.</p>
-            </li>
-          </ol>
+    <section class="standard onelink-section" id="standard" aria-labelledby="standard-title">
+      <div class="onelink-room" aria-hidden="true"><canvas></canvas></div>
+      <div class="onelink-stage">
+        <div class="onelink-statement-inner">
+            <h2 id="standard-title" class="onelink-title">
+              <span class="onelink-row">
+                <span class="onelink-w" data-w="0">One</span>
+                <span class="onelink-w" data-w="1">link</span>
+                <span class="onelink-w" data-w="2">you</span>
+                <span class="onelink-w" data-w="3">can</span>
+              </span>
+              <span class="onelink-row onelink-row--em">
+                <span class="onelink-w" data-w="4">send</span>
+                <span class="onelink-w" data-w="5">with</span>
+                <span class="onelink-w" data-w="6">confidence<span class="onelink-dot">.</span></span>
+              </span>
+            </h2>
+          <p class="onelink-lead">Someone recommends your studio and sends a link. Before they call, three questions are already on their mind.</p>
         </div>
-      </div>
-      <div class="standard-actions">
-        <a class="scope-link optic-btn optic-btn--on-light" href="/commission/">
-          <span>See scope and timelines</span>
-          <i aria-hidden="true">→</i>
-        </a>
-        <a class="studio-bridge-link" href="#direct-the-space">
-          <span>Try the interactive direction studio</span>
-          <i aria-hidden="true">↓</i>
-        </a>
+        <ol class="onelink-beats" role="list">
+          <li class="onelink-beat">
+            <h3 class="onelink-question"><span><b>What do</b></span> <span><em>you do?</em></span></h3>
+            <p class="onelink-beat-copy">Seeing the work you take on lets a prospective client recognise immediately whether their project belongs with you.</p>
+          </li>
+          <li class="onelink-beat">
+            <h3 class="onelink-question"><span><b>How do</b></span> <span><em>you think?</em></span></h3>
+            <p class="onelink-beat-copy">Showing the decision behind a finished project tells a client how you work before you ever speak.</p>
+          </li>
+          <li class="onelink-beat">
+            <h3 class="onelink-question"><span><b>Where do</b></span> <span><em>we begin?</em></span></h3>
+            <p class="onelink-beat-copy">Once they can picture working with you, make scope, timelines, and the first conversation effortless to reach.</p>
+            <div class="onelink-actions">
+                  <a class="scope-link optic-btn optic-btn--on-light" href="/commission/">
+                    <span>See scope and timelines</span>
+                    <i aria-hidden="true">→</i>
+                  </a>
+                  <a class="studio-bridge-link" href="#direct-the-space">
+                    <span>Try the interactive direction studio</span>
+                    <i aria-hidden="true">↓</i>
+                  </a>
+                </div>
+          </li>
+        </ol>
       </div>
     </section>
 
